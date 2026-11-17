@@ -1,0 +1,44 @@
+import { describe, it, expect } from 'vitest';
+import * as f from '../src/lib/format';
+
+describe('format', () => {
+  it('formatGrams', () => {
+    expect(f.formatGrams(4.444)).toBe('4.4'); expect(f.formatGrams(2)).toBe('2.0');
+    expect(f.formatGrams(9.96)).toBe('10'); expect(f.formatGrams(22.2)).toBe('22'); expect(f.formatGrams(0.25)).toBe('0.3');
+  });
+  it('trimNumber / formatCount', () => {
+    expect(f.trimNumber(4.911)).toBe('4.9'); expect(f.trimNumber(16)).toBe('16'); expect(f.formatCount(3)).toBe('3'); expect(f.formatCount(1.333)).toBe('1.3');
+  });
+  it('cToF rounds to nearest 5', () => {
+    expect(f.cToF(165)).toBe(330); expect(f.cToF(150)).toBe(300); expect(f.cToF(180)).toBe(355); expect(f.cToF(200)).toBe(390); expect(f.cToF(140)).toBe(285);
+  });
+  it('formatBakeStage', () => {
+    expect(f.formatBakeStage({ tempC: 165, time: '45 分钟' })).toBe('165°C / 330°F · 45 分钟');
+    expect(f.formatBakeStage({ topC: 160, bottomC: 150, time: '50 分钟' })).toBe('上火 160°C / 320°F，下火 150°C / 300°F · 50 分钟');
+    expect(f.formatBakeStage({ tempC: 180, time: '20 分钟', note: '最后 10 分钟盖锡纸' })).toBe('180°C / 355°F · 20 分钟（最后 10 分钟盖锡纸）');
+  });
+  it('formatBake joins stages with ；', () => {
+    expect(f.formatBake([{ tempC: 180, time: '10 分钟' }, { tempC: 165, time: '20 分钟' }])).toBe('180°C / 355°F · 10 分钟；165°C / 330°F · 20 分钟');
+  });
+  it('factorText', () => {
+    expect(f.factorText(2 / 3)).toBe('×0.67');
+  });
+  it('basisLabel', () => {
+    expect(f.basisLabel({ type: 'round', size: 6, unit: '寸' })).toBe('6 寸圆模');
+    expect(f.basisLabel({ type: 'round', size: 18, unit: 'cm' })).toBe('18cm 圆模');
+    expect(f.basisLabel({ type: 'square', size: 8, unit: '寸' })).toBe('8 寸方模');
+    expect(f.basisLabel({ type: 'rect', length: 20, width: 10 })).toBe('20×10cm 长方形模');
+    expect(f.basisLabel({ type: 'loaf', capacity: 450 })).toBe('450g 吐司盒');
+    expect(f.basisLabel({ type: 'count', count: 30, unit: '块' })).toBe('30 块');
+  });
+  it('parseAmount handles Chinese IME input', () => {
+    expect(f.parseAmount('100')).toBe(100); expect(f.parseAmount('１００')).toBe(100);
+    expect(f.parseAmount('1.5')).toBe(1.5); expect(f.parseAmount('1,5')).toBe(1.5); expect(f.parseAmount('1．5')).toBe(1.5); expect(f.parseAmount('1。5')).toBe(1.5);
+    expect(f.parseAmount(' 100g ')).toBe(100);
+    for (const bad of ['', '0', '-5', 'abc']) expect(f.parseAmount(bad)).toBeNull();
+  });
+  it('jsonForScript escapes </script>', () => {
+    const s = f.jsonForScript({ a: '</script><b>' });
+    expect(s).not.toMatch(/<\//); expect(JSON.parse(s)).toEqual({ a: '</script><b>' });
+  });
+});
