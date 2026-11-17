@@ -54,7 +54,7 @@ export function basisLabel(b: Basis): string {
 }
 
 export function factorText(f: number): string {
-  return `×${Math.round(f * 100) / 100}`;
+  return `×${f.toFixed(2)}`;
 }
 
 export function parseAmount(raw: string): number | null {

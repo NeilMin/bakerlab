@@ -1,0 +1,56 @@
+import { describe, it, expect } from 'vitest';
+import { buildView } from '../src/lib/recipe-view';
+import { EGG_POOL_KEY } from '../src/lib/scale';
+import { chiffon, cookies, rectCake, loafBread } from './fixtures/recipes';
+
+const none = { target: null, haves: {} };
+
+describe('buildView', () => {
+  it('idle', () => {
+    const v = buildView(cookies, none);
+    expect(v.factor).toBe(1);
+    expect(v.status).toEqual({ kind: 'idle', text: '在"我家有"填上不够的材料，可以填好几样。会自动按最缺的那样来算。' });
+    expect(v.warningText).toBeNull(); expect(v.equivalentText).toBeNull();
+    expect(v.rows[0]).toMatchObject({ haveKey: '黄油', baseText: '150g', outText: '150g', short: false });
+  });
+  it('butter only 100g', () => {
+    const v = buildView(cookies, { target: null, haves: { 黄油: 100 } });
+    expect(v.status).toEqual({ kind: 'short', text: '『黄油』最缺，按它算：全部 ×0.67' });
+    expect(v.rows[0]).toMatchObject({ outText: '100g', short: true });
+    expect(v.rows[4].outText).toBe('0.7g');
+    expect(v.equivalentText).toBe('约 20 块');
+    expect(v.warningText).toBe('⚠️ 烤温和时间不按比例换算，量变少通常要缩短时间，建议提前开始观察。配方：165°C / 330°F · 18–20 分钟');
+  });
+  it('split sugar marks both rows', () => {
+    const v = buildView(chiffon, { target: null, haves: { 细砂糖: 50 } });
+    expect(v.status.text).toBe('『细砂糖』最缺，按它算：全部 ×0.71');
+    expect(v.rows.filter(r => r.short).length).toBe(2);
+  });
+  it('pooled eggs', () => {
+    const v = buildView(chiffon, { target: null, haves: { [EGG_POOL_KEY]: 2 } });
+    expect(v.status.text).toBe('『鸡蛋』最缺，按它算：全部 ×0.67');
+    expect(v.rows[0]).toMatchObject({ baseText: '3 个', baseSub: '51g', outText: '2 个', outSub: '34g', short: true });
+    expect(v.rows[5]).toMatchObject({ outText: '2 个', outSub: '66g', short: true });
+    expect(v.rows[7]).toMatchObject({ haveKey: null, outText: '几滴' });
+    expect(v.equivalentText).toBe('相当于约 4.9 寸圆模的量');
+  });
+  it('target only, target+short, target+enough', () => {
+    const t4 = { type: 'round', size: 4, unit: '寸' } as const;
+    const t8 = { type: 'round', size: 8, unit: '寸' } as const;
+    expect(buildView(chiffon, { target: t4, haves: {} }).status).toEqual({ kind: 'target', text: '按 4 寸圆模计算：全部 ×0.44' });
+    expect(buildView(chiffon, { target: t8, haves: { [EGG_POOL_KEY]: 2 } }).status.text)
+      .toBe('『鸡蛋』最缺，按它算：全部 ×0.67。8 寸圆模需要 ×1.78，家里的不够');
+    const enough = buildView(chiffon, { target: t4, haves: { [EGG_POOL_KEY]: 2 } });
+    expect(enough.status).toEqual({ kind: 'ok', text: '家里的够用 ✓ 全部 ×0.44' });
+    expect(enough.equivalentText).toBeNull();
+    expect(buildView(chiffon, { target: t8, haves: {} }).warningText).toContain('量变多通常要延长时间');
+  });
+  it('enough at home without target stays ×1', () => {
+    const v = buildView(cookies, { target: null, haves: { 黄油: 200 } });
+    expect(v.factor).toBe(1); expect(v.status).toEqual({ kind: 'ok', text: '家里的够用 ✓ 全部 ×1.00' }); expect(v.warningText).toBeNull();
+  });
+  it('equivalent text for rect and loaf', () => {
+    expect(buildView(rectCake, { target: null, haves: { 黄油: 64 } }).equivalentText).toBe('相当于约 16×8cm 长方形模的量（长宽按同比例算）');
+    expect(buildView(loafBread, { target: null, haves: { 水: 120 } }).equivalentText).toBe('相当于约 300g 吐司盒的量');
+  });
+});
