@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>食谱页和首页草图 v3</title>
+<style>
+  :root {
+    --bg: #f6f1ea; --card: #fffdf9; --ink: #2b2420; --muted: #8a7d72;
+    --line: #e7ddd1; --accent: #c8743a; --accent-soft: #fbeadb;
+    --ok: #4f8a5b; --warn-bg: #fff4d6; --warn-ink: #7a5a00;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  header.page { max-width: 1000px; margin: 0 auto; padding: 28px 16px 4px; }
+  header.page h1 { margin: 0 0 8px; font-size: 22px; }
+  header.page p { margin: 4px 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+  .row { max-width: 1000px; margin: 0 auto; padding: 16px; display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+  .opt { width: 370px; max-width: 100%; }
+  .opt h2 { font-size: 17px; margin: 0 0 4px; }
+  .opt .why { color: var(--muted); font-size: 13px; margin: 0 0 12px; line-height: 1.6; }
+  .phone { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 0 0 22px;
+    box-shadow: 0 6px 24px rgba(80,50,20,.08); font-size: 14px; overflow: hidden; }
+  .inner { padding: 14px 14px 0; }
+  .hero { height: 210px; position: relative;
+    background: radial-gradient(circle at 35% 40%, #f3d9a8 0, #e8bf7d 30%, #c98d48 58%, #a8682c 75%, #efe3d3 76%); }
+  .hero span { position: absolute; left: 12px; bottom: 10px; background: rgba(255,255,255,.85); border-radius: 8px; padding: 3px 8px; font-size: 11.5px; color: var(--muted); }
+  .title { font-size: 19px; font-weight: 700; margin: 0; }
+  .meta { color: var(--muted); font-size: 12px; margin: 4px 0 10px; }
+  .meta .ok { color: var(--ok); font-weight: 600; }
+  .bar { background: var(--accent-soft); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; font-size: 13px; }
+  .bar .line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+  .status { font-size: 12.5px; color: var(--accent); font-weight: 600; margin-top: 4px; line-height: 1.5; min-height: 38px; }
+  .status.ok { color: var(--ok); }
+  .reset { font-size: 12px; color: var(--muted); text-decoration: underline; cursor: pointer; background: none; border: none; padding: 0; }
+  input { font: inherit; font-size: 14px; font-weight: 700; color: var(--accent); text-align: right;
+    border: 1px solid var(--line); border-radius: 7px; padding: 3px 5px; background: #fff; width: 54px; font-variant-numeric: tabular-nums; }
+  input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  input::placeholder { color: #cdbfb1; font-weight: 400; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  table.cmp th { text-align: right; color: var(--muted); font-weight: 600; padding: 6px 3px; border-bottom: 1px solid var(--line); font-size: 11.5px; }
+  table.cmp th:first-child, table.cmp td:first-child { text-align: left; }
+  table.cmp td { text-align: right; padding: 6px 3px; border-bottom: 1px dashed var(--line); vertical-align: top; }
+  .brand { display: block; font-size: 11px; color: var(--muted); font-weight: 400; margin-top: 1px; }
+  tr.short td { background: #fde3e0; }
+  tr.short td:first-child::after { content: " ⚠️最缺"; font-size: 11px; color: #b4442f; }
+  td.out { font-weight: 700; }
+  .warn { background: var(--warn-bg); color: var(--warn-ink); border-radius: 10px; padding: 8px 10px; font-size: 12px; margin-top: 12px; line-height: 1.5; display: none; }
+  .collapse { margin-top: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
+  .variants { font-size: 12.5px; color: var(--muted); line-height: 1.8; margin-top: 12px; background: #fff; border: 1px dashed var(--line); border-radius: 10px; padding: 8px 10px; }
+
+  /* 首页 */
+  .home { padding: 18px 14px 6px; }
+  .brandname { font-size: 20px; font-weight: 800; margin: 0; }
+  .tag { color: var(--muted); font-size: 12px; margin: 2px 0 10px; }
+  .search { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; color: #b9ab9d; font-size: 13px; background: #fff; margin-bottom: 10px; }
+  .chips { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .chips span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; color: var(--muted); background: #fff; }
+  .chips span.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+  .card .img { height: 96px; }
+  .card .t { font-size: 13px; font-weight: 600; padding: 6px 8px 0; }
+  .card .s { font-size: 11px; color: var(--muted); padding: 0 8px 8px; }
+  .c1 { background: radial-gradient(circle at 40% 45%, #f3d9a8, #c98d48 60%, #efe3d3 61%); }
+  .c2 { background: linear-gradient(160deg, #f7e7c6, #e2b97a); }
+  .c3 { background: radial-gradient(circle at 30% 40%, #d9a35f 0 14%, transparent 15%), radial-gradient(circle at 70% 60%, #d9a35f 0 14%, transparent 15%), #f4e6d2; }
+  .c4 { background: radial-gradient(circle at 50% 50%, #fff6e3, #f0d39b 55%, #efe3d3 56%); }
+  footer { max-width: 1000px; margin: 0 auto; padding: 8px 16px 40px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>v3：食谱页加了成品图，另外附上首页草图</h1>
+  <p>左边是你选的方式 2，最上面加了一张你自己的成品照，数字照样可以输入。右边是我对首页的提议。</p>
+</header>
+
+<div class="row">
+
+  <section class="opt" id="p2">
+    <h2>食谱页</h2>
+    <p class="why">成品照放在最上面，大图。后面依次是标题、缩放框、"我家有"表格、步骤、笔记。</p>
+    <div class="phone">
+      <div class="hero"><span>你的成品照</span></div>
+      <div class="inner">
+        <p class="title">奶油奶酪磅蛋糕</p>
+        <p class="meta">蛋糕 · <span class="ok">✓ 已成功</span> · 6 寸圆模 · 改编自 小红书 @原作者</p>
+        <div class="bar">
+          <div class="line">想用的模具 6 寸 → <input id="p2-pan" inputmode="decimal" placeholder="6"> 寸</div>
+          <div class="status" id="p2-status"></div>
+          <button class="reset" id="p2-reset">清空</button>
+        </div>
+        <table class="cmp">
+          <thead><tr><th>材料 · 品牌</th><th>成功配方</th><th>我家有</th><th>这次要用</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="warn" id="p2-warn">⚠️ 烤温和时间不按比例换算。配方：6 寸 165°C 45 分钟。</div>
+        <div class="collapse"><span>步骤（6 步）</span><span>展开 ▾</span></div>
+        <div class="collapse"><span>我的笔记</span><span>展开 ▾</span></div>
+      </div>
+    </div>
+    <div class="variants">
+      <b>不同种类，最上面那一行不一样：</b><br>
+      蛋糕：想用的模具 6 寸 → [ ] 寸（圆模或方模）<br>
+      吐司：吐司盒 450g → [ ] g<br>
+      饼干：原来 30 块 → 想做 [ ] 块
+    </div>
+  </section>
+
+  <section class="opt">
+    <h2>首页（我的提议）</h2>
+    <p class="why">成品照做成卡片，两列排开。上面可以搜名字，也可以按蛋糕、吐司、饼干筛选。点卡片进入食谱页。</p>
+    <div class="phone">
+      <div class="home">
+        <p class="brandname">BakerLab</p>
+        <p class="tag">我做成功过的烘焙配方</p>
+        <div class="search">🔍 搜索食谱…</div>
+        <div class="chips"><span class="on">全部</span><span>蛋糕</span><span>吐司</span><span>饼干</span></div>
+        <div class="grid">
+          <div class="card"><div class="img c1"></div><div class="t">奶油奶酪磅蛋糕</div><div class="s">蛋糕 · 6 寸</div></div>
+          <div class="card"><div class="img c2"></div><div class="t">北海道吐司</div><div class="s">吐司 · 450g 盒</div></div>
+          <div class="card"><div class="img c3"></div><div class="t">黄油曲奇</div><div class="s">饼干 · 30 块</div></div>
+          <div class="card"><div class="img c4"></div><div class="t">6 寸戚风蛋糕</div><div class="s">蛋糕 · 6 寸</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>看完回终端告诉我：食谱页这样可以吗？首页有没有要改的？</footer>
+
+<script>
+const R = [
+  { name: '黄油', brand: '安佳 无盐', g: 150 },
+  { name: '奶油奶酪', brand: '费城', g: 100 },
+  { name: '细砂糖', g: 110 },
+  { name: '鸡蛋', brand: '（你的品牌）', g: 150, egg: true },
+  { name: '低筋面粉', g: 150 },
+  { name: '泡打粉', g: 3 },
+  { name: '牛奶', brand: '（你的品牌）', g: 30 },
+  { name: '盐', g: 1 },
+];
+const BASE_PAN = 6, EGG_G = 50;
+const fmt = g => !isFinite(g) ? '–' : (g < 10 ? String(Math.round(g * 10) / 10) : String(Math.round(g)));
+const eggs = g => String(Math.round(g / EGG_G * 10) / 10);
+const num = el => { const v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : null; };
+
+(() => {
+  const tb = document.querySelector('#p2 tbody');
+  const pan = document.getElementById('p2-pan');
+  const status = document.getElementById('p2-status'), warn = document.getElementById('p2-warn');
+  R.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      `<td>${r.name}${r.brand ? `<span class="brand">${r.brand}</span>` : ''}</td>` +
+      `<td>${r.egg ? `${r.g / EGG_G} 个` : r.g + 'g'}</td>` +
+      `<td><input inputmode="decimal" placeholder="${r.egg ? '个' : 'g'}" style="width:48px"></td>` +
+      `<td class="out" data-out="${i}"></td>`;
+    tb.appendChild(tr);
+  });
+  const haves = [...tb.querySelectorAll('input')];
+  function update() {
+    const p = num(pan);
+    const target = p ? (p / BASE_PAN) ** 2 : 1;
+    let limit = Infinity, idx = -1;
+    haves.forEach((el, i) => {
+      const v = num(el); if (v === null) return;
+      const r = R[i]; const ratio = r.egg ? v * EGG_G / r.g : v / r.g;
+      if (ratio < limit) { limit = ratio; idx = i; }
+    });
+    const f = Math.min(target, limit), short = limit < target;
+    R.forEach((r, i) => {
+      const out = tb.querySelector(`[data-out="${i}"]`);
+      out.innerHTML = r.egg ? `${eggs(r.g * f)} 个<span class="brand">${fmt(r.g * f)}g</span>` : `${fmt(r.g * f)}g`;
+      out.closest('tr').classList.toggle('short', short && i === idx);
+    });
+    status.classList.remove('ok');
+    const anyHave = idx !== -1;
+    if (!anyHave && !p) status.textContent = '在"我家有"填上不够的材料，可以填好几样。会自动按最缺的那样来算。';
+    else if (short) {
+      status.textContent = `"${R[idx].name}"最缺，按它算：全部 ×${f.toFixed(2)}` + (p ? `。${p} 寸需要 ×${target.toFixed(2)}，家里的不够。` : '');
+    } else {
+      status.classList.add('ok');
+      status.textContent = anyHave ? `家里的够用 ✓ 按 ${p || BASE_PAN} 寸做：全部 ×${f.toFixed(2)}` : `按模具 ${p} 寸计算：全部 ×${f.toFixed(2)}`;
+    }
+    warn.style.display = Math.abs(f - 1) > 0.005 ? 'block' : 'none';
+  }
+  [...haves, pan].forEach(el => el.addEventListener('input', update));
+  document.getElementById('p2-reset').addEventListener('click', () => { haves.forEach(el => el.value = ''); pan.value = ''; update(); });
+  update();
+})();
+</script>
+</body>
+</html>
