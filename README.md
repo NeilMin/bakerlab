@@ -1,13 +1,21 @@
 # BakerLab
 
-A personal, AI-powered bakery recipe archive and scaling web app.
+我的烘焙食谱库，一个中文静态网站：`https://weiyifei-evelyn.github.io/bakerlab/`
 
-## Goals
+- 每个食谱页都能按模具、份量或"我家有"的材料自动缩放
+- 首页可以按食谱名或食材搜索
 
-- **Archive** — keep all my bakery recipes in one searchable place
-- **Scale** — resize any recipe to a new yield, pan size, or flour weight, with baker's percentages
-- **AI assist** — use AI to help import, clean up, and reason about recipes
+## 食谱怎么加进来
 
-## Status
+食谱不在网页上编辑，而是在 Claude Code 里完成：发截图和成品照，Claude 整理成 YAML、处理照片（去掉所有元数据）、核对后发布。完整流程和规则见 [`CLAUDE.md`](./CLAUDE.md)。
 
-🚧 Early planning. The tech stack and features are still being designed.
+## 本地开发
+
+```bash
+npm install
+npm run dev   # 本地开发
+npm test      # 测试
+npm run ci    # 测试 + 类型检查 + 生成网站
+```
+
+技术栈：Astro、TypeScript、Vitest，通过 GitHub Actions 发布到 GitHub Pages。
