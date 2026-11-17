@@ -1,0 +1,138 @@
+---
+import type { Recipe } from '../lib/recipe-schema';
+import { basisLabel, formatCount, formatGrams, jsonForScript } from '../lib/format';
+import { buildView } from '../lib/recipe-view';
+import { EGG_POOL_KEY, haveKeyFor, needsByHaveKey } from '../lib/scale';
+
+interface Props {
+  recipe: Recipe;
+}
+const { recipe } = Astro.props;
+const basis = recipe.basis;
+
+// 初始显示的是没有任何输入时的结果，和脚本第一次渲染一致
+const view = buildView(recipe, { target: null, haves: {} });
+
+const needs = needsByHaveKey(recipe.groups);
+const keyRows = new Map<string, number>();
+for (const group of recipe.groups) {
+  for (const item of group.items) {
+    const key = haveKeyFor(item);
+    if (key !== null) keyRows.set(key, (keyRows.get(key) ?? 0) + 1);
+  }
+}
+function linkedHint(key: string): string | null {
+  if ((keyRows.get(key) ?? 0) < 2) return null;
+  const need = needs.get(key) as number;
+  return key === EGG_POOL_KEY
+    ? `按全部鸡蛋算，共需 ${formatCount(need)} 个`
+    : `两组合计 ${formatGrams(need)}g`;
+}
+
+let rowIndex = 0;
+---
+
+<div class="bar">
+  <div class="line">
+    {
+      (basis.type === 'round' || basis.type === 'square') && (
+        <>
+          <span>想用的模具 {basisLabel(basis)} →</span>
+          <input data-target="size" inputmode="decimal" placeholder={String(basis.size)} aria-label="想用的模具尺寸" />
+          <select data-target="unit" aria-label="单位">
+            <option value="寸" selected={basis.unit === '寸'}>寸</option>
+            <option value="cm" selected={basis.unit === 'cm'}>cm</option>
+          </select>
+        </>
+      )
+    }
+    {
+      basis.type === 'rect' && (
+        <>
+          <span>想用的模具 {basisLabel(basis)} →</span>
+          <input data-target="length" inputmode="decimal" placeholder={String(basis.length)} aria-label="长" />
+          <span>×</span>
+          <input data-target="width" inputmode="decimal" placeholder={String(basis.width)} aria-label="宽" />
+          <span>cm</span>
+        </>
+      )
+    }
+    {
+      basis.type === 'loaf' && (
+        <>
+          <span>吐司盒 {basis.capacity}g →</span>
+          <input data-target="capacity" inputmode="decimal" placeholder={String(basis.capacity)} aria-label="吐司盒容量" />
+          <span>g</span>
+        </>
+      )
+    }
+    {
+      basis.type === 'count' && (
+        <>
+          <span>原来 {basisLabel(basis)}，想做</span>
+          <input data-target="count" inputmode="decimal" placeholder={String(basis.count)} aria-label="想做的数量" />
+          <span>{basis.unit}</span>
+        </>
+      )
+    }
+  </div>
+  <div data-status data-kind={view.status.kind}>{view.status.text}</div>
+  <div data-equivalent hidden></div>
+  <button type="button" data-reset>清空</button>
+</div>
+
+<table class="cmp">
+  <thead>
+    <tr><th>材料 · 品牌</th><th>成功配方</th><th>我家有</th><th>这次要用</th></tr>
+  </thead>
+  <tbody>
+    {
+      recipe.groups.map((group) => (
+        <>
+          {group.name && (
+            <tr>
+              <td class="group" colspan="4">{group.name}</td>
+            </tr>
+          )}
+          {group.items.map((item) => {
+            const i = rowIndex++;
+            const row = view.rows[i];
+            const key = haveKeyFor(item);
+            const hint = key === null ? null : linkedHint(key);
+            return (
+              <tr data-row={i}>
+                <td>
+                  {item.name}
+                  {item.brand && <span class="brand">{item.brand}</span>}
+                </td>
+                <td>
+                  {row.baseText}
+                  {row.baseSub && <span class="brand">{row.baseSub}</span>}
+                </td>
+                <td>
+                  {key !== null && (
+                    <input
+                      data-have-key={key}
+                      inputmode="decimal"
+                      placeholder={key === EGG_POOL_KEY ? '个' : 'g'}
+                      aria-label={`家里的${item.name}`}
+                    />
+                  )}
+                  {hint && <span class="brand">{hint}</span>}
+                </td>
+                <td class="out">
+                  <span data-out>{row.outText}</span>
+                  <span class="brand" data-out-sub>{row.outSub}</span>
+                </td>
+              </tr>
+            );
+          })}
+        </>
+      ))
+    }
+  </tbody>
+</table>
+
+<p data-warning hidden></p>
+
+<script type="application/json" id="recipe-data" set:html={jsonForScript(recipe)} />

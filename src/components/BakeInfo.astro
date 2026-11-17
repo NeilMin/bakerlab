@@ -1,0 +1,16 @@
+---
+import type { BakeStage } from '../lib/recipe-schema';
+import { formatBakeStage } from '../lib/format';
+
+interface Props {
+  stages: BakeStage[];
+}
+const { stages } = Astro.props;
+---
+
+<section class="bake">
+  <h2>烘烤</h2>
+  <ul>
+    {stages.map((stage) => <li>{formatBakeStage(stage)}</li>)}
+  </ul>
+</section>
