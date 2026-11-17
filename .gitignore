@@ -27,3 +27,6 @@ venv/
 
 # Brainstorm mockups (local only)
 .superpowers/
+
+# Local git worktrees
+.claude/worktrees/
