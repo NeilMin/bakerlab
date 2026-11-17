@@ -30,3 +30,7 @@ venv/
 
 # Local git worktrees
 .claude/worktrees/
+
+# Astro / local intake
+.astro/
+intake/
