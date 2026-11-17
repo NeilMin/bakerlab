@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import type { Recipe } from '../lib/recipe-schema';
+import { photoFor } from '../lib/photos';
+import { withBase } from '../lib/base';
+import { basisLabel } from '../lib/format';
+
+interface Props {
+  id: string;
+  recipe: Recipe;
+}
+const { id, recipe } = Astro.props;
+const photo = photoFor(id);
+---
+
+<a class="card" data-card data-id={id} data-category={recipe.category} href={withBase(`recipes/${id}/`)}>
+  {
+    photo ? (
+      <Image class="card-img" src={photo} alt="" width={480} widths={[240, 480]} sizes="(min-width: 560px) 270px, 50vw" />
+    ) : (
+      <div class="card-img card-empty">还没有成品照</div>
+    )
+  }
+  <div class="card-title">{recipe.title}</div>
+  <div class="card-sub">{recipe.category} · {basisLabel(recipe.basis)}</div>
+</a>

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/base';
+---
+
+<Base title="找不到这个页面 · BakerLab">
+  <main class="home">
+    <header class="home-head">
+      <h1>找不到这个页面</h1>
+    </header>
+    <p class="home-none"><a href={withBase('')}>← 返回首页</a></p>
+  </main>
+</Base>
