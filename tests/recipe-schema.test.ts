@@ -26,4 +26,9 @@ describe('recipeSchema', () => {
     expect(ok({ ...cookies, category: '甜品' })).toBe(false);
     expect(ok({ ...rectCake, basis: { type: 'rect', length: 20 } })).toBe(false);
   });
+  it('accepts only http(s) source urls', () => {
+    expect(ok({ ...cookies, source: { url: 'https://example.com/a' } })).toBe(true);
+    expect(ok({ ...cookies, source: { url: 'javascript:alert(1)' } })).toBe(false);
+    expect(ok({ ...cookies, source: { url: 'data:text/html,hi' } })).toBe(false);
+  });
 });

@@ -5,7 +5,7 @@ added: 2026-11-16
 basis: { type: count, count: 30, unit: 块 }
 groups:
   - items:
-      - { name: 黄油, grams: 150, brand: 示例黄油 无盐 }
+      - { name: 黄油, grams: 150, brand: 示例黄油 无盐, note: 室温软化 }
       - { name: 糖粉, grams: 50 }
       - { name: 全蛋液, grams: 40, egg: whole }
       - { name: 低筋面粉, grams: 180 }

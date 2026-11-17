@@ -58,7 +58,7 @@ export const recipeSchema = z.object({
     .object({
       platform: z.string().optional(),
       author: z.string().optional(),
-      url: z.url().optional(),
+      url: z.url({ protocol: /^https?$/ }).optional(),
     })
     .optional(),
   groups: z.array(groupSchema).min(1),

@@ -1,5 +1,5 @@
 import type { Category, Recipe } from './recipe-schema';
-import { canonicalName, ingredientKey } from './names';
+import { canonicalName, canonicalsForAliasSubstring, ingredientKey } from './names';
 import { basisLabel } from './format';
 
 export interface IndexIngredient {
@@ -63,14 +63,16 @@ export function searchRecipes(
 ): { query: string; titleHits: IndexEntry[]; ingredientHits: IngredientHit[] } {
   const q = query.trim().toLowerCase();
   if (!q) return { query: '', titleHits: [], ingredientHits: [] };
-  const qc = canonicalName(q).toLowerCase();
+  const wanted = [q, canonicalName(q), ...canonicalsForAliasSubstring(q)].map((n) => n.toLowerCase());
+  const eggQuery = q === '鸡蛋' || q === '蛋';
 
   const titleHits = index.filter((e) => e.title.toLowerCase().includes(q));
   const ingredientHits: IngredientHit[] = [];
   for (const e of index) {
     for (const ing of e.ingredients) {
       const name = ing.name.toLowerCase();
-      if (name.includes(q) || name.includes(qc)) {
+      const isEgg = ing.key.includes('#');
+      if (wanted.some((w) => name.includes(w)) || (eggQuery && isEgg)) {
         ingredientHits.push({ id: e.id, title: e.title, href: e.href, ingredientName: ing.name, grams: ing.grams });
       }
     }

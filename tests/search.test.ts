@@ -30,4 +30,12 @@ describe('search', () => {
     expect(searchRecipes(idx, '曲奇').titleHits.map(e => e.id)).toEqual(['cookies', 'cheese']);
     expect(searchRecipes(idx, '  ')).toEqual({ query: '', titleHits: [], ingredientHits: [] });
   });
+  it('鸡蛋 / 蛋 also hit egg-typed items, keeping their own names', () => {
+    const names = (q: string) => searchRecipes(idx, q).ingredientHits.map(h => h.ingredientName);
+    expect(names('鸡蛋')).toEqual(expect.arrayContaining(['蛋黄', '蛋白']));
+    expect(names('蛋')).toEqual(expect.arrayContaining(['蛋黄', '蛋白', '全蛋液']));
+  });
+  it('a substring of an alias maps to its canonical name', () => {
+    expect(searchRecipes(idx, '芝士').ingredientHits.map(h => h.ingredientName)).toEqual(['奶油奶酪']);
+  });
 });

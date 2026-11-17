@@ -34,3 +34,7 @@ venv/
 # Astro / local intake
 .astro/
 intake/
+*.heic
+*.HEIC
+*.heif
+*.HEIF

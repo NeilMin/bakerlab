@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "test": "vitest run",
     "check": "astro check",
-    "ci": "vitest run && astro check && astro build"
+    "ci": "vitest run && astro check && astro build && node scripts/check-dist.ts"
   },
   "dependencies": {
     "astro": "7.4.12",

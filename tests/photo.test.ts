@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
@@ -53,5 +53,14 @@ describe('preparePhoto', () => {
     const out = join(dir, 'bad-out.jpg');
     await expect(preparePhoto(join(dir, 'missing.jpg'), out)).rejects.toThrow();
     expect(existsSync(out)).toBe(false);
+  });
+
+  it('leaves a pre-existing output untouched when the input is bad', async () => {
+    const out = join(dir, 'keep.jpg');
+    await sharp({ create: { width: 10, height: 10, channels: 3, background: '#fff' } }).jpeg().toFile(out);
+    const before = readFileSync(out);
+    await expect(preparePhoto(join(dir, 'missing.jpg'), out)).rejects.toThrow();
+    expect(readFileSync(out).equals(before)).toBe(true);
+    expect(readdirSync(dir).filter((f) => f.includes('.tmp'))).toEqual([]);
   });
 });
