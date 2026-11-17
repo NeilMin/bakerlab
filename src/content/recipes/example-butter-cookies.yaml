@@ -1,0 +1,16 @@
+title: （示例）黄油曲奇
+category: 饼干
+draft: true
+added: 2026-11-16
+basis: { type: count, count: 30, unit: 块 }
+groups:
+  - items:
+      - { name: 黄油, grams: 150, brand: 示例黄油 无盐 }
+      - { name: 糖粉, grams: 50 }
+      - { name: 全蛋液, grams: 40, egg: whole }
+      - { name: 低筋面粉, grams: 180 }
+      - { name: 盐, grams: 1 }
+bake:
+  - { tempC: 165, time: 18–20 分钟 }
+steps:
+  - 黄油打发，加入其余材料拌匀，挤出造型后烘烤。
