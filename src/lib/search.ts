@@ -1,5 +1,7 @@
 import type { Category, Recipe } from './recipe-schema';
-import { canonicalName, canonicalsForAliasSubstring, ingredientKey } from './names';
+import { canonicalName, canonicalsForAliasSubstring, englishCanonicalsForQuery, englishName, ingredientKey } from './names';
+import type { Lang } from '../i18n/ui';
+import { recipeTitle } from '../i18n/recipe-text';
 import { basisLabel } from './format';
 
 export interface IndexIngredient {
@@ -28,6 +30,7 @@ export interface IngredientHit {
 export function buildSearchIndex(
   recipes: { id: string; data: Recipe }[],
   hrefFor: (id: string) => string,
+  lang: Lang = 'zh',
 ): IndexEntry[] {
   return recipes.map(({ id, data }) => {
     const merged = new Map<string, IndexIngredient>();
@@ -40,7 +43,7 @@ export function buildSearchIndex(
         } else {
           merged.set(key, {
             key,
-            name: item.egg ? item.name : canonicalName(item.name),
+            name: lang === 'en' ? (englishName(item.name) ?? item.name) : item.egg ? item.name : canonicalName(item.name),
             grams: item.grams ?? null,
           });
         }
@@ -48,9 +51,9 @@ export function buildSearchIndex(
     }
     return {
       id,
-      title: data.title,
+      title: recipeTitle(data, lang),
       category: data.category,
-      basisLabel: basisLabel(data.basis),
+      basisLabel: basisLabel(data.basis, lang),
       href: hrefFor(id),
       ingredients: [...merged.values()],
     };
@@ -60,11 +63,15 @@ export function buildSearchIndex(
 export function searchRecipes(
   index: IndexEntry[],
   query: string,
+  lang: Lang = 'zh',
 ): { query: string; titleHits: IndexEntry[]; ingredientHits: IngredientHit[] } {
   const q = query.trim().toLowerCase();
   if (!q) return { query: '', titleHits: [], ingredientHits: [] };
-  const wanted = [q, canonicalName(q), ...canonicalsForAliasSubstring(q)].map((n) => n.toLowerCase());
-  const eggQuery = q === '鸡蛋' || q === '蛋';
+  const wanted = (lang === 'en'
+    ? [q, ...englishCanonicalsForQuery(q)]
+    : [q, canonicalName(q), ...canonicalsForAliasSubstring(q)]
+  ).map((n) => n.toLowerCase());
+  const eggQuery = lang === 'en' ? q === 'egg' || q === 'eggs' : q === '鸡蛋' || q === '蛋';
 
   const titleHits = index.filter((e) => e.title.toLowerCase().includes(q));
   const ingredientHits: IngredientHit[] = [];
@@ -81,7 +88,7 @@ export function searchRecipes(
     if (a.grams === null && b.grams !== null) return 1;
     if (b.grams === null && a.grams !== null) return -1;
     if (a.grams !== null && b.grams !== null && a.grams !== b.grams) return b.grams - a.grams;
-    return a.title.localeCompare(b.title, 'zh');
+    return a.title.localeCompare(b.title, lang === 'en' ? 'en' : 'zh');
   });
   return { query: q, titleHits, ingredientHits };
 }

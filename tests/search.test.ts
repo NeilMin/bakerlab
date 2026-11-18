@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { buildSearchIndex, searchRecipes } from '../src/lib/search';
 import { chiffon, cookies } from './fixtures/recipes';
 
-const cheese = { ...cookies, title: '奶酪曲奇', groups: [{ items: [{ name: '奶油奶酪', grams: 100 }, { name: '淡奶油', grams: 30 }] }] };
+const cheese = { ...cookies, title: '奶酪曲奇', title_en: 'Cheese Cookies', groups: [{ items: [{ name: '奶油奶酪', grams: 100 }, { name: '淡奶油', grams: 30 }] }] };
 const idx = buildSearchIndex(
   [{ id: 'chiffon', data: chiffon }, { id: 'cookies', data: cookies }, { id: 'cheese', data: cheese }],
   id => `/bakerlab/recipes/${id}/`,
@@ -37,5 +37,27 @@ describe('search', () => {
   });
   it('a substring of an alias maps to its canonical name', () => {
     expect(searchRecipes(idx, '芝士').ingredientHits.map(h => h.ingredientName)).toEqual(['奶油奶酪']);
+  });
+});
+
+describe('search (en)', () => {
+  const idxEn = buildSearchIndex(
+    [{ id: 'chiffon', data: chiffon }, { id: 'cookies', data: cookies }, { id: 'cheese', data: cheese }],
+    id => `/bakerlab/en/recipes/${id}/`, 'en',
+  );
+  const names = (q: string) => searchRecipes(idxEn, q, 'en').ingredientHits.map(h => h.ingredientName);
+  it('uses English names, sums split sugar, ignores case', () => {
+    expect(searchRecipes(idxEn, 'Caster Sugar', 'en').ingredientHits).toEqual([
+      { id: 'chiffon', title: '6-inch Chiffon Cake', href: '/bakerlab/en/recipes/chiffon/', ingredientName: 'caster sugar', grams: 70 },
+    ]);
+    expect(names('BUTTER')).toEqual(['butter']);
+  });
+  it('English synonyms and egg queries', () => {
+    expect(names('icing sugar')).toEqual(['powdered sugar']);
+    expect(names('whipping cream')).toEqual(['heavy cream']);
+    expect(names('Eggs')).toEqual(expect.arrayContaining(['egg yolks', 'egg whites', 'beaten egg']));
+  });
+  it('English titles', () => {
+    expect(searchRecipes(idxEn, 'cookies', 'en').titleHits.map(e => e.id)).toEqual(['cookies', 'cheese']);
   });
 });

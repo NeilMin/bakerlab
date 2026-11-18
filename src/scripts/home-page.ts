@@ -1,8 +1,11 @@
 import { formatGrams } from '../lib/format';
 import { searchRecipes } from '../lib/search';
 import type { IndexEntry } from '../lib/search';
+import { MESSAGES } from '../i18n/ui';
 
 export function initHomePage(root: HTMLElement): void {
+  const lang = root.dataset.lang === 'en' ? 'en' : 'zh';
+  const t = MESSAGES[lang];
   const index = JSON.parse(root.querySelector('#search-index')!.textContent!) as IndexEntry[];
   const input = root.querySelector<HTMLInputElement>('[data-search]')!;
   const results = root.querySelector<HTMLElement>('[data-results]')!;
@@ -16,7 +19,7 @@ export function initHomePage(root: HTMLElement): void {
 
   function render() {
     const raw = input.value.trim();
-    const { query, titleHits, ingredientHits } = searchRecipes(index, raw);
+    const { query, titleHits, ingredientHits } = searchRecipes(index, raw, lang);
     const hits = ingredientHits.filter((h) => inCategory(h.id));
     const matched = new Set([...titleHits.map((e) => e.id), ...hits.map((h) => h.id)]);
 
@@ -36,7 +39,7 @@ export function initHomePage(root: HTMLElement): void {
     results.replaceChildren();
     if (hits.length > 0) {
       const h = document.createElement('h2');
-      h.textContent = `用到『${raw}』的食谱（${new Set(hits.map((x) => x.id)).size}）`;
+      h.textContent = t.resultsHeading(raw, new Set(hits.map((x) => x.id)).size);
       const list = document.createElement('ul');
       for (const hit of hits) {
         const li = document.createElement('li');
@@ -48,7 +51,7 @@ export function initHomePage(root: HTMLElement): void {
         const detail = document.createElement('span');
         detail.className = 'hit-detail';
         detail.textContent =
-          hit.grams === null ? `${hit.ingredientName} 用量见食谱` : `${hit.ingredientName} 用 ${formatGrams(hit.grams)}g`;
+          hit.grams === null ? t.hitSeeRecipe(hit.ingredientName) : t.hitGrams(hit.ingredientName, formatGrams(hit.grams));
         a.append(title, detail);
         li.append(a);
         list.append(li);
@@ -58,7 +61,7 @@ export function initHomePage(root: HTMLElement): void {
     results.hidden = hits.length === 0;
 
     empty.hidden = shown > 0;
-    if (shown === 0) empty.textContent = query ? `没有找到"${raw}"相关的食谱` : '没有这个种类的食谱';
+    if (shown === 0) empty.textContent = query ? t.noResults(raw) : t.noCategory;
   }
 
   input.addEventListener('input', render);

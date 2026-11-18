@@ -7,21 +7,24 @@ import { initHomePage } from '../src/scripts/home-page';
 const cheese = {
   ...cookies,
   title: '奶酪曲奇',
+  title_en: 'Cheese Cookies',
   groups: [{ items: [{ name: '奶油奶酪', grams: 100 }, { name: '淡奶油', grams: 30 }] }],
 };
 
 // 按页面元素约定手动拼出最小的 DOM
-function mount(): HTMLElement {
+function mount(lang: 'zh' | 'en' = 'zh'): HTMLElement {
+  const base = lang === 'en' ? '/bakerlab/en' : '/bakerlab';
   const recipes = [
     { id: 'chiffon', data: chiffon },
     { id: 'cookies', data: cookies },
     { id: 'cheese', data: cheese },
   ];
-  const index = buildSearchIndex(recipes, (id) => `/bakerlab/recipes/${id}/`);
+  const index = buildSearchIndex(recipes, (id) => `${base}/recipes/${id}/`, lang);
   const root = document.createElement('div');
   root.setAttribute('data-home-root', '');
+  if (lang === 'en') root.dataset.lang = 'en';
   const cards = recipes
-    .map((r) => `<a data-card data-id="${r.id}" data-category="${r.data.category}" href="/bakerlab/recipes/${r.id}/">${r.data.title}</a>`)
+    .map((r) => `<a data-card data-id="${r.id}" data-category="${r.data.category}" href="${base}/recipes/${r.id}/">${r.data.title}</a>`)
     .join('');
   root.innerHTML = `
     <script id="search-index" type="application/json">${JSON.stringify(index)}</script>
@@ -70,5 +73,16 @@ describe('home page controller', () => {
     expect(visibleIds(root)).toEqual(['cookies', 'cheese']);
     root.querySelector<HTMLButtonElement>('[data-chip="蛋糕"]')!.click();
     expect(visibleIds(root)).toEqual([]);
+  });
+});
+
+describe('home page controller (en)', () => {
+  it('English results and empty text', () => {
+    const root = mount('en');
+    type(root.querySelector<HTMLInputElement>('[data-search]')!, 'butter');
+    expect(root.querySelector('[data-results]')!.textContent).toContain('Recipes with "butter" (1)');
+    expect(root.querySelector('[data-results]')!.textContent).toContain('butter: 150g');
+    type(root.querySelector<HTMLInputElement>('[data-search]')!, 'xyz');
+    expect(root.querySelector('[data-empty]')!.textContent).toBe('No recipes found for "xyz"');
   });
 });
