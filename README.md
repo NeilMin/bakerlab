@@ -2,6 +2,8 @@
 
 我的烘焙食谱库，一个中文静态网站：`https://weiyifei-evelyn.github.io/bakerlab/`
 
+网站有英文版：`https://weiyifei-evelyn.github.io/bakerlab/en/`
+
 - 每个食谱页都能按模具、份量或"我家有"的材料自动缩放
 - 首页可以按食谱名或食材搜索
 
