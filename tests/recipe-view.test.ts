@@ -61,7 +61,7 @@ describe('buildView (en)', () => {
     const v = buildView(cookies, { target: null, haves: { 黄油: 100 } }, 'en');
     expect(v.status.text).toBe('Short on butter: everything is ×0.67');
     expect(v.equivalentText).toBe('About 20 cookies');
-    expect(v.warningText).toBe("⚠️ Baking temperature and time don't scale. A smaller batch usually bakes faster, so start checking early. Recipe: 165°C / 330°F · 18–20 min");
+    expect(v.warningText).toBe("⚠️ Baking temperature and time don't scale. A smaller batch usually bakes faster, so start checking early. Recipe: 330°F (165°C) · 18–20 min");
   });
   it('pooled eggs, text rows, equivalent pan', () => {
     const v = buildView(chiffon, { target: null, haves: { [EGG_POOL_KEY]: 2 } }, 'en');

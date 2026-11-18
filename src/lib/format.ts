@@ -18,23 +18,23 @@ export function cToF(c: number): number {
   return Math.round(((c * 9) / 5 + 32) / 5) * 5;
 }
 
-export function formatTemp(c: number): string {
-  return `${c}°C / ${cToF(c)}°F`;
+export function formatTemp(c: number, lang: Lang = 'zh'): string {
+  return lang === 'en' ? `${cToF(c)}°F (${c}°C)` : `${c}°C / ${cToF(c)}°F`;
 }
 
 export function formatBakeStage(s: BakeStage, lang: Lang = 'zh'): string {
   const en = lang === 'en';
   const temp =
     s.tempC !== undefined
-      ? formatTemp(s.tempC)
+      ? formatTemp(s.tempC, lang)
       : [
-          s.topC !== undefined ? `${en ? 'Top heat' : '上火'} ${formatTemp(s.topC)}` : '',
-          s.bottomC !== undefined ? `${en ? 'bottom heat' : '下火'} ${formatTemp(s.bottomC)}` : '',
+          s.topC !== undefined ? `${en ? 'Top heat' : '上火'} ${formatTemp(s.topC, lang)}` : '',
+          s.bottomC !== undefined ? `${en ? 'bottom heat' : '下火'} ${formatTemp(s.bottomC, lang)}` : '',
         ]
           .filter(Boolean)
           .join(en ? ', ' : '，');
   const noteText = stageNote(s, lang);
-  const note = noteText ? (en ? ` (${noteText})` : `（${noteText}）`) : '';
+  const note = noteText ? (en ? ` — ${noteText}` : `（${noteText}）`) : '';
   return `${temp} · ${stageTime(s, lang)}${note}`;
 }
 

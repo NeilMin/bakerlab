@@ -53,12 +53,12 @@ describe('format (en)', () => {
     expect(f.basisLabel({ type: 'count', count: 30, unit: '块', unit_en: 'cookies' }, 'en')).toBe('30 cookies');
   });
   it('formatBakeStage / formatBake', () => {
-    expect(f.formatBakeStage({ tempC: 165, time: '45 分钟', time_en: '45 min' }, 'en')).toBe('165°C / 330°F · 45 min');
+    expect(f.formatBakeStage({ tempC: 165, time: '45 分钟', time_en: '45 min' }, 'en')).toBe('330°F (165°C) · 45 min');
     expect(f.formatBakeStage({ topC: 160, bottomC: 150, time: '50 分钟', time_en: '50 min' }, 'en'))
-      .toBe('Top heat 160°C / 320°F, bottom heat 150°C / 300°F · 50 min');
+      .toBe('Top heat 320°F (160°C), bottom heat 300°F (150°C) · 50 min');
     expect(f.formatBakeStage({ tempC: 180, time: '20 分钟', time_en: '20 min', note: '最后 10 分钟盖锡纸', note_en: 'cover with foil for the last 10 min' }, 'en'))
-      .toBe('180°C / 355°F · 20 min (cover with foil for the last 10 min)');
+      .toBe('355°F (180°C) · 20 min — cover with foil for the last 10 min');
     expect(f.formatBake([{ tempC: 180, time: '10 分钟', time_en: '10 min' }, { tempC: 165, time: '20 分钟', time_en: '20 min' }], 'en'))
-      .toBe('180°C / 355°F · 10 min; 165°C / 330°F · 20 min');
+      .toBe('355°F (180°C) · 10 min; 330°F (165°C) · 20 min');
   });
 });

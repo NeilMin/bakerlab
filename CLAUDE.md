@@ -34,7 +34,10 @@
    - 来源是小红书时，写 `platform_en: RedNote`
    - `title_en` 里不要有 "(Sample)"（和"示例"的规则对应）
    - `text_en` 的数字要和 `text` 完全一致，否则一致性检查（parity）会让构建失败
-   - `steps_en` / `note_en` / `notes_en` 里提到材料时，一律用词典里的英文名（`src/data/ingredients-en.ts`），例如写 caster sugar，不写 granulated sugar
+   - `steps_en` / `note_en` / `notes_en` 里提到材料时，一律用词典里的英文名（`src/data/ingredients-en.ts`），例如写 granulated sugar，不写 caster sugar
+   - 英文用美式英语（baking sheet、plastic wrap、powdered sugar 这类）
+   - 英文里的温度写成 `300°F (150°C)`：烤箱温度的华氏取最接近的 5°F，食物温度的华氏取最接近的 1°F。食谱里仍然存摄氏，不变
+   - 英文里的长度先写英寸，再在括号里写厘米，例如 `about 1/3 inch (0.8–1 cm)`
    - 全部换成克
    - 看不清的数字，以及"杯""勺""个"之类的单位，**问用户，不要猜**
    - 体积换成克的地方（如 ml 换 g）列出来，请用户确认

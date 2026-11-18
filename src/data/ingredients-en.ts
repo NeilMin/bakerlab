@@ -13,7 +13,7 @@ export const INGREDIENTS_EN: Record<string, string> = {
   酵母: 'yeast',
   盐: 'salt',
   香草精: 'vanilla extract',
-  细砂糖: 'caster sugar',
+  细砂糖: 'granulated sugar',
   糖粉: 'powdered sugar',
   红糖: 'brown sugar',
   蜂蜜: 'honey',
@@ -40,7 +40,7 @@ export const INGREDIENTS_EN: Record<string, string> = {
 export const SYNONYMS_EN: Record<string, readonly string[]> = {
   'powdered sugar': ['icing sugar', "confectioners' sugar"],
   'heavy cream': ['whipping cream', 'double cream'],
-  'caster sugar': ['superfine sugar', 'granulated sugar', 'white sugar'],
+  'granulated sugar': ['caster sugar', 'superfine sugar', 'white sugar'],
   'cake flour': ['low-gluten flour', 'pastry flour'],
   'bread flour': ['high-gluten flour', 'strong flour'],
   cornstarch: ['corn starch', 'cornflour'],

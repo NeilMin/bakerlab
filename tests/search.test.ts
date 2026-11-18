@@ -48,8 +48,9 @@ describe('search (en)', () => {
   const names = (q: string) => searchRecipes(idxEn, q, 'en').ingredientHits.map(h => h.ingredientName);
   it('uses English names, sums split sugar, ignores case', () => {
     expect(searchRecipes(idxEn, 'Caster Sugar', 'en').ingredientHits).toEqual([
-      { id: 'chiffon', title: '6-inch Chiffon Cake', href: '/bakerlab/en/recipes/chiffon/', ingredientName: 'caster sugar', grams: 70 },
+      { id: 'chiffon', title: '6-inch Chiffon Cake', href: '/bakerlab/en/recipes/chiffon/', ingredientName: 'granulated sugar', grams: 70 },
     ]);
+    expect(searchRecipes(idxEn, 'caster sugar', 'en').ingredientHits.map(h => h.ingredientName)).toEqual(['granulated sugar']);
     expect(names('BUTTER')).toEqual(['butter']);
   });
   it('English synonyms and egg queries', () => {

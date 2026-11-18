@@ -70,7 +70,7 @@ describe('recipe page controller (en)', () => {
     const root = mount(chiffon, 'en');
     const sugar = root.querySelectorAll<HTMLInputElement>('input[data-have-key="细砂糖"]');
     type(sugar[0], '50');
-    expect(root.querySelector('[data-status]')!.textContent).toBe('Short on caster sugar: everything is ×0.71');
+    expect(root.querySelector('[data-status]')!.textContent).toBe('Short on granulated sugar: everything is ×0.71');
     root.querySelector<HTMLButtonElement>('[data-reset]')!.click();
     const eggs = root.querySelectorAll<HTMLInputElement>('input[data-have-key="eggs"]');
     type(eggs[0], '2');

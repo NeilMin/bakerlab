@@ -28,7 +28,7 @@ describe('assertSlug', () => {
 
 describe('englishName', () => {
   it('goes through canonical name', () => {
-    expect(englishName('白砂糖')).toBe('caster sugar');
+    expect(englishName('白砂糖')).toBe('granulated sugar');
     expect(englishName('低粉')).toBe('cake flour');
     expect(englishName('蛋黄')).toBe('egg yolks');
     expect(englishName('不存在的材料')).toBeUndefined();
