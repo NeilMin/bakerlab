@@ -90,6 +90,7 @@ button {
 }
 
 .lang-switch {
+  margin-left: auto;
   padding: 10px 0;
   color: var(--muted);
 }
