@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import RecipeCard from './RecipeCard.astro';
+import LangSwitch from './LangSwitch.astro';
+import { getPublishedRecipes } from '../lib/recipes';
+import { buildSearchIndex } from '../lib/search';
+import { jsonForScript } from '../lib/format';
+import { CATEGORIES } from '../lib/recipe-schema';
+import { MESSAGES } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
+import { localePath } from '../i18n/path';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const m = MESSAGES[lang];
+const recipes = await getPublishedRecipes();
+const index = buildSearchIndex(recipes, (id) => localePath(lang, `recipes/${id}/`), lang);
+const present = CATEGORIES.filter((c) => recipes.some((r) => r.data.category === c));
+---
+
+<Base title="BakerLab" lang={lang} path="">
+  <main class="home" data-home-root data-lang={lang}>
+    <div class="topbar">
+      <LangSwitch lang={lang} path="" />
+    </div>
+    <header class="home-head">
+      <h1>BakerLab</h1>
+      <p>{m.tagline}</p>
+    </header>
+    {
+      recipes.length === 0 ? (
+        <p class="home-none">{m.noRecipes}</p>
+      ) : (
+        <>
+          <script id="search-index" type="application/json" set:html={jsonForScript(index)} />
+          <input class="search" type="search" data-search placeholder={m.search} aria-label={m.searchLabel} />
+          <div class="chips">
+            <button type="button" class="chip on" data-chip="全部" aria-pressed="true">{m.all}</button>
+            {present.map((c) => <button type="button" class="chip" data-chip={c} aria-pressed="false">{m.category[c]}</button>)}
+          </div>
+          <section class="results" data-results hidden />
+          <p class="home-none" data-empty hidden />
+          <div class="grid">
+            {recipes.map((r) => <RecipeCard id={r.id} recipe={r.data} lang={lang} />)}
+          </div>
+        </>
+      )
+    }
+  </main>
+</Base>
+
+<script>
+  import { initHomePage } from '../scripts/home-page';
+  const root = document.querySelector<HTMLElement>('[data-home-root]');
+  if (root?.querySelector('#search-index')) initHomePage(root);
+</script>
