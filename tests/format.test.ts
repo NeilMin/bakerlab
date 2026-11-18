@@ -42,3 +42,23 @@ describe('format', () => {
     expect(s).not.toMatch(/<\//); expect(JSON.parse(s)).toEqual({ a: '</script><b>' });
   });
 });
+
+describe('format (en)', () => {
+  it('basisLabel', () => {
+    expect(f.basisLabel({ type: 'round', size: 6, unit: '寸' }, 'en')).toBe('6-inch round pan');
+    expect(f.basisLabel({ type: 'round', size: 18, unit: 'cm' }, 'en')).toBe('18 cm round pan');
+    expect(f.basisLabel({ type: 'square', size: 8, unit: '寸' }, 'en')).toBe('8-inch square pan');
+    expect(f.basisLabel({ type: 'rect', length: 20, width: 10 }, 'en')).toBe('20×10 cm rectangular pan');
+    expect(f.basisLabel({ type: 'loaf', capacity: 450 }, 'en')).toBe('450 g loaf pan');
+    expect(f.basisLabel({ type: 'count', count: 30, unit: '块', unit_en: 'cookies' }, 'en')).toBe('30 cookies');
+  });
+  it('formatBakeStage / formatBake', () => {
+    expect(f.formatBakeStage({ tempC: 165, time: '45 分钟', time_en: '45 min' }, 'en')).toBe('165°C / 330°F · 45 min');
+    expect(f.formatBakeStage({ topC: 160, bottomC: 150, time: '50 分钟', time_en: '50 min' }, 'en'))
+      .toBe('Top heat 160°C / 320°F, bottom heat 150°C / 300°F · 50 min');
+    expect(f.formatBakeStage({ tempC: 180, time: '20 分钟', time_en: '20 min', note: '最后 10 分钟盖锡纸', note_en: 'cover with foil for the last 10 min' }, 'en'))
+      .toBe('180°C / 355°F · 20 min (cover with foil for the last 10 min)');
+    expect(f.formatBake([{ tempC: 180, time: '10 分钟', time_en: '10 min' }, { tempC: 165, time: '20 分钟', time_en: '20 min' }], 'en'))
+      .toBe('180°C / 355°F · 10 min; 165°C / 330°F · 20 min');
+  });
+});

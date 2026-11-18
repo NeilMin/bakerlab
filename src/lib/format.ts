@@ -1,4 +1,6 @@
 import type { Basis, BakeStage } from './recipe-schema';
+import type { Lang } from '../i18n/ui';
+import { stageNote, stageTime } from '../i18n/recipe-text';
 
 export function trimNumber(n: number): string {
   return (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, '');
@@ -20,25 +22,41 @@ export function formatTemp(c: number): string {
   return `${c}°C / ${cToF(c)}°F`;
 }
 
-export function formatBakeStage(s: BakeStage): string {
+export function formatBakeStage(s: BakeStage, lang: Lang = 'zh'): string {
+  const en = lang === 'en';
   const temp =
     s.tempC !== undefined
       ? formatTemp(s.tempC)
       : [
-          s.topC !== undefined ? `上火 ${formatTemp(s.topC)}` : '',
-          s.bottomC !== undefined ? `下火 ${formatTemp(s.bottomC)}` : '',
+          s.topC !== undefined ? `${en ? 'Top heat' : '上火'} ${formatTemp(s.topC)}` : '',
+          s.bottomC !== undefined ? `${en ? 'bottom heat' : '下火'} ${formatTemp(s.bottomC)}` : '',
         ]
           .filter(Boolean)
-          .join('，');
-  const note = s.note ? `（${s.note}）` : '';
-  return `${temp} · ${s.time}${note}`;
+          .join(en ? ', ' : '，');
+  const noteText = stageNote(s, lang);
+  const note = noteText ? (en ? ` (${noteText})` : `（${noteText}）`) : '';
+  return `${temp} · ${stageTime(s, lang)}${note}`;
 }
 
-export function formatBake(stages: BakeStage[]): string {
-  return stages.map(formatBakeStage).join('；');
+export function formatBake(stages: BakeStage[], lang: Lang = 'zh'): string {
+  return stages.map((s) => formatBakeStage(s, lang)).join(lang === 'en' ? '; ' : '；');
 }
 
-export function basisLabel(b: Basis): string {
+export function basisLabel(b: Basis, lang: Lang = 'zh'): string {
+  if (lang === 'en') {
+    switch (b.type) {
+      case 'round':
+        return b.unit === '寸' ? `${b.size}-inch round pan` : `${b.size} cm round pan`;
+      case 'square':
+        return b.unit === '寸' ? `${b.size}-inch square pan` : `${b.size} cm square pan`;
+      case 'rect':
+        return `${b.length}×${b.width} cm rectangular pan`;
+      case 'loaf':
+        return `${b.capacity} g loaf pan`;
+      case 'count':
+        return `${b.count} ${b.unit_en}`;
+    }
+  }
   switch (b.type) {
     case 'round':
       return b.unit === '寸' ? `${b.size} 寸圆模` : `${b.size}cm 圆模`;
