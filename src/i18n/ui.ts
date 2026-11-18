@@ -9,6 +9,7 @@ export interface Messages {
   tagline: string;
   noRecipes: string;
   search: string;
+  searchLabel: string;
   all: string;
   category: Record<Category, string>;
   noPhoto: string;
@@ -62,6 +63,7 @@ const zh: Messages = {
   tagline: '我做成功过的烘焙配方',
   noRecipes: '还没有食谱，第一个快来了。',
   search: '搜索食谱或食材…',
+  searchLabel: '搜索食谱或食材',
   all: '全部',
   category: { 蛋糕: '蛋糕', 吐司: '吐司', 饼干: '饼干', 其他: '其他' },
   noPhoto: '还没有成品照',
@@ -121,6 +123,7 @@ const en: Messages = {
   tagline: "Bakes I've made and tested myself",
   noRecipes: 'No recipes yet. The first one is coming soon.',
   search: 'Search recipes or ingredients…',
+  searchLabel: 'Search recipes or ingredients',
   all: 'All',
   category: { 蛋糕: 'Cakes', 吐司: 'Bread', 饼干: 'Cookies', 其他: 'Other' },
   noPhoto: 'No photo yet',
