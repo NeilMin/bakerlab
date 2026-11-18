@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { buildView } from '../src/lib/recipe-view';
 import { EGG_POOL_KEY } from '../src/lib/scale';
-import { chiffon, cookies, rectCake, loafBread } from './fixtures/recipes';
+import { chiffon, cookies, mixedEggs, rectCake, loafBread } from './fixtures/recipes';
 
 const none = { target: null, haves: {} };
 
@@ -52,5 +52,41 @@ describe('buildView', () => {
   it('equivalent text for rect and loaf', () => {
     expect(buildView(rectCake, { target: null, haves: { 黄油: 64 } }).equivalentText).toBe('相当于约 16×8cm 长方形模的量（长宽按同比例算）');
     expect(buildView(loafBread, { target: null, haves: { 水: 120 } }).equivalentText).toBe('相当于约 300g 吐司盒的量');
+  });
+});
+
+describe('buildView (en)', () => {
+  it('idle and butter short', () => {
+    expect(buildView(cookies, none, 'en').status.text).toBe('Fill in "I have" for anything you\'re short on — several is fine. The scarcest one sets the amount.');
+    const v = buildView(cookies, { target: null, haves: { 黄油: 100 } }, 'en');
+    expect(v.status.text).toBe('Short on butter: everything is ×0.67');
+    expect(v.equivalentText).toBe('About 20 cookies');
+    expect(v.warningText).toBe("⚠️ Baking temperature and time don't scale. A smaller batch usually bakes faster, so start checking early. Recipe: 165°C / 330°F · 18–20 min");
+  });
+  it('pooled eggs, text rows, equivalent pan', () => {
+    const v = buildView(chiffon, { target: null, haves: { [EGG_POOL_KEY]: 2 } }, 'en');
+    expect(v.status.text).toBe('Short on eggs: everything is ×0.67');
+    expect(v.rows[0]).toMatchObject({ baseText: '3 yolks', baseSub: '51g', outText: '2 yolks', outSub: '34g' });
+    expect(v.rows[5].outText).toBe('2 whites');
+    expect(v.rows[7].outText).toBe('a few drops');
+    expect(v.equivalentText).toBe('About the amount for one 4.9-inch round pan');
+  });
+  it('singular egg counts', () => {
+    const v = buildView(mixedEggs, none, 'en');
+    expect(v.rows[0].baseText).toBe('1 egg');
+    expect(v.rows[1].baseText).toBe('1 yolk');
+  });
+  it('targets', () => {
+    const t4 = { type: 'round', size: 4, unit: '寸' } as const;
+    const t8 = { type: 'round', size: 8, unit: '寸' } as const;
+    expect(buildView(chiffon, { target: t4, haves: {} }, 'en').status.text).toBe('Scaled for 4-inch round pan: everything ×0.44');
+    expect(buildView(chiffon, { target: t8, haves: { [EGG_POOL_KEY]: 2 } }, 'en').status.text)
+      .toBe("Short on eggs: everything is ×0.67. Scaling for 8-inch round pan needs ×1.78, but you don't have enough");
+    expect(buildView(chiffon, { target: t4, haves: { [EGG_POOL_KEY]: 2 } }, 'en').status.text).toBe('You have enough ✓ Everything ×0.44');
+    expect(buildView(chiffon, { target: t8, haves: {} }, 'en').warningText).toContain('A bigger batch usually needs longer');
+  });
+  it('rect and loaf equivalents', () => {
+    expect(buildView(rectCake, { target: null, haves: { 黄油: 64 } }, 'en').equivalentText).toBe('About the amount for one 16×8 cm rectangular pan (same proportions)');
+    expect(buildView(loafBread, { target: null, haves: { 水: 120 } }, 'en').equivalentText).toBe('About the amount for one 300 g loaf pan');
   });
 });

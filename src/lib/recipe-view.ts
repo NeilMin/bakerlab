@@ -1,4 +1,6 @@
 import type { Basis, Recipe } from './recipe-schema';
+import { MESSAGES, type Lang } from '../i18n/ui';
+import { itemName, itemText } from '../i18n/recipe-text';
 import { basisLabel, factorText, formatBake, formatCount, formatGrams } from './format';
 import {
   EGG_POOL_KEY,
@@ -34,14 +36,13 @@ export interface RecipeView {
   warningText: string | null;
 }
 
-const IDLE_TEXT = '在"我家有"填上不够的材料，可以填好几样。会自动按最缺的那样来算。';
 const EPS = 0.005;
 
-export function shortName(recipe: Recipe, haveKey: string): string {
-  if (haveKey === EGG_POOL_KEY) return '鸡蛋';
+export function shortName(recipe: Recipe, haveKey: string, lang: Lang = 'zh'): string {
+  if (haveKey === EGG_POOL_KEY) return MESSAGES[lang].eggPoolName;
   for (const group of recipe.groups) {
     for (const item of group.items) {
-      if (haveKeyFor(item) === haveKey) return item.name;
+      if (haveKeyFor(item) === haveKey) return itemName(item, lang);
     }
   }
   return haveKey;
@@ -57,21 +58,23 @@ function targetBasis(recipe: Recipe, target: TargetInput): Basis {
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
-function equivalentText(recipe: Recipe, f: number): string {
+function equivalentText(recipe: Recipe, f: number, lang: Lang): string {
+  const m = MESSAGES[lang];
   const eq = equivalentBasis(recipe.basis, f);
   switch (eq.type) {
     case 'count':
-      return `约 ${Math.round(eq.count)} ${eq.unit}`;
+      return m.eqCount(Math.round(eq.count), lang === 'en' ? eq.unit_en : eq.unit);
     case 'loaf':
-      return `相当于约 ${basisLabel({ ...eq, capacity: Math.round(eq.capacity) })}的量`;
+      return m.eqPan(basisLabel({ ...eq, capacity: Math.round(eq.capacity) }, lang));
     case 'rect':
-      return `相当于约 ${basisLabel({ ...eq, length: round1(eq.length), width: round1(eq.width) })}的量（长宽按同比例算）`;
+      return m.eqRect(basisLabel({ ...eq, length: round1(eq.length), width: round1(eq.width) }, lang));
     default:
-      return `相当于约 ${basisLabel({ ...eq, size: round1(eq.size) })}的量`;
+      return m.eqPan(basisLabel({ ...eq, size: round1(eq.size) }, lang));
   }
 }
 
-export function buildView(recipe: Recipe, inputs: ScaleInputs): RecipeView {
+export function buildView(recipe: Recipe, inputs: ScaleInputs, lang: Lang = 'zh'): RecipeView {
+  const m = MESSAGES[lang];
   const { target, haves } = inputs;
   const t = targetFactor(recipe.basis, target);
   const { factor: L, shortKey } = limitFactor(recipe.groups, haves);
@@ -85,15 +88,15 @@ export function buildView(recipe: Recipe, inputs: ScaleInputs): RecipeView {
       const haveKey = haveKeyFor(item);
       const short = isShort && haveKey !== null && haveKey === shortKey;
       if (item.grams === undefined) {
-        const text = item.text as string;
+        const text = itemText(item, lang) as string;
         rows.push({ haveKey, baseText: text, baseSub: null, outText: text, outSub: null, short });
       } else if (item.egg) {
         const n = eggCount(item);
         rows.push({
           haveKey,
-          baseText: `${formatCount(n)} 个`,
+          baseText: m.eggUnit(item.egg, formatCount(n)),
           baseSub: `${formatGrams(item.grams)}g`,
-          outText: `${formatCount(n * f)} 个`,
+          outText: m.eggUnit(item.egg, formatCount(n * f)),
           outSub: `${formatGrams(item.grams * f)}g`,
           short,
         });
@@ -110,32 +113,33 @@ export function buildView(recipe: Recipe, inputs: ScaleInputs): RecipeView {
     }
   }
 
-  const label = target ? basisLabel(targetBasis(recipe, target)) : '';
+  const label = target ? basisLabel(targetBasis(recipe, target), lang) : '';
   let status: RecipeView['status'];
   if (isShort) {
-    let text = `『${shortName(recipe, shortKey)}』最缺，按它算：全部 ${factorText(f)}`;
-    if (target) text += `。${label}需要 ${factorText(t)}，家里的不够`;
+    let text = m.statusShort(shortName(recipe, shortKey, lang), factorText(f));
+    if (target) text += m.statusShortTarget(label, factorText(t));
     status = { kind: 'short', text };
   } else if (hasHave) {
-    status = { kind: 'ok', text: `家里的够用 ✓ 全部 ${factorText(f)}` };
+    status = { kind: 'ok', text: m.statusOk(factorText(f)) };
   } else if (target) {
-    status = { kind: 'target', text: `按 ${label}计算：全部 ${factorText(f)}` };
+    status = { kind: 'target', text: m.statusTarget(label, factorText(f)) };
   } else {
-    status = { kind: 'idle', text: IDLE_TEXT };
+    status = { kind: 'idle', text: m.idle };
   }
 
   const changed = Math.abs(f - 1) > EPS;
   const warningText = changed
     ? f < 1
-      ? `⚠️ 烤温和时间不按比例换算，量变少通常要缩短时间，建议提前开始观察。配方：${formatBake(recipe.bake)}`
-      : `⚠️ 烤温和时间不按比例换算，量变多通常要延长时间，建议多观察。配方：${formatBake(recipe.bake)}`
+      ? m.warnLess(formatBake(recipe.bake, lang))
+      : m.warnMore(formatBake(recipe.bake, lang))
     : null;
 
   return {
     factor: f,
     rows,
     status,
-    equivalentText: isShort && changed ? equivalentText(recipe, f) : null,
+    equivalentText: isShort && changed ? equivalentText(recipe, f, lang) : null,
     warningText,
   };
 }
+
