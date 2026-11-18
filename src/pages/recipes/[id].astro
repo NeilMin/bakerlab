@@ -1,12 +1,6 @@
 ---
-import { Image } from 'astro:assets';
-import Base from '../../layouts/Base.astro';
-import ScaleTable from '../../components/ScaleTable.astro';
-import BakeInfo from '../../components/BakeInfo.astro';
+import RecipePage from '../../components/RecipePage.astro';
 import { getPublishedRecipes } from '../../lib/recipes';
-import { photoFor } from '../../lib/photos';
-import { withBase } from '../../lib/base';
-import { basisLabel } from '../../lib/format';
 
 export async function getStaticPaths() {
   const recipes = await getPublishedRecipes();
@@ -15,58 +9,6 @@ export async function getStaticPaths() {
 
 const { id } = Astro.params;
 const { recipe } = Astro.props;
-const photo = photoFor(id);
-const source = recipe.source;
-const sourceText = source?.platform || source?.author
-  ? `改编自 ${[source.platform, source.author ? `@${source.author}` : ''].filter(Boolean).join(' ')}`
-  : null;
 ---
 
-<Base title={`${recipe.title} · BakerLab`}>
-  <main class="recipe" data-recipe-root>
-    <a class="back" href={withBase('')}>← 返回首页</a>
-    {
-      photo ? (
-        <Image class="hero" src={photo} alt={recipe.title} width={1200} widths={[480, 800, 1200]} sizes="(min-width: 560px) 560px, 100vw" loading="eager" />
-      ) : (
-        <div class="hero-empty">还没有成品照</div>
-      )
-    }
-    <div class="inner">
-      <h1 class="title">{recipe.title}</h1>
-      <p class="meta">
-        {recipe.category} · {basisLabel(recipe.basis)}
-        {
-          sourceText && (
-            <>
-              {' · '}
-              {source?.url ? <a href={source.url} rel="noopener noreferrer">{sourceText}</a> : sourceText}
-            </>
-          )
-        }
-      </p>
-      <ScaleTable recipe={recipe} />
-      <BakeInfo stages={recipe.bake} />
-      <details open>
-        <summary>步骤（{recipe.steps.length} 步）</summary>
-        <ol>
-          {recipe.steps.map((s) => <li>{s}</li>)}
-        </ol>
-      </details>
-      {
-        recipe.notes && (
-          <details open>
-            <summary>我的笔记</summary>
-            <p>{recipe.notes}</p>
-          </details>
-        )
-      }
-    </div>
-  </main>
-</Base>
-
-<script>
-  import { initRecipePage } from '../../scripts/recipe-page';
-  const root = document.querySelector<HTMLElement>('[data-recipe-root]');
-  if (root) initRecipePage(root);
-</script>
+<RecipePage lang="zh" id={id} recipe={recipe} />

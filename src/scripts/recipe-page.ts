@@ -5,6 +5,7 @@ import type { TargetInput } from '../lib/scale';
 
 export function initRecipePage(root: HTMLElement): void {
   const recipe = JSON.parse(root.querySelector('#recipe-data')!.textContent!) as Recipe;
+  const lang = root.dataset.lang === 'en' ? 'en' : 'zh';
   const basis = recipe.basis;
 
   const targetEl = (name: string) => root.querySelector<HTMLInputElement>(`[data-target="${name}"]`);
@@ -52,7 +53,7 @@ export function initRecipePage(root: HTMLElement): void {
       const v = parseAmount(input.value);
       if (v !== null) haves[input.dataset.haveKey!] = v;
     }
-    const view = buildView(recipe, { target: readTarget(), haves });
+    const view = buildView(recipe, { target: readTarget(), haves }, lang);
     view.rows.forEach((row, i) => {
       const tr = root.querySelector<HTMLElement>(`tr[data-row="${i}"]`);
       if (!tr) return;

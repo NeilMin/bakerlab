@@ -1,0 +1,25 @@
+---
+import { MESSAGES } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
+import { localePath } from '../i18n/path';
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+const { lang, path } = Astro.props;
+---
+
+<nav class="lang-switch" aria-label={MESSAGES[lang].langNavLabel}>
+  {
+    lang === 'zh' ? (
+      <>
+        <b lang="zh-CN">中文</b> | <a href={localePath('en', path)} hreflang="en">EN</a>
+      </>
+    ) : (
+      <>
+        <a href={localePath('zh', path)} hreflang="zh-CN" lang="zh-CN">中文</a> | <b>EN</b>
+      </>
+    )
+  }
+</nav>

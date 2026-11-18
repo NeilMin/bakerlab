@@ -1,0 +1,111 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import LangSwitch from './LangSwitch.astro';
+import ScaleTable from './ScaleTable.astro';
+import BakeInfo from './BakeInfo.astro';
+import type { Recipe } from '../lib/recipe-schema';
+import { photoFor } from '../lib/photos';
+import { basisLabel } from '../lib/format';
+import { MESSAGES } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
+import { localePath } from '../i18n/path';
+import { recipeNotes, recipeSteps, recipeTitle, sourcePlatform } from '../i18n/recipe-text';
+
+interface Props {
+  lang: Lang;
+  id: string;
+  recipe: Recipe;
+}
+const { lang, id, recipe } = Astro.props;
+const m = MESSAGES[lang];
+const photo = photoFor(id);
+const title = recipeTitle(recipe, lang);
+const steps = recipeSteps(recipe, lang);
+const notes = recipeNotes(recipe, lang);
+const source = recipe.source;
+const platform = source ? sourcePlatform(source, lang) : undefined;
+const author = source?.author;
+const hasSource = Boolean(platform || author);
+const zhSourceText = [m.adaptedFrom, platform, author ? `@${author}` : ''].filter(Boolean).join(' ');
+---
+
+<Base title={`${title} · BakerLab`} lang={lang} path={`recipes/${id}/`}>
+  <main class="recipe" data-recipe-root data-lang={lang}>
+    <div class="topbar">
+      <a class="back" href={localePath(lang, '')}>{m.back}</a>
+      <LangSwitch lang={lang} path={`recipes/${id}/`} />
+    </div>
+    {
+      photo ? (
+        <Image class="hero" src={photo} alt={title} width={1200} widths={[480, 800, 1200]} sizes="(min-width: 560px) 560px, 100vw" loading="eager" />
+      ) : (
+        <div class="hero-empty">{m.noPhoto}</div>
+      )
+    }
+    <div class="inner">
+      <h1 class="title">{title}</h1>
+      <p class="meta">
+        {m.category[recipe.category]} · {basisLabel(recipe.basis, lang)}
+        {
+          hasSource && (
+            <>
+              {' · '}
+              {source?.url ? (
+                <a href={source.url} rel="noopener noreferrer">
+                  {lang === 'en' ? (
+                    <>
+                      {[m.adaptedFrom, platform].filter(Boolean).join(' ')}
+                      {author && (
+                        <>
+                          {' '}
+                          <span lang="zh-CN">@{author}</span>
+                        </>
+                      )}
+                    </>
+                  ) : (
+                    zhSourceText
+                  )}
+                </a>
+              ) : lang === 'en' ? (
+                <>
+                  {[m.adaptedFrom, platform].filter(Boolean).join(' ')}
+                  {author && (
+                    <>
+                      {' '}
+                      <span lang="zh-CN">@{author}</span>
+                    </>
+                  )}
+                </>
+              ) : (
+                zhSourceText
+              )}
+            </>
+          )
+        }
+      </p>
+      <ScaleTable recipe={recipe} lang={lang} />
+      <BakeInfo stages={recipe.bake} lang={lang} />
+      <details open>
+        <summary>{m.steps(steps.length)}</summary>
+        <ol>
+          {steps.map((s) => <li>{s}</li>)}
+        </ol>
+      </details>
+      {
+        notes && (
+          <details open>
+            <summary>{m.notes}</summary>
+            <p>{notes}</p>
+          </details>
+        )
+      }
+    </div>
+  </main>
+</Base>
+
+<script>
+  import { initRecipePage } from '../scripts/recipe-page';
+  const root = document.querySelector<HTMLElement>('[data-recipe-root]');
+  if (root) initRecipePage(root);
+</script>

@@ -1,16 +1,19 @@
 ---
 import type { BakeStage } from '../lib/recipe-schema';
 import { formatBakeStage } from '../lib/format';
+import { MESSAGES } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
 
 interface Props {
   stages: BakeStage[];
+  lang: Lang;
 }
-const { stages } = Astro.props;
+const { stages, lang } = Astro.props;
 ---
 
 <section class="bake">
-  <h2>烘烤</h2>
+  <h2>{MESSAGES[lang].bakeHeading}</h2>
   <ul>
-    {stages.map((stage) => <li>{formatBakeStage(stage)}</li>)}
+    {stages.map((stage) => <li>{formatBakeStage(stage, lang)}</li>)}
   </ul>
 </section>

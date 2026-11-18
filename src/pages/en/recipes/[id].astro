@@ -1,0 +1,14 @@
+---
+import RecipePage from '../../../components/RecipePage.astro';
+import { getPublishedRecipes } from '../../../lib/recipes';
+
+export async function getStaticPaths() {
+  const recipes = await getPublishedRecipes();
+  return recipes.map((r) => ({ params: { id: r.id }, props: { recipe: r.data } }));
+}
+
+const { id } = Astro.params;
+const { recipe } = Astro.props;
+---
+
+<RecipePage lang="en" id={id} recipe={recipe} />

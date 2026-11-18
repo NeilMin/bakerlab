@@ -1,17 +1,23 @@
 ---
 import type { Recipe } from '../lib/recipe-schema';
 import { basisLabel, formatCount, formatGrams, jsonForScript } from '../lib/format';
+import { MESSAGES } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
+import { groupName, itemBrand, itemName, itemNote } from '../i18n/recipe-text';
 import { buildView } from '../lib/recipe-view';
 import { EGG_POOL_KEY, haveKeyFor, needsByHaveKey } from '../lib/scale';
 
 interface Props {
   recipe: Recipe;
+  lang: Lang;
 }
-const { recipe } = Astro.props;
+const { recipe, lang } = Astro.props;
+const m = MESSAGES[lang];
 const basis = recipe.basis;
+const label = basisLabel(basis, lang);
 
 // 初始显示的是没有任何输入时的结果，和脚本第一次渲染一致
-const view = buildView(recipe, { target: null, haves: {} });
+const view = buildView(recipe, { target: null, haves: {} }, lang);
 
 const needs = needsByHaveKey(recipe.groups);
 const keyRows = new Map<string, number>();
@@ -25,11 +31,10 @@ function linkedHint(key: string): string | null {
   if ((keyRows.get(key) ?? 0) < 2) return null;
   const need = needs.get(key) as number;
   return key === EGG_POOL_KEY
-    ? `按全部鸡蛋算，共需 ${formatCount(need)} 个`
-    
+    ? m.linkedEggs(formatCount(need))
     : keyRows.get(key) === 2
-      ? `两组合计 ${formatGrams(need)}g`
-      : `${keyRows.get(key)} 处合计 ${formatGrams(need)}g`;
+      ? m.linkedTwo(formatGrams(need))
+      : m.linkedMany(keyRows.get(key) as number, formatGrams(need));
 }
 
 let rowIndex = 0;
@@ -40,10 +45,10 @@ let rowIndex = 0;
     {
       (basis.type === 'round' || basis.type === 'square') && (
         <>
-          <span>想用的模具 {basisLabel(basis)} →</span>
-          <input data-target="size" inputmode="decimal" placeholder={String(basis.size)} aria-label="想用的模具尺寸" />
-          <select data-target="unit" aria-label="单位">
-            <option value="寸" selected={basis.unit === '寸'}>寸</option>
+          <span>{m.barPan(label)}</span>
+          <input data-target="size" inputmode="decimal" placeholder={String(basis.size)} aria-label={m.ariaSize} />
+          <select data-target="unit" aria-label={m.ariaUnit}>
+            <option value="寸" selected={basis.unit === '寸'}>{m.unitCun}</option>
             <option value="cm" selected={basis.unit === 'cm'}>cm</option>
           </select>
         </>
@@ -52,10 +57,10 @@ let rowIndex = 0;
     {
       basis.type === 'rect' && (
         <>
-          <span>想用的模具 {basisLabel(basis)} →</span>
-          <input data-target="length" inputmode="decimal" placeholder={String(basis.length)} aria-label="长" />
+          <span>{m.barPan(label)}</span>
+          <input data-target="length" inputmode="decimal" placeholder={String(basis.length)} aria-label={m.ariaLength} />
           <span>×</span>
-          <input data-target="width" inputmode="decimal" placeholder={String(basis.width)} aria-label="宽" />
+          <input data-target="width" inputmode="decimal" placeholder={String(basis.width)} aria-label={m.ariaWidth} />
           <span>cm</span>
         </>
       )
@@ -63,8 +68,8 @@ let rowIndex = 0;
     {
       basis.type === 'loaf' && (
         <>
-          <span>吐司盒 {basis.capacity}g →</span>
-          <input data-target="capacity" inputmode="decimal" placeholder={String(basis.capacity)} aria-label="吐司盒容量" />
+          <span>{m.barLoaf(basis.capacity, label)}</span>
+          <input data-target="capacity" inputmode="decimal" placeholder={String(basis.capacity)} aria-label={m.ariaCapacity} />
           <span>g</span>
         </>
       )
@@ -72,29 +77,29 @@ let rowIndex = 0;
     {
       basis.type === 'count' && (
         <>
-          <span>原来 {basisLabel(basis)}，想做</span>
-          <input data-target="count" inputmode="decimal" placeholder={String(basis.count)} aria-label="想做的数量" />
-          <span>{basis.unit}</span>
+          <span>{m.barCount(label)}</span>
+          <input data-target="count" inputmode="decimal" placeholder={String(basis.count)} aria-label={m.ariaCount} />
+          <span>{lang === 'en' ? basis.unit_en : basis.unit}</span>
         </>
       )
     }
   </div>
   <div data-status data-kind={view.status.kind}>{view.status.text}</div>
   <div data-equivalent hidden></div>
-  <button type="button" data-reset>清空</button>
+  <button type="button" data-reset>{m.reset}</button>
 </div>
 
 <table class="cmp">
   <thead>
-    <tr><th>材料 · 品牌</th><th>成功配方</th><th>我家有</th><th>这次要用</th></tr>
+    <tr>{m.headers.map((h) => <th>{h}</th>)}</tr>
   </thead>
   <tbody>
     {
       recipe.groups.map((group) => (
         <>
-          {group.name && (
+          {groupName(group, lang) && (
             <tr>
-              <td class="group" colspan="4">{group.name}</td>
+              <td class="group" colspan="4">{groupName(group, lang)}</td>
             </tr>
           )}
           {group.items.map((item) => {
@@ -105,9 +110,9 @@ let rowIndex = 0;
             return (
               <tr data-row={i}>
                 <td>
-                  {item.name}
-                  {item.brand && <span class="brand">{item.brand}</span>}
-                  {item.note && <span class="brand">{item.note}</span>}
+                  {itemName(item, lang)}
+                  {itemBrand(item, lang) && <span class="brand">{itemBrand(item, lang)}</span>}
+                  {itemNote(item, lang) && <span class="brand">{itemNote(item, lang)}</span>}
                 </td>
                 <td>
                   {row.baseText}
@@ -118,11 +123,11 @@ let rowIndex = 0;
                     <input
                       data-have-key={key}
                       inputmode="decimal"
-                      placeholder={key === EGG_POOL_KEY ? '个' : 'g'}
-                      aria-label={key === EGG_POOL_KEY ? '家里有几个鸡蛋' : `家里的${item.name}`}
+                      placeholder={key === EGG_POOL_KEY ? m.eggPlaceholder : 'g'}
+                      aria-label={key === EGG_POOL_KEY ? m.ariaEggs : m.ariaHave(itemName(item, lang))}
                     />
                   )}
-                  {key === EGG_POOL_KEY && <span class="brand">填鸡蛋个数</span>}
+                  {key === EGG_POOL_KEY && <span class="brand">{m.eggHint}</span>}
                   {hint && <span class="brand">{hint}</span>}
                 </td>
                 <td class="out">

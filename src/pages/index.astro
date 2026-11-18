@@ -12,7 +12,7 @@ const index = buildSearchIndex(recipes, (id) => withBase(`recipes/${id}/`));
 const present = CATEGORIES.filter((c) => recipes.some((r) => r.data.category === c));
 ---
 
-<Base title="BakerLab">
+<Base title="BakerLab" lang="zh" path="">
   <main class="home" data-home-root>
     <header class="home-head">
       <h1>BakerLab</h1>

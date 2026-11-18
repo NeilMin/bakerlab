@@ -6,9 +6,10 @@ import { haveKeyFor } from '../src/lib/scale';
 import { initRecipePage } from '../src/scripts/recipe-page';
 
 // 按页面元素约定手动拼出最小的 DOM
-function mount(recipe: Recipe): HTMLElement {
+function mount(recipe: Recipe, lang?: 'en'): HTMLElement {
   const root = document.createElement('div');
   root.setAttribute('data-recipe-root', '');
+  if (lang) root.dataset.lang = lang;
   let rows = '';
   let i = 0;
   for (const group of recipe.groups) {
@@ -61,5 +62,20 @@ describe('recipe page controller', () => {
     root.querySelector<HTMLButtonElement>('[data-reset]')!.click();
     expect(root.querySelector('[data-status]')!.textContent).toContain('在"我家有"填上不够的材料');
     expect(root.querySelector<HTMLElement>('[data-warning]')!.hidden).toBe(true);
+  });
+});
+
+describe('recipe page controller (en)', () => {
+  it('English status, egg units and reset', () => {
+    const root = mount(chiffon, 'en');
+    const sugar = root.querySelectorAll<HTMLInputElement>('input[data-have-key="细砂糖"]');
+    type(sugar[0], '50');
+    expect(root.querySelector('[data-status]')!.textContent).toBe('Short on caster sugar: everything is ×0.71');
+    root.querySelector<HTMLButtonElement>('[data-reset]')!.click();
+    const eggs = root.querySelectorAll<HTMLInputElement>('input[data-have-key="eggs"]');
+    type(eggs[0], '2');
+    expect(root.querySelector('tr[data-row="0"] [data-out]')!.textContent).toBe('2 yolks');
+    root.querySelector<HTMLButtonElement>('[data-reset]')!.click();
+    expect(root.querySelector('[data-status]')!.textContent).toContain('Fill in "I have"');
   });
 });
