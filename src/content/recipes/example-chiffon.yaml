@@ -1,26 +1,32 @@
 title: （示例）6 寸戚风蛋糕
+title_en: (Sample) 6-inch Chiffon Cake
 category: 蛋糕
 draft: true
 added: 2026-11-16
 basis: { type: round, size: 6, unit: 寸 }
 source:
   platform: 小红书
+  platform_en: RedNote
   author: 示例作者
   url: https://www.xiaohongshu.com/explore/example
 groups:
   - name: 蛋黄糊
+    name_en: Yolk batter
     items:
       - { name: 蛋黄, grams: 51, egg: yolk }
       - { name: 细砂糖, grams: 20 }
-      - { name: 牛奶, grams: 45, brand: 示例牛奶 }
+      - { name: 牛奶, grams: 45, brand: 示例牛奶, brand_en: Sample Milk }
       - { name: 玉米油, grams: 30 }
       - { name: 低筋面粉, grams: 50 }
   - name: 蛋白霜
+    name_en: Meringue
     items:
       - { name: 蛋白, grams: 99, egg: white }
       - { name: 细砂糖, grams: 50 }
-      - { name: 柠檬汁, text: 几滴 }
+      - { name: 柠檬汁, text: 几滴, text_en: a few drops }
 bake:
-  - { topC: 150, bottomC: 140, time: 50 分钟 }
+  - { topC: 150, bottomC: 140, time: 50 分钟, time_en: 50 min }
 steps:
   - 按配方做蛋黄糊和蛋白霜，混合后入模烘烤。
+steps_en:
+  - "Make the yolk batter and the meringue, fold together, pour into the pan and bake."

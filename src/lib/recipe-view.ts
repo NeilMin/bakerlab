@@ -50,7 +50,7 @@ export function shortName(recipe: Recipe, haveKey: string): string {
 function targetBasis(recipe: Recipe, target: TargetInput): Basis {
   if (target.type === 'count') {
     const b = recipe.basis as Extract<Basis, { type: 'count' }>;
-    return { type: 'count', count: target.count, unit: b.unit };
+    return { type: 'count', count: target.count, unit: b.unit, unit_en: b.unit_en };
   }
   return target as Basis;
 }

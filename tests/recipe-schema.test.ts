@@ -32,3 +32,34 @@ describe('recipeSchema', () => {
     expect(ok({ ...cookies, source: { url: 'data:text/html,hi' } })).toBe(false);
   });
 });
+
+describe('English fields', () => {
+  it('requires title_en, steps_en of equal length, time_en and count unit_en', () => {
+    const { title_en, ...noTitle } = cookies;
+    expect(ok(noTitle)).toBe(false);
+    expect(ok({ ...cookies, steps_en: [] })).toBe(false);
+    expect(ok({ ...cookies, bake: [{ tempC: 165, time: '18 分钟' }] })).toBe(false);
+    expect(ok({ ...cookies, basis: { type: 'count', count: 30, unit: '块' } })).toBe(false);
+  });
+  it('requires _en for note, text, notes and group name when present', () => {
+    expect(ok(withItem({ name: '黄油', grams: 10, note: '软化' }))).toBe(false);
+    expect(ok(withItem({ name: '柠檬汁', text: '几滴' }))).toBe(false);
+    expect(ok({ ...cookies, notes: '好吃' })).toBe(false);
+    expect(ok({ ...cookies, groups: [{ name: '面团', items: [{ name: '黄油', grams: 10 }] }] })).toBe(false);
+  });
+  it('requires brand_en / platform_en only when the original has Chinese', () => {
+    expect(ok(withItem({ name: '黄油', grams: 10, brand: '安佳' }))).toBe(false);
+    expect(ok(withItem({ name: '黄油', grams: 10, brand: '安佳', brand_en: 'Anchor' }))).toBe(true);
+    expect(ok(withItem({ name: '黄油', grams: 10, brand: 'Kerrygold' }))).toBe(true);
+    expect(ok({ ...cookies, source: { platform: '小红书' } })).toBe(false);
+    expect(ok({ ...cookies, source: { platform: '小红书', platform_en: 'RedNote' } })).toBe(true);
+  });
+  it('rejects ingredients missing from the English dictionary', () => {
+    expect(ok(withItem({ name: '神秘粉', grams: 10 }))).toBe(false);
+  });
+  it('rejects unknown keys (catches unquoted commas in YAML flow maps)', () => {
+    expect(ok(withItem({ name: '黄油', grams: 10, note: '软化', note_en: 'Unsalted', 'softened at room temperature': null }))).toBe(false);
+    expect(ok({ ...cookies, titel_en: 'typo' })).toBe(false);
+  });
+});
+

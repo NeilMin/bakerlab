@@ -13,12 +13,12 @@ describe('format', () => {
     expect(f.cToF(165)).toBe(330); expect(f.cToF(150)).toBe(300); expect(f.cToF(180)).toBe(355); expect(f.cToF(200)).toBe(390); expect(f.cToF(140)).toBe(285);
   });
   it('formatBakeStage', () => {
-    expect(f.formatBakeStage({ tempC: 165, time: '45 分钟' })).toBe('165°C / 330°F · 45 分钟');
-    expect(f.formatBakeStage({ topC: 160, bottomC: 150, time: '50 分钟' })).toBe('上火 160°C / 320°F，下火 150°C / 300°F · 50 分钟');
-    expect(f.formatBakeStage({ tempC: 180, time: '20 分钟', note: '最后 10 分钟盖锡纸' })).toBe('180°C / 355°F · 20 分钟（最后 10 分钟盖锡纸）');
+    expect(f.formatBakeStage({ tempC: 165, time: '45 分钟', time_en: 'x' })).toBe('165°C / 330°F · 45 分钟');
+    expect(f.formatBakeStage({ topC: 160, bottomC: 150, time: '50 分钟', time_en: 'x' })).toBe('上火 160°C / 320°F，下火 150°C / 300°F · 50 分钟');
+    expect(f.formatBakeStage({ tempC: 180, time: '20 分钟', time_en: 'x', note: '最后 10 分钟盖锡纸' })).toBe('180°C / 355°F · 20 分钟（最后 10 分钟盖锡纸）');
   });
   it('formatBake joins stages with ；', () => {
-    expect(f.formatBake([{ tempC: 180, time: '10 分钟' }, { tempC: 165, time: '20 分钟' }])).toBe('180°C / 355°F · 10 分钟；165°C / 330°F · 20 分钟');
+    expect(f.formatBake([{ tempC: 180, time: '10 分钟', time_en: 'x' }, { tempC: 165, time: '20 分钟', time_en: 'x' }])).toBe('180°C / 355°F · 10 分钟；165°C / 330°F · 20 分钟');
   });
   it('factorText', () => {
     expect(f.factorText(2 / 3)).toBe('×0.67');
@@ -29,7 +29,7 @@ describe('format', () => {
     expect(f.basisLabel({ type: 'square', size: 8, unit: '寸' })).toBe('8 寸方模');
     expect(f.basisLabel({ type: 'rect', length: 20, width: 10 })).toBe('20×10cm 长方形模');
     expect(f.basisLabel({ type: 'loaf', capacity: 450 })).toBe('450g 吐司盒');
-    expect(f.basisLabel({ type: 'count', count: 30, unit: '块' })).toBe('30 块');
+    expect(f.basisLabel({ type: 'count', count: 30, unit: '块', unit_en: 'cookies' })).toBe('30 块');
   });
   it('parseAmount handles Chinese IME input', () => {
     expect(f.parseAmount('100')).toBe(100); expect(f.parseAmount('１００')).toBe(100);
