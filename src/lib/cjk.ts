@@ -13,8 +13,8 @@ export function visibleChinese(html: string): string | null {
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
   // lang="zh-CN" 的元素（含内部）是有意保留的中文，如语言切换
-  h = h.replace(new RegExp(`<(?:${VOID_TAGS})\\b[^>]*\\blang=["']zh-CN["'][^>]*>`, 'gi'), '');
-  h = h.replace(/<(\w+)\b[^>]*\blang=["']zh-CN["'][^>]*>[\s\S]*?<\/\1>/gi, '');
+  h = h.replace(new RegExp(`<(?:${VOID_TAGS})\\b[^>]*\\slang=["']zh-CN["'][^>]*>`, 'gi'), '');
+  h = h.replace(/<(\w+)\b[^>]*\slang=["']zh-CN["'][^>]*>[\s\S]*?<\/\1>/gi, '');
 
   const attrs: string[] = [];
   for (const m of h.matchAll(/\s(?:alt|title|aria-label|placeholder)=(?:"([^"]*)"|'([^']*)')/gi)) {

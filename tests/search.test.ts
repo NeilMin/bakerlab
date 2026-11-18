@@ -60,4 +60,11 @@ describe('search (en)', () => {
   it('English titles', () => {
     expect(searchRecipes(idxEn, 'cookies', 'en').titleHits.map(e => e.id)).toEqual(['cookies', 'cheese']);
   });
+  it('ignores apostrophes, hyphens and spaces in English queries', () => {
+    expect(names('confectioners sugar')).toEqual(['powdered sugar']);
+    const bread = { ...cookies, title: '面包', title_en: 'Bread', groups: [{ items: [{ name: '中筋面粉', grams: 300 }] }] };
+    const idxBread = buildSearchIndex([{ id: 'bread', data: bread }], id => `/bakerlab/en/recipes/${id}/`, 'en');
+    expect(searchRecipes(idxBread, 'all purpose flour', 'en').ingredientHits.map(h => h.ingredientName)).toEqual(['all-purpose flour']);
+    expect(searchRecipes(idxEn, '6 inch', 'en').titleHits.map(e => e.id)).toEqual(['chiffon']);
+  });
 });

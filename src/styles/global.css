@@ -83,6 +83,11 @@ button {
   font-size: 13px;
 }
 
+.home .topbar {
+  padding-left: 0;
+  padding-right: 0;
+}
+
 .topbar .back {
   display: block;
   padding: 10px 0;
@@ -97,6 +102,8 @@ button {
 
 .lang-switch a {
   text-decoration: none;
+  padding: 10px 6px;
+  margin: -10px -6px;
 }
 
 .lang-switch b {
@@ -202,6 +209,10 @@ table.cmp td:first-child {
   text-align: left;
 }
 
+table.cmp td:first-child::first-letter {
+  text-transform: uppercase;
+}
+
 table.cmp td {
   text-align: right;
   padding: 6px 3px;
@@ -231,7 +242,7 @@ tr.short td {
 }
 
 tr.short td:first-child::after {
-  content: ' ⚠️最缺';
+  content: ' ' attr(data-short-label);
   font-size: 11px;
   color: #b4442f;
 }

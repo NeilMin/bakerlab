@@ -34,15 +34,16 @@ export function englishName(name: string): string | undefined {
   return INGREDIENTS_EN[canonicalName(name)];
 }
 
-const squash = (s: string) => s.replace(/\s+/g, '').toLowerCase();
+/** 英文搜索归一化：转小写，只保留 a-z0-9（去掉空格、连字符、撇号等）。 */
+export const squashEn = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
-/** 英文标准名里，有别名等于或包含 query 的那些。query 内部空格会被忽略，不区分大小写。 */
+/** 英文标准名里，有别名等于或包含 query 的那些。query 会按 squashEn 归一化（忽略大小写、空格和标点）。 */
 export function englishCanonicalsForQuery(query: string): string[] {
-  const q = squash(query);
+  const q = squashEn(query);
   if (!q) return [];
   const found: string[] = [];
   for (const [canonical, aliases] of Object.entries(SYNONYMS_EN)) {
-    if ([canonical, ...aliases].some((a) => squash(a).includes(q))) found.push(canonical);
+    if ([canonical, ...aliases].some((a) => squashEn(a).includes(q))) found.push(canonical);
   }
   return found;
 }

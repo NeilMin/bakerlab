@@ -23,4 +23,7 @@ describe('visibleChinese', () => {
     expect(visibleChinese('<input data-have-key="细砂糖" placeholder="g">')).toBeNull();
     expect(visibleChinese('<option value="寸">in</option>')).toBeNull();
   });
+  it('does not treat data-lang="zh-CN" as a lang attribute', () => {
+    expect(visibleChinese('<div data-lang="zh-CN">中文</div>')).not.toBeNull();
+  });
 });

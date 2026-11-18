@@ -7,6 +7,7 @@ import BakeInfo from './BakeInfo.astro';
 import type { Recipe } from '../lib/recipe-schema';
 import { photoFor } from '../lib/photos';
 import { basisLabel } from '../lib/format';
+import { hasChinese } from '../lib/cjk';
 import { MESSAGES } from '../i18n/ui';
 import type { Lang } from '../i18n/ui';
 import { localePath } from '../i18n/path';
@@ -28,6 +29,10 @@ const platform = source ? sourcePlatform(source, lang) : undefined;
 const author = source?.author;
 const hasSource = Boolean(platform || author);
 const zhSourceText = [m.adaptedFrom, platform, author ? `@${author}` : ''].filter(Boolean).join(' ');
+const authorHasChinese = author ? hasChinese(author) : false;
+const Wrap = source?.url ? 'a' : Fragment;
+const wrapProps = source?.url ? { href: source.url, rel: 'noopener noreferrer' } : {};
+const enSourceText = [m.adaptedFrom, platform].filter(Boolean).join(' ');
 ---
 
 <Base title={`${title} · BakerLab`} lang={lang} path={`recipes/${id}/`}>
@@ -51,35 +56,21 @@ const zhSourceText = [m.adaptedFrom, platform, author ? `@${author}` : ''].filte
           hasSource && (
             <>
               {' · '}
-              {source?.url ? (
-                <a href={source.url} rel="noopener noreferrer">
-                  {lang === 'en' ? (
-                    <>
-                      {[m.adaptedFrom, platform].filter(Boolean).join(' ')}
-                      {author && (
-                        <>
-                          {' '}
-                          <span lang="zh-CN">@{author}</span>
-                        </>
-                      )}
-                    </>
-                  ) : (
-                    zhSourceText
-                  )}
-                </a>
-              ) : lang === 'en' ? (
-                <>
-                  {[m.adaptedFrom, platform].filter(Boolean).join(' ')}
-                  {author && (
-                    <>
-                      {' '}
-                      <span lang="zh-CN">@{author}</span>
-                    </>
-                  )}
-                </>
-              ) : (
-                zhSourceText
-              )}
+              <Wrap {...wrapProps}>
+                {lang === 'en' ? (
+                  <>
+                    {enSourceText}
+                    {author && (
+                      <>
+                        {' '}
+                        {authorHasChinese ? <span lang="zh-CN">@{author}</span> : `@${author}`}
+                      </>
+                    )}
+                  </>
+                ) : (
+                  zhSourceText
+                )}
+              </Wrap>
             </>
           )
         }

@@ -64,9 +64,12 @@ for (const id of enIds) {
   if (!existsSync(join(DIST, 'en', 'recipes', id, 'index.html'))) problems.push(`缺少 dist/en/recipes/${id}/index.html`);
 }
 
-// 3. English pages must not show Chinese.
+// 3. English pages must exist, be tagged lang="en", and not show Chinese.
+if (!existsSync(join(DIST, 'en', 'index.html'))) problems.push('缺少 dist/en/index.html');
 for (const file of htmlFiles(join(DIST, 'en'))) {
-  const found = visibleChinese(readFileSync(file, 'utf8'));
+  const html = readFileSync(file, 'utf8');
+  if (!html.includes('<html lang="en"')) problems.push(`英文页面 ${file} 没有 <html lang="en"`);
+  const found = visibleChinese(html);
   if (found !== null) problems.push(`英文页面 ${file} 里有中文：${found}`);
 }
 

@@ -1,6 +1,6 @@
 # BakerLab
 
-我的烘焙食谱库，一个中文静态网站：`https://weiyifei-evelyn.github.io/bakerlab/`
+我的烘焙食谱库，一个中英双语静态网站：`https://weiyifei-evelyn.github.io/bakerlab/`
 
 网站有英文版：`https://weiyifei-evelyn.github.io/bakerlab/en/`
 

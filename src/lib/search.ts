@@ -1,7 +1,7 @@
 import type { Category, Recipe } from './recipe-schema';
-import { canonicalName, canonicalsForAliasSubstring, englishCanonicalsForQuery, englishName, ingredientKey } from './names';
+import { canonicalName, canonicalsForAliasSubstring, englishCanonicalsForQuery, ingredientKey, squashEn } from './names';
 import type { Lang } from '../i18n/ui';
-import { recipeTitle } from '../i18n/recipe-text';
+import { itemName, recipeTitle } from '../i18n/recipe-text';
 import { basisLabel } from './format';
 
 export interface IndexIngredient {
@@ -43,7 +43,7 @@ export function buildSearchIndex(
         } else {
           merged.set(key, {
             key,
-            name: lang === 'en' ? (englishName(item.name) ?? item.name) : item.egg ? item.name : canonicalName(item.name),
+            name: lang === 'zh' && !item.egg ? canonicalName(item.name) : itemName(item, lang),
             grams: item.grams ?? null,
           });
         }
@@ -65,21 +65,25 @@ export function searchRecipes(
   query: string,
   lang: Lang = 'zh',
 ): { query: string; titleHits: IndexEntry[]; ingredientHits: IngredientHit[] } {
+  const en = lang === 'en';
   const q = query.trim().toLowerCase();
   if (!q) return { query: '', titleHits: [], ingredientHits: [] };
-  const wanted = (lang === 'en'
+  // 英文：只保留 a-z0-9 再做子串匹配；中文：保持原样
+  const norm = (s: string) => (en ? squashEn(s) : s.toLowerCase());
+  const nq = norm(q);
+  const wanted = (en
     ? [q, ...englishCanonicalsForQuery(q)]
     : [q, canonicalName(q), ...canonicalsForAliasSubstring(q)]
-  ).map((n) => n.toLowerCase());
-  const eggQuery = lang === 'en' ? q === 'egg' || q === 'eggs' : q === '鸡蛋' || q === '蛋';
+  ).map(norm);
+  const eggQuery = en ? q === 'egg' || q === 'eggs' : q === '鸡蛋' || q === '蛋';
 
-  const titleHits = index.filter((e) => e.title.toLowerCase().includes(q));
+  const titleHits = index.filter((e) => nq !== '' && norm(e.title).includes(nq));
   const ingredientHits: IngredientHit[] = [];
   for (const e of index) {
     for (const ing of e.ingredients) {
-      const name = ing.name.toLowerCase();
+      const name = norm(ing.name);
       const isEgg = ing.key.includes('#');
-      if (wanted.some((w) => name.includes(w)) || (eggQuery && isEgg)) {
+      if (wanted.some((w) => w !== '' && name.includes(w)) || (eggQuery && isEgg)) {
         ingredientHits.push({ id: e.id, title: e.title, href: e.href, ingredientName: ing.name, grams: ing.grams });
       }
     }

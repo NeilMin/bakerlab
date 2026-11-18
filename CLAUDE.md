@@ -31,6 +31,10 @@
    - 品牌或平台名里有中文时，要写 `brand_en` / `platform_en`
    - YAML 一行写法 `{ … }` 里，带逗号的英文要加双引号
    - 翻译步骤时，数字、温度、时间和中文完全一致
+   - 来源是小红书时，写 `platform_en: RedNote`
+   - `title_en` 里不要有 "(Sample)"（和"示例"的规则对应）
+   - `text_en` 的数字要和 `text` 完全一致，否则一致性检查（parity）会让构建失败
+   - `steps_en` / `note_en` / `notes_en` 里提到材料时，一律用词典里的英文名（`src/data/ingredients-en.ts`），例如写 caster sugar，不写 granulated sugar
    - 全部换成克
    - 看不清的数字，以及"杯""勺""个"之类的单位，**问用户，不要猜**
    - 体积换成克的地方（如 ml 换 g）列出来，请用户确认

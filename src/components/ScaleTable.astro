@@ -109,7 +109,7 @@ let rowIndex = 0;
             const hint = key === null ? null : linkedHint(key);
             return (
               <tr data-row={i}>
-                <td>
+                <td data-short-label={m.shortTag}>
                   {itemName(item, lang)}
                   {itemBrand(item, lang) && <span class="brand">{itemBrand(item, lang)}</span>}
                   {itemNote(item, lang) && <span class="brand">{itemNote(item, lang)}</span>}

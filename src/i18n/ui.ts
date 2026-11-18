@@ -35,6 +35,7 @@ export interface Messages {
   reset: string;
   eggPlaceholder: string;
   eggHint: string;
+  shortTag: string;
   linkedEggs: (n: string) => string;
   linkedTwo: (g: string) => string;
   linkedMany: (rows: number, g: string) => string;
@@ -89,6 +90,7 @@ const zh: Messages = {
   reset: '清空',
   eggPlaceholder: '个',
   eggHint: '填鸡蛋个数',
+  shortTag: '⚠️最缺',
   linkedEggs: (n) => `按全部鸡蛋算，共需 ${n} 个`,
   linkedTwo: (g) => `两组合计 ${g}g`,
   linkedMany: (rows, g) => `${rows} 处合计 ${g}g`,
@@ -149,6 +151,7 @@ const en: Messages = {
   reset: 'Clear',
   eggPlaceholder: 'eggs',
   eggHint: 'Number of eggs',
+  shortTag: '⚠️ runs out first',
   linkedEggs: (n) => `Whole eggs needed in total: ${n}`,
   linkedTwo: (g) => `Both rows together: ${g}g`,
   linkedMany: (rows, g) => `${rows} rows together: ${g}g`,

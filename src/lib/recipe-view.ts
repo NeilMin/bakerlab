@@ -142,4 +142,3 @@ export function buildView(recipe: Recipe, inputs: ScaleInputs, lang: Lang = 'zh'
     warningText,
   };
 }
-
