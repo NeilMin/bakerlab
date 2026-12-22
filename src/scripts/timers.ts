@@ -11,12 +11,16 @@ export interface TimerEffects {
   keepAwake(on: boolean): void;
 }
 
+/** 超过 2 小时的计时器（比如冷藏 12 小时）不让屏幕一直亮着。 */
+const MAX_AWAKE_SECONDS = 2 * 60 * 60;
+
 /** 步骤里的时长按钮：点一下开始倒计时，再点取消；到点显示"时间到"并响一声。 */
 export function initTimers(root: HTMLElement, lang: Lang, effects: TimerEffects, now: () => number = () => Date.now()): void {
   const m = MESSAGES[lang];
   const live = root.querySelector<HTMLElement>('[data-timer-live]');
   // 按"到点时刻"计时：切到后台再回来，剩余时间也是准的
   const deadlines = new Map<HTMLElement, number>();
+  const awake = new Set<HTMLElement>();
   let interval: ReturnType<typeof setInterval> | null = null;
 
   function setIdle(t: HTMLElement) {
@@ -26,10 +30,14 @@ export function initTimers(root: HTMLElement, lang: Lang, effects: TimerEffects,
     t.setAttribute('aria-label', m.ariaTimer(t.dataset.label ?? ''));
   }
 
-  function stop() {
-    if (interval !== null) clearInterval(interval);
-    interval = null;
-    effects.keepAwake(false);
+  /** 这个计时器不再走了（到点或取消）：需要时关掉常亮和每秒刷新。 */
+  function release(t: HTMLElement) {
+    deadlines.delete(t);
+    if (awake.delete(t) && awake.size === 0) effects.keepAwake(false);
+    if (deadlines.size === 0 && interval !== null) {
+      clearInterval(interval);
+      interval = null;
+    }
   }
 
   function refresh() {
@@ -41,7 +49,7 @@ export function initTimers(root: HTMLElement, lang: Lang, effects: TimerEffects,
         t.setAttribute('aria-label', m.ariaTimerRunning(label, t.textContent));
         continue;
       }
-      deadlines.delete(t);
+      release(t);
       t.classList.remove('run');
       t.classList.add('done');
       t.setAttribute('aria-pressed', 'false');
@@ -49,7 +57,6 @@ export function initTimers(root: HTMLElement, lang: Lang, effects: TimerEffects,
       t.setAttribute('aria-label', m.ariaTimerDone(label));
       if (live) live.textContent = m.ariaTimerDone(label);
       effects.ding();
-      if (deadlines.size === 0) stop();
     }
   }
 
@@ -57,9 +64,8 @@ export function initTimers(root: HTMLElement, lang: Lang, effects: TimerEffects,
     const t = (e.target as HTMLElement).closest<HTMLElement>('.timer[data-timer]');
     if (!t || !root.contains(t)) return;
     if (deadlines.has(t)) {
-      deadlines.delete(t);
+      release(t);
       setIdle(t);
-      if (deadlines.size === 0) stop();
       return;
     }
     if (t.classList.contains('done')) {
@@ -67,13 +73,15 @@ export function initTimers(root: HTMLElement, lang: Lang, effects: TimerEffects,
       return;
     }
     effects.prime();
-    deadlines.set(t, now() + Number(t.dataset.timer) * 1000);
+    const seconds = Number(t.dataset.timer);
+    deadlines.set(t, now() + seconds * 1000);
     t.classList.add('run');
     t.setAttribute('aria-pressed', 'true');
-    if (deadlines.size === 1) {
-      effects.keepAwake(true);
-      interval = setInterval(refresh, 1000);
+    if (seconds <= MAX_AWAKE_SECONDS) {
+      awake.add(t);
+      if (awake.size === 1) effects.keepAwake(true);
     }
+    if (interval === null) interval = setInterval(refresh, 1000);
     refresh();
   });
 

@@ -7,6 +7,7 @@ function mount(): HTMLElement {
   root.innerHTML = `
     <button type="button" class="timer" data-timer="900" data-label="15 分钟" aria-label="开始 15 分钟倒计时">15 分钟</button>
     <button type="button" class="timer" data-timer="300" data-label="5 分钟" aria-label="开始 5 分钟倒计时">5 分钟</button>
+    <button type="button" class="timer" data-timer="43200" data-label="12–24 小时" aria-label="开始 12–24 小时倒计时">12–24 小时</button>
     <span data-timer-live aria-live="polite"></span>`;
   document.body.replaceChildren(root);
   return root;
@@ -110,6 +111,21 @@ describe('step timers', () => {
     expect(live.textContent).toBe('15 分钟倒计时：时间到');
     t15.click();
     expect(t15.getAttribute('aria-label')).toBe('开始 15 分钟倒计时');
+  });
+
+  it('timers longer than 2 hours do not keep the screen awake', () => {
+    initTimers(root, 'zh', fx);
+    const long = root.querySelectorAll<HTMLButtonElement>('.timer')[2];
+    long.click();
+    expect(long.classList.contains('run')).toBe(true);
+    expect(fx.keepAwake).not.toHaveBeenCalled();
+    t5.click();
+    expect(fx.keepAwake.mock.calls).toEqual([[true]]);
+    t5.click();
+    expect(fx.keepAwake.mock.calls).toEqual([[true], [false]]);
+    expect(long.classList.contains('run')).toBe(true);
+    vi.advanceTimersByTime(1000);
+    expect(long.textContent).toBe('11:59:59');
   });
 
   it('English label', () => {
