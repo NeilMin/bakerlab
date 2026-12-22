@@ -1,0 +1,159 @@
+:root {
+  /* 桌面和纸 */
+  --desk: #d8c3a0;
+  --desk-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .12 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper: #fffbf3;
+  --paper-under: #efe5d3;
+  --ink: #3d2b1f;
+  --muted: #8a7462;
+  --accent: #c8643b;
+  --accent-deep: #b0563d;
+  --sage: #7d9a6c;
+  --butter: #f2c94c;
+  --berry: #c0566e;
+  --tag-sage: #e2ebd7;
+  --tag-butter: #fbeec0;
+  --tag-berry: #f6dae0;
+  --tag-peach: #fbe0cf;
+  --sticky: #fbe9a0;
+  --timer-bg: #dcefe3;
+  --timer-ink: #3d6b51;
+  --line: #e7dac6;
+
+  /* 分类胶带色 */
+  --tape-cake: #f3b9c4;
+  --tape-cookies: #f2c94c;
+  --tape-bread: #e3c27d;
+  --tape-other: #9db88d;
+
+  /* 字体 */
+  --hand: 'Long Cang', cursive;
+  --brand-font: 'Caveat', cursive;
+  --body: 'Noto Serif SC', 'Songti SC', serif;
+
+  /* 旧变量（改版过程中暂时保留） */
+  --card: var(--paper);
+  --accent-soft: #fdf1e6;
+  --ok: #4f8a5b;
+  --short-bg: #fde3e0;
+  --warn-bg: #fff4d6;
+  --warn-ink: #7a5a00;
+}
+
+html[lang='en'] {
+  --hand: 'Caveat', cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--desk) var(--desk-grain);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 纸：内容写在一张纸上，下面露出叠着的另一页 */
+.sheet {
+  position: relative;
+  z-index: 0;
+  background: var(--paper);
+  border-radius: 4px;
+  box-shadow:
+    0 1px 0 #e9dcc6,
+    0 14px 28px rgba(70, 45, 20, 0.22);
+}
+
+.sheet::before {
+  content: '';
+  position: absolute;
+  inset: 8px -5px -8px 5px;
+  z-index: -1;
+  background: var(--paper-under);
+  border-radius: 4px;
+  transform: rotate(0.8deg);
+  box-shadow: 0 6px 14px rgba(70, 45, 20, 0.15);
+}
+
+a {
+  color: var(--accent);
+}
+
+/* 字号不小于 16px，否则 iOS 点进输入框会自动放大页面 */
+input,
+select {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 3px 5px;
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+input {
+  text-align: right;
+  width: 64px;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+
+input::placeholder {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+button {
+  font: inherit;
+}
+
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+
+.topbar .back {
+  display: block;
+  padding: 10px 0;
+  text-decoration: none;
+}
+
+.lang-switch {
+  margin-left: auto;
+  padding: 10px 0;
+  color: var(--muted);
+}
+
+.lang-switch a {
+  text-decoration: none;
+  padding: 10px 6px;
+  margin: -10px -6px;
+}
+
+.lang-switch b {
+  color: var(--ink);
+}
+
+[hidden] {
+  display: none !important;
+}

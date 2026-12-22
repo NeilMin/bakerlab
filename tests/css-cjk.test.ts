@@ -23,7 +23,7 @@ describe('CSS must not contain Chinese (it would leak onto English pages)', () =
     }),
   ];
   it('finds the stylesheet', () => {
-    expect(sources.some(([f]) => f.endsWith('global.css'))).toBe(true);
+    expect(sources.some(([f]) => f.endsWith('base.css'))).toBe(true);
   });
   for (const [file, css] of sources) {
     it(file, () => {
