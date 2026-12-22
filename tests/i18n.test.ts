@@ -6,6 +6,15 @@ describe('MESSAGES', () => {
   it('en has exactly the zh keys', () => {
     expect(Object.keys(MESSAGES.en).sort()).toEqual(Object.keys(MESSAGES.zh).sort());
   });
+  it('notebook redesign strings', () => {
+    expect(MESSAGES.zh.notes).toBe('小贴士'); expect(MESSAGES.en.notes).toBe('Tips');
+    expect(MESSAGES.zh.brandSub).toBe('烘焙笔记'); expect(MESSAGES.en.brandSub).toBe('baking notes');
+    expect(MESSAGES.zh.stamp).toBe('做成功'); expect(MESSAGES.en.stamp).toBe('Tried & true');
+    expect(MESSAGES.zh.clearTicks).toBe('清空打勾'); expect(MESSAGES.en.clearTicks).toBe('Clear checks');
+    expect(MESSAGES.zh.timerDone).toBe('时间到'); expect(MESSAGES.en.timerDone).toBe("Time's up");
+    expect(MESSAGES.zh.ariaTick(3)).toBe('第 3 步做完了'); expect(MESSAGES.en.ariaTick(3)).toBe('Step 3 done');
+    expect(MESSAGES.zh.ariaTimer('15 分钟')).toBe('开始 15 分钟倒计时'); expect(MESSAGES.en.ariaTimer('15 min')).toBe('Start a 15 min timer');
+  });
   it('egg units pluralize', () => {
     expect(MESSAGES.en.eggUnit('whole', '1')).toBe('1 egg');
     expect(MESSAGES.en.eggUnit('yolk', '2.4')).toBe('2.4 yolks');

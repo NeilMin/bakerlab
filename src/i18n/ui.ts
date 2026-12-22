@@ -17,6 +17,12 @@ export interface Messages {
   adaptedFrom: string;
   steps: (n: number) => string;
   notes: string;
+  brandSub: string;
+  stamp: string;
+  clearTicks: string;
+  timerDone: string;
+  ariaTick: (n: number) => string;
+  ariaTimer: (label: string) => string;
   bakeHeading: string;
   steamHeading: string;
   notFound: string;
@@ -73,7 +79,13 @@ const zh: Messages = {
   back: '← 返回首页',
   adaptedFrom: '改编自',
   steps: (n) => `步骤（${n} 步）`,
-  notes: '我的笔记',
+  notes: '小贴士',
+  brandSub: '烘焙笔记',
+  stamp: '做成功',
+  clearTicks: '清空打勾',
+  timerDone: '时间到',
+  ariaTick: (n) => `第 ${n} 步做完了`,
+  ariaTimer: (label) => `开始 ${label}倒计时`,
   bakeHeading: '烘烤',
   steamHeading: '蒸制',
   notFound: '找不到这个页面',
@@ -136,7 +148,13 @@ const en: Messages = {
   back: '← Home',
   adaptedFrom: 'Adapted from',
   steps: (n) => `Steps (${n})`,
-  notes: 'My notes',
+  notes: 'Tips',
+  brandSub: 'baking notes',
+  stamp: 'Tried & true',
+  clearTicks: 'Clear checks',
+  timerDone: "Time's up",
+  ariaTick: (n) => `Step ${n} done`,
+  ariaTimer: (label) => `Start a ${label} timer`,
   bakeHeading: 'Baking',
   steamHeading: 'Steaming',
   notFound: 'Page not found',
