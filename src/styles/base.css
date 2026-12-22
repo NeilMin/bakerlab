@@ -44,6 +44,40 @@ html[lang='en'] {
   --hand: 'Caveat', cursive;
 }
 
+/* 分类颜色：用英文代号，CSS 里不能写中文 */
+[data-cat='cake'] {
+  --tape: var(--tape-cake);
+}
+
+[data-cat='cookies'] {
+  --tape: var(--tape-cookies);
+}
+
+[data-cat='bread'] {
+  --tape: var(--tape-bread);
+}
+
+[data-cat='other'] {
+  --tape: var(--tape-other);
+}
+
+/* 彩色纸胶带 */
+.tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  z-index: 1;
+  width: 38%;
+  max-width: 84px;
+  height: 20px;
+  transform: translateX(-50%) rotate(-4deg);
+  background: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--tape, var(--tape-other)) 85%, transparent) 0 6px,
+    color-mix(in srgb, var(--tape, var(--tape-other)) 55%, transparent) 6px 12px
+  );
+}
+
 * {
   box-sizing: border-box;
 }
@@ -60,26 +94,36 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* 纸：内容写在一张纸上，下面露出叠着的另一页 */
+/* 纸：内容写在一张纸上，下面露出叠着的另一页。
+   纸面画在 ::after、下面那页画在 ::before，都在内容后面（z-index 为负），
+   这样纸本身变成独立图层（比如翻页动画时）也不会被下面那页盖住。 */
 .sheet {
   position: relative;
   z-index: 0;
-  background: var(--paper);
+}
+
+.sheet::before,
+.sheet::after {
+  content: '';
+  position: absolute;
   border-radius: 4px;
-  box-shadow:
-    0 1px 0 #e9dcc6,
-    0 14px 28px rgba(70, 45, 20, 0.22);
 }
 
 .sheet::before {
-  content: '';
-  position: absolute;
   inset: 8px -5px -8px 5px;
-  z-index: -1;
+  z-index: -2;
   background: var(--paper-under);
-  border-radius: 4px;
   transform: rotate(0.8deg);
   box-shadow: 0 6px 14px rgba(70, 45, 20, 0.15);
+}
+
+.sheet::after {
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+  box-shadow:
+    0 1px 0 #e9dcc6,
+    0 14px 28px rgba(70, 45, 20, 0.22);
 }
 
 a {

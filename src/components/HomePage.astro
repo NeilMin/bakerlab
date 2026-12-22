@@ -6,6 +6,7 @@ import { getPublishedRecipes } from '../lib/recipes';
 import { buildSearchIndex } from '../lib/search';
 import { jsonForScript } from '../lib/format';
 import { CATEGORIES } from '../lib/recipe-schema';
+import { CATEGORY_KEY } from '../lib/category';
 import { MESSAGES } from '../i18n/ui';
 import type { Lang } from '../i18n/ui';
 import { localePath } from '../i18n/path';
@@ -22,12 +23,13 @@ const present = CATEGORIES.filter((c) => recipes.some((r) => r.data.category ===
 
 <Base title="BakerLab" lang={lang} path="">
   <main class="home" data-home-root data-lang={lang}>
+    <div class="sheet home-sheet">
     <div class="topbar">
       <LangSwitch lang={lang} path="" />
     </div>
     <header class="home-head">
-      <h1>BakerLab</h1>
-      <p>{m.tagline}</p>
+      <h1 class="site-name">BakerLab<span class="site-name-sub">{m.brandSub}</span></h1>
+      <p class="tagline">{m.tagline}</p>
     </header>
     {
       recipes.length === 0 ? (
@@ -38,7 +40,7 @@ const present = CATEGORIES.filter((c) => recipes.some((r) => r.data.category ===
           <input class="search" type="search" data-search placeholder={m.search} aria-label={m.searchLabel} />
           <div class="chips">
             <button type="button" class="chip on" data-chip="全部" aria-pressed="true">{m.all}</button>
-            {present.map((c) => <button type="button" class="chip" data-chip={c} aria-pressed="false">{m.category[c]}</button>)}
+            {present.map((c) => <button type="button" class="chip" data-chip={c} data-cat={CATEGORY_KEY[c]} aria-pressed="false">{m.category[c]}</button>)}
           </div>
           <section class="results" data-results hidden />
           <p class="home-none" data-empty hidden />
@@ -48,6 +50,7 @@ const present = CATEGORIES.filter((c) => recipes.some((r) => r.data.category ===
         </>
       )
     }
+    </div>
   </main>
 </Base>
 

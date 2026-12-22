@@ -7,6 +7,7 @@ import { MESSAGES } from '../i18n/ui';
 import type { Lang } from '../i18n/ui';
 import { localePath } from '../i18n/path';
 import { recipeTitle } from '../i18n/recipe-text';
+import { CATEGORY_KEY } from '../lib/category';
 
 interface Props {
   id: string;
@@ -18,7 +19,15 @@ const m = MESSAGES[lang];
 const photo = photoFor(id);
 ---
 
-<a class="card" data-card data-id={id} data-category={recipe.category} href={localePath(lang, `recipes/${id}/`)}>
+<a
+  class="card polaroid"
+  data-card
+  data-id={id}
+  data-category={recipe.category}
+  data-cat={CATEGORY_KEY[recipe.category]}
+  href={localePath(lang, `recipes/${id}/`)}
+>
+  <span class="tape" aria-hidden="true"></span>
   {
     photo ? (
       <Image class="card-img" src={photo} alt="" width={960} widths={[320, 640, 960]} sizes="(min-width: 960px) 310px, (min-width: 720px) 32vw, 50vw" />
@@ -26,6 +35,6 @@ const photo = photoFor(id);
       <div class="card-img card-empty">{m.noPhoto}</div>
     )
   }
-  <div class="card-title">{recipeTitle(recipe, lang)}</div>
-  <div class="card-sub">{m.category[recipe.category]} · {basisLabel(recipe.basis, lang)}</div>
+  <span class="card-title">{recipeTitle(recipe, lang)}</span>
+  <span class="card-sub">{m.category[recipe.category]} · {basisLabel(recipe.basis, lang)}</span>
 </a>
