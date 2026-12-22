@@ -16,6 +16,8 @@
 - 材料同义词：`src/data/synonyms.ts`
 - 材料英文名：`src/data/ingredients-en.ts`
 - 界面文字：`src/i18n/ui.ts`
+- 样式：`src/styles/` 下 4 个文件——`base.css`（颜色、字体、桌面和纸）、`home.css`、`recipe.css`、`motion.css`（翻页、显影、减少动态效果）。字体用 `@fontsource` 自托管，不连 Google Fonts
+- 步骤打勾和计时器：`src/scripts/steps.ts`、`src/scripts/timers.ts`（识别步骤里的时长在 `src/lib/durations.ts`，只认分钟和小时）
 - 英文页面：`src/pages/en/`
 - 计算逻辑都在 `src/lib/` 的纯函数里，有测试
 
