@@ -121,6 +121,10 @@ const cat = CATEGORY_KEY[recipe.category];
 
 <script>
   import { initRecipePage } from '../scripts/recipe-page';
+  import { initSteps, safeLocalStorage } from '../scripts/steps';
   const root = document.querySelector<HTMLElement>('[data-recipe-root]');
-  if (root) initRecipePage(root);
+  if (root) {
+    initRecipePage(root);
+    initSteps(root, safeLocalStorage());
+  }
 </script>
