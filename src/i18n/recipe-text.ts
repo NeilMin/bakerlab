@@ -1,4 +1,4 @@
-import type { BakeStage, Ingredient, IngredientGroup, Recipe } from '../lib/recipe-schema';
+import type { BakeStage, Ingredient, IngredientGroup, Recipe, SteamStage } from '../lib/recipe-schema';
 import { englishName } from '../lib/names';
 import type { Lang } from './ui';
 
@@ -34,11 +34,11 @@ export function itemText(i: Ingredient, lang: Lang): string | undefined {
   return lang === 'en' ? (i.text_en ?? i.text) : i.text;
 }
 
-export function stageTime(s: BakeStage, lang: Lang): string {
+export function stageTime(s: BakeStage | SteamStage, lang: Lang): string {
   return lang === 'en' ? (s.time_en ?? s.time) : s.time;
 }
 
-export function stageNote(s: BakeStage, lang: Lang): string | undefined {
+export function stageNote(s: BakeStage | SteamStage, lang: Lang): string | undefined {
   return lang === 'en' ? (s.note_en ?? s.note) : s.note;
 }
 

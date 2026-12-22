@@ -76,7 +76,7 @@ const enSourceText = [m.adaptedFrom, platform].filter(Boolean).join(' ');
         }
       </p>
       <ScaleTable recipe={recipe} lang={lang} />
-      <BakeInfo stages={recipe.bake} lang={lang} />
+      <BakeInfo bake={recipe.bake} steam={recipe.steam} lang={lang} />
       <details open>
         <summary>{m.steps(steps.length)}</summary>
         <ol>

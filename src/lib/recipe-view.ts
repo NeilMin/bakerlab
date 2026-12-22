@@ -1,7 +1,7 @@
 import type { Basis, Recipe } from './recipe-schema';
 import { MESSAGES, type Lang } from '../i18n/ui';
 import { itemName, itemText } from '../i18n/recipe-text';
-import { basisLabel, factorText, formatBake, formatCount, formatGrams } from './format';
+import { basisLabel, factorText, formatBake, formatCount, formatGrams, formatSteam } from './format';
 import {
   EGG_POOL_KEY,
   eggCount,
@@ -128,11 +128,12 @@ export function buildView(recipe: Recipe, inputs: ScaleInputs, lang: Lang = 'zh'
   }
 
   const changed = Math.abs(f - 1) > EPS;
-  const warningText = changed
-    ? f < 1
-      ? m.warnLess(formatBake(recipe.bake, lang))
-      : m.warnMore(formatBake(recipe.bake, lang))
-    : null;
+  let warningText: string | null = null;
+  if (changed && recipe.bake) {
+    warningText = f < 1 ? m.warnLess(formatBake(recipe.bake, lang)) : m.warnMore(formatBake(recipe.bake, lang));
+  } else if (changed && recipe.steam) {
+    warningText = m.warnSteam(formatSteam(recipe.steam, lang));
+  }
 
   return {
     factor: f,

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { recipeSchema } from '../src/lib/recipe-schema';
-import { chiffon, cookies, rectCake } from './fixtures/recipes';
+import { chiffon, cookies, noHeat, rectCake, steamedBuns } from './fixtures/recipes';
 
 const ok = (r: unknown) => recipeSchema.safeParse(r).success;
 const withItem = (item: object) => ({ ...cookies, groups: [{ items: [item] }] });
@@ -63,3 +63,26 @@ describe('English fields', () => {
   });
 });
 
+
+describe('cooking method', () => {
+  it('accepts a steamed recipe without oven temperatures', () => {
+    expect(ok(steamedBuns)).toBe(true);
+  });
+  it('accepts a recipe with no heat at all', () => {
+    expect(ok(noHeat)).toBe(true);
+  });
+  it('rejects bake and steam in the same recipe', () => {
+    expect(ok({ ...steamedBuns, bake: cookies.bake })).toBe(false);
+  });
+  it('steam stages take no temperature', () => {
+    expect(ok({ ...steamedBuns, steam: [{ tempC: 100, time: '15 分钟', time_en: '15 min' }] })).toBe(false);
+  });
+  it('steam stages need time_en, and note_en when note is present', () => {
+    expect(ok({ ...steamedBuns, steam: [{ time: '15 分钟' }] })).toBe(false);
+    expect(ok({ ...steamedBuns, steam: [{ time: '15 分钟', time_en: '15 min', note: '大火' }] })).toBe(false);
+  });
+  it('rejects empty stage lists', () => {
+    expect(ok({ ...steamedBuns, steam: [] })).toBe(false);
+    expect(ok({ ...noHeat, bake: [] })).toBe(false);
+  });
+});

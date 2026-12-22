@@ -1,19 +1,29 @@
 ---
-import type { BakeStage } from '../lib/recipe-schema';
-import { formatBakeStage } from '../lib/format';
+import type { BakeStage, SteamStage } from '../lib/recipe-schema';
+import { formatBakeStage, formatSteamStage } from '../lib/format';
 import { MESSAGES } from '../i18n/ui';
 import type { Lang } from '../i18n/ui';
 
 interface Props {
-  stages: BakeStage[];
+  bake?: BakeStage[];
+  steam?: SteamStage[];
   lang: Lang;
 }
-const { stages, lang } = Astro.props;
+const { bake, steam, lang } = Astro.props;
+// 不用火的食谱（bake 和 steam 都没写）不显示这一栏
+const heading = bake ? MESSAGES[lang].bakeHeading : MESSAGES[lang].steamHeading;
+const lines = bake
+  ? bake.map((s) => formatBakeStage(s, lang))
+  : (steam ?? []).map((s) => formatSteamStage(s, lang));
 ---
 
-<section class="bake">
-  <h2>{MESSAGES[lang].bakeHeading}</h2>
-  <ul>
-    {stages.map((stage) => <li>{formatBakeStage(stage, lang)}</li>)}
-  </ul>
-</section>
+{
+  lines.length > 0 && (
+    <section class="bake">
+      <h2>{heading}</h2>
+      <ul>
+        {lines.map((line) => <li>{line}</li>)}
+      </ul>
+    </section>
+  )
+}

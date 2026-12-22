@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { buildView } from '../src/lib/recipe-view';
 import { EGG_POOL_KEY } from '../src/lib/scale';
-import { chiffon, cookies, mixedEggs, rectCake, loafBread } from './fixtures/recipes';
+import { chiffon, cookies, mixedEggs, rectCake, loafBread, noHeat, steamedBuns } from './fixtures/recipes';
 
 const none = { target: null, haves: {} };
 
@@ -88,5 +88,21 @@ describe('buildView (en)', () => {
   it('rect and loaf equivalents', () => {
     expect(buildView(rectCake, { target: null, haves: { 黄油: 64 } }, 'en').equivalentText).toBe('About the amount for one 16×8 cm rectangular pan (same proportions)');
     expect(buildView(loafBread, { target: null, haves: { 水: 120 } }, 'en').equivalentText).toBe('About the amount for one 300 g loaf pan');
+  });
+});
+
+describe('buildView cooking method warnings', () => {
+  const double = { target: { type: 'count', count: 16 }, haves: {} } as const;
+  it('steamed recipe warns about steaming time, not the oven', () => {
+    expect(buildView(steamedBuns, double).warningText).toBe(
+      '⚠️ 蒸的时间不按比例换算，主要看每个的大小和厚度；一锅放不下就分批蒸。配方：15 分钟（上汽后大火蒸）；5 分钟（关火焖）',
+    );
+    expect(buildView(steamedBuns, double, 'en').warningText).toBe(
+      "⚠️ Steaming time doesn't scale; it depends on the size and thickness of each piece. If they don't all fit, steam in batches. Recipe: 15 min — over high heat once steaming; 5 min — heat off, lid on",
+    );
+  });
+  it('no-heat recipe shows no warning when scaled', () => {
+    expect(buildView(noHeat, { target: { type: 'count', count: 8 }, haves: {} }).warningText).toBeNull();
+    expect(buildView(noHeat, { target: { type: 'count', count: 8 }, haves: {} }, 'en').warningText).toBeNull();
   });
 });

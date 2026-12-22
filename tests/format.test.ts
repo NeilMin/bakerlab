@@ -62,3 +62,19 @@ describe('format (en)', () => {
       .toBe('355°F (180°C) · 10 min; 330°F (165°C) · 20 min');
   });
 });
+
+describe('format steam', () => {
+  const stages = [
+    { time: '15 分钟', time_en: '15 min', note: '上汽后大火蒸', note_en: 'over high heat once steaming' },
+    { time: '5 分钟', time_en: '5 min', note: '关火焖', note_en: 'heat off, lid on' },
+  ];
+  it('formatSteamStage', () => {
+    expect(f.formatSteamStage(stages[0])).toBe('15 分钟（上汽后大火蒸）');
+    expect(f.formatSteamStage({ time: '15 分钟', time_en: '15 min' })).toBe('15 分钟');
+    expect(f.formatSteamStage(stages[0], 'en')).toBe('15 min — over high heat once steaming');
+  });
+  it('formatSteam joins stages', () => {
+    expect(f.formatSteam(stages)).toBe('15 分钟（上汽后大火蒸）；5 分钟（关火焖）');
+    expect(f.formatSteam(stages, 'en')).toBe('15 min — over high heat once steaming; 5 min — heat off, lid on');
+  });
+});

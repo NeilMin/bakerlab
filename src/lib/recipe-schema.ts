@@ -84,6 +84,19 @@ const bakeStageSchema = z
     path: ['note_en'],
   });
 
+/** 蒸的阶段：只写时间和说明，不写温度。 */
+const steamStageSchema = z
+  .strictObject({
+    time: z.string().min(1),
+    time_en: z.string().min(1),
+    note: z.string().optional(),
+    note_en: z.string().min(1).optional(),
+  })
+  .refine((s) => s.note === undefined || s.note_en !== undefined, {
+    message: '写了 note 就要写 note_en',
+    path: ['note_en'],
+  });
+
 const sourceSchema = z
   .strictObject({
     platform: z.string().optional(),
@@ -106,7 +119,9 @@ export const recipeSchema = z
     basis: basisSchema,
     source: sourceSchema.optional(),
     groups: z.array(groupSchema).min(1),
-    bake: z.array(bakeStageSchema).min(1),
+    // 烤箱写 bake，蒸写 steam；不用火（免烤甜品等）两个都不写
+    bake: z.array(bakeStageSchema).min(1).optional(),
+    steam: z.array(steamStageSchema).min(1).optional(),
     steps: z.array(z.string().min(1)).min(1),
     steps_en: z.array(z.string().min(1)).min(1),
     notes: z.string().optional(),
@@ -120,6 +135,9 @@ export const recipeSchema = z
         message: `steps_en 要和 steps 一样多（${r.steps_en.length} 条 vs ${r.steps.length} 条）`,
       });
     }
+    if (r.bake !== undefined && r.steam !== undefined) {
+      ctx.addIssue({ code: 'custom', path: ['steam'], message: 'bake 和 steam 只能写一个' });
+    }
     if (r.notes !== undefined && r.notes_en === undefined) {
       ctx.addIssue({ code: 'custom', path: ['notes_en'], message: '写了 notes 就要写 notes_en' });
     }
@@ -129,7 +147,8 @@ export type Recipe = z.output<typeof recipeSchema>;
 export type IngredientGroup = Recipe['groups'][number];
 export type Ingredient = IngredientGroup['items'][number];
 export type Basis = Recipe['basis'];
-export type BakeStage = Recipe['bake'][number];
+export type BakeStage = NonNullable<Recipe['bake']>[number];
+export type SteamStage = NonNullable<Recipe['steam']>[number];
 export type Category = (typeof CATEGORIES)[number];
 export type SizeUnit = '寸' | 'cm';
 export type EggType = 'whole' | 'yolk' | 'white';

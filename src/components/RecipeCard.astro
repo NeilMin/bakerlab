@@ -21,7 +21,7 @@ const photo = photoFor(id);
 <a class="card" data-card data-id={id} data-category={recipe.category} href={localePath(lang, `recipes/${id}/`)}>
   {
     photo ? (
-      <Image class="card-img" src={photo} alt="" width={480} widths={[240, 480]} sizes="(min-width: 560px) 270px, 50vw" />
+      <Image class="card-img" src={photo} alt="" width={960} widths={[320, 640, 960]} sizes="(min-width: 960px) 310px, (min-width: 720px) 32vw, 50vw" />
     ) : (
       <div class="card-img card-empty">{m.noPhoto}</div>
     )

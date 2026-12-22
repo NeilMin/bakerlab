@@ -1,4 +1,4 @@
-import type { Basis, BakeStage } from './recipe-schema';
+import type { Basis, BakeStage, SteamStage } from './recipe-schema';
 import type { Lang } from '../i18n/ui';
 import { stageNote, stageTime } from '../i18n/recipe-text';
 
@@ -40,6 +40,16 @@ export function formatBakeStage(s: BakeStage, lang: Lang = 'zh'): string {
 
 export function formatBake(stages: BakeStage[], lang: Lang = 'zh'): string {
   return stages.map((s) => formatBakeStage(s, lang)).join(lang === 'en' ? '; ' : '；');
+}
+
+export function formatSteamStage(s: SteamStage, lang: Lang = 'zh'): string {
+  const noteText = stageNote(s, lang);
+  const note = noteText ? (lang === 'en' ? ` — ${noteText}` : `（${noteText}）`) : '';
+  return `${stageTime(s, lang)}${note}`;
+}
+
+export function formatSteam(stages: SteamStage[], lang: Lang = 'zh'): string {
+  return stages.map((s) => formatSteamStage(s, lang)).join(lang === 'en' ? '; ' : '；');
 }
 
 export function basisLabel(b: Basis, lang: Lang = 'zh'): string {

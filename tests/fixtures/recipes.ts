@@ -100,3 +100,29 @@ export const loafBread: Recipe = {
   steps: ['揉面发酵后烘烤。'],
   steps_en: ['Knead, proof and bake.'],
 };
+
+export const steamedBuns = {
+  ...base,
+  title: '馒头测试',
+  title_en: 'Steamed Bun Test',
+  category: '其他',
+  basis: { type: 'count', count: 8, unit: '个', unit_en: 'buns' },
+  groups: [{ items: [{ name: '中筋面粉', grams: 300 }, { name: '水', grams: 160 }] }],
+  steam: [
+    { time: '15 分钟', time_en: '15 min', note: '上汽后大火蒸', note_en: 'over high heat once steaming' },
+    { time: '5 分钟', time_en: '5 min', note: '关火焖', note_en: 'heat off, lid on' },
+  ],
+  steps: ['揉面发酵后上锅蒸。'],
+  steps_en: ['Knead, proof and steam.'],
+} satisfies Recipe;
+
+export const noHeat = {
+  ...base,
+  title: '免烤测试',
+  title_en: 'No-Bake Test',
+  category: '其他',
+  basis: { type: 'count', count: 4, unit: '杯', unit_en: 'cups' },
+  groups: [{ items: [{ name: '淡奶油', grams: 200 }, { name: '细砂糖', grams: 20 }] }],
+  steps: ['打发后冷藏。'],
+  steps_en: ['Whip and chill.'],
+} satisfies Recipe;
