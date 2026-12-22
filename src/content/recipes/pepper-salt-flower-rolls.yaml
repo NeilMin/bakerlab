@@ -1,0 +1,43 @@
+title: 椒盐花卷
+title_en: Pepper-Salt Flower Rolls (Huajuan)
+category: 其他
+added: 2026-12-21
+basis: { type: count, count: 10, unit: 个, unit_en: rolls }
+groups:
+  - name: 面团
+    name_en: Dough
+    items:
+      - { name: 中筋面粉, grams: 500, brand: King Arthur 红袋, brand_en: King Arthur (red bag) }
+      - { name: 水, grams: 250, note: 温水，别用热水, note_en: "Warm, not hot" }
+      - { name: 酵母, grams: 5, brand: Fleischmann's RapidRise Instant Yeast }
+      - { name: 细砂糖, grams: 5 }
+  - name: 夹层
+    name_en: Filling
+    items:
+      - { name: 椒盐粉, grams: 5 }
+      - { name: 盐, grams: 5, brand: Morton }
+      - { name: 橄榄油, text: 适量, text_en: as needed }
+      - { name: 小葱, text: 可选，适量, text_en: "optional, as much as you like" }
+steam:
+  - { time: 15 分钟, time_en: 15 min, note: 水开冒汽后开始计时, note_en: timed from when the water boils and steam rises }
+  - { time: 5 分钟, time_en: 5 min, note: 关火焖着，先别开盖, note_en: "heat off, keep the lid on" }
+steps:
+  - 化酵母：温水里加入酵母和细砂糖，搅匀。千万别用热水，会把酵母烫死。
+  - 揉面：酵母水倒进中筋面粉，先搅拌成面絮，再揉成光滑的面团（不熟悉的话可以在网上找揉面教程；手揉大约 15 分钟）。
+  - 一发：面团盖上保鲜膜，室温发酵 1.5 小时（室温约 24°C 时；天热就缩短），发到 1.5 倍大、手指戳个洞不回弹就好了。
+  - 排气擀平：面团再揉 5 分钟排气，擀成长方形薄片。
+  - 泼油：椒盐粉和盐放进小碗，橄榄油烧热后泼上去，拌匀，再均匀抹满整张面片。喜欢吃葱的可以再撒些小葱。
+  - 整形：面片三折后切成条，每两条叠在一起，用筷子在中间压一道痕，拉长，再用一根筷子拧成卷并收好口。
+  - 二发：盘子底部垫油纸，放上花卷，放进蒸锅。锅里加温水，盖上盖子二发 20–30 分钟。
+  - 蒸：开火，水开冒汽后蒸 15 分钟，关火焖 5 分钟，就可以出锅了。
+steps_en:
+  - "Activate the yeast: stir the yeast and granulated sugar into the warm water. Never use hot water, or it will kill the yeast."
+  - "Knead: pour the yeast water into the all-purpose flour and stir until shaggy, then knead into a smooth dough (if you're new to kneading, look up a tutorial online; by hand it takes about 15 minutes)."
+  - "First rise: cover the dough with plastic wrap and let it rise at room temperature for 1.5 hours if your kitchen is about 75°F (24°C), less on hot days, until it has grown to 1.5 times its size and a finger poke doesn't spring back."
+  - "Punch down and roll out: knead the dough for another 5 minutes to press out the air, then roll it into a thin rectangle."
+  - "Hot oil: put the Sichuan pepper salt and salt in a small bowl, heat the olive oil, and pour it over them. Stir well, then spread it evenly over the whole sheet of dough. If you like scallions, sprinkle some on too."
+  - "Shape: fold the sheet in thirds and cut it into strips. Stack the strips in pairs, press a line down the middle of each pair with a chopstick, and stretch it out. Then twist it around a single chopstick into a roll and tuck the end in."
+  - "Second rise: line a plate with parchment paper, set the rolls on it, and put it in the steamer pot. Add warm water to the pot, cover, and let the rolls rise for 20–30 minutes."
+  - "Steam: turn on the heat. Once the water boils and steam rises, steam for 15 minutes, then turn off the heat and let the rolls sit, covered, for 5 minutes before serving."
+notes: 发酵千万别着急！一发、二发给够时间，基本不会失败。剩下的酵母要密封冷藏，放太久会失活。
+notes_en: "Don't rush the rising! Give both the first and second rise enough time and it's very hard to fail. Keep leftover yeast sealed in the fridge; it goes dead if stored too long."

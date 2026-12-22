@@ -34,6 +34,9 @@ export const INGREDIENTS_EN: Record<string, string> = {
   芭乐酱: 'guava spread',
   吉利丁片: 'gelatin sheets',
   黑巧克力: 'dark chocolate',
+  椒盐粉: 'Sichuan pepper salt',
+  橄榄油: 'olive oil',
+  小葱: 'scallions',
 };
 
 /** 英文标准名 → 英文别名（用于搜索）。匹配时去掉空格并转小写。 */
@@ -46,4 +49,6 @@ export const SYNONYMS_EN: Record<string, readonly string[]> = {
   cornstarch: ['corn starch', 'cornflour'],
   'almond flour': ['almond meal', 'ground almonds'],
   'baking soda': ['bicarbonate of soda'],
+  'Sichuan pepper salt': ['pepper salt', 'Sichuan peppercorn salt', 'jiaoyan'],
+  scallions: ['green onions', 'spring onions'],
 };

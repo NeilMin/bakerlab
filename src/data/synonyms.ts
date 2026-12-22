@@ -5,4 +5,6 @@ export const SYNONYMS: Record<string, readonly string[]> = {
   高筋面粉: ['高粉'],
   奶油奶酪: ['奶油芝士', 'cream cheese'],
   细砂糖: ['白砂糖'],
+  椒盐粉: ['椒盐', '花椒盐'],
+  小葱: ['香葱', '葱花'],
 };
