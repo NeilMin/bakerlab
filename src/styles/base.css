@@ -119,6 +119,14 @@ body {
     0 14px 28px rgba(70, 45, 20, 0.22);
 }
 
+/* 手机上纸页很长，下面那页一倾斜，角就会伸出屏幕；改成只错开几像素 */
+@media (max-width: 559px) {
+  .sheet::before {
+    inset: 6px -3px -6px 3px;
+    transform: none;
+  }
+}
+
 a {
   color: var(--accent);
 }

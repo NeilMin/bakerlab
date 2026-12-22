@@ -307,12 +307,6 @@ table.cmp th {
   white-space: nowrap;
 }
 
-/* 数量那几列不在词中间断开 */
-table.cmp td:nth-child(2),
-table.cmp td.out {
-  white-space: nowrap;
-}
-
 table.cmp th:first-child,
 table.cmp td:first-child {
   text-align: left;
