@@ -1,1 +1,90 @@
-/* 动画：翻页、显影、减少动态效果（Task 10） */
+/* 动画：翻页（抽走纸张）、照片显影、减少动态效果 */
+
+/* 跨页面切换动画。不支持的浏览器（目前是 Firefox）直接跳转。 */
+@view-transition {
+  navigation: auto;
+}
+
+/* 两种纸用不同的名字：首页 → 食谱时首页纸只"离开"、食谱纸只"进来"，
+   用 :only-child 判断方向，不需要 JS。同一种纸之间（切换语言）保持默认的淡入淡出。 */
+.home-sheet {
+  view-transition-name: home-sheet;
+}
+
+.recipe-sheet {
+  view-transition-name: recipe-sheet;
+}
+
+/* 桌面不动 */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+/* 首页纸在上面 */
+::view-transition-group(home-sheet) {
+  z-index: 2;
+}
+
+/* 首页 → 食谱：首页纸掀起来、滑到左边 */
+::view-transition-old(home-sheet):only-child {
+  animation: lift-away 0.8s cubic-bezier(0.55, 0, 0.3, 1) both;
+}
+
+/* 食谱 → 首页：首页纸从左边滑回来，盖在食谱纸上 */
+::view-transition-new(home-sheet):only-child {
+  animation: lift-away 0.8s cubic-bezier(0.55, 0, 0.3, 1) reverse both;
+}
+
+/* 食谱纸在下面静静地出现 / 留到最后 */
+::view-transition-new(recipe-sheet):only-child,
+::view-transition-old(recipe-sheet):only-child {
+  animation: none;
+}
+
+@keyframes lift-away {
+  0% {
+    transform: none;
+  }
+
+  25% {
+    transform: translateY(-12px) rotate(-1.5deg) scale(1.015);
+  }
+
+  100% {
+    transform: translate(-118%, -30px) rotate(-14deg);
+  }
+}
+
+/* 照片显影：像拍立得一样慢慢显出来，只播一次 */
+.hero.develop {
+  animation: develop 3.2s ease-out both;
+}
+
+@keyframes develop {
+  0% {
+    filter: brightness(1.9) saturate(0) contrast(0.55) blur(1.5px);
+  }
+
+  60% {
+    filter: brightness(1.15) saturate(0.7) contrast(0.9);
+  }
+
+  100% {
+    filter: none;
+  }
+}
+
+/* 系统开了"减少动态效果"：不翻页、不显影、不跳动、不弹 */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

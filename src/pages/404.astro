@@ -5,9 +5,12 @@ import { withBase } from '../lib/base';
 
 <Base title="找不到这个页面 · BakerLab" lang="zh" path={null}>
   <main class="home">
-    <header class="home-head">
-      <h1>找不到这个页面 · <span lang="en">Page not found</span></h1>
-    </header>
-    <p class="home-none"><a href={withBase('')}>← 返回首页</a> · <a href={withBase('en/')} lang="en">← Home</a></p>
+    <div class="sheet home-sheet">
+      <header class="home-head">
+        <p class="site-name">BakerLab</p>
+        <h1 class="not-found">找不到这个页面 · <span lang="en">Page not found</span></h1>
+      </header>
+      <p class="home-none"><a href={withBase('')}>← 返回首页</a> · <a href={withBase('en/')} lang="en">← Home</a></p>
+    </div>
   </main>
 </Base>
