@@ -17,7 +17,14 @@ describe('splitDurations', () => {
   it('ranges use the shorter end', () => {
     expect(timers('二发 20–30 分钟。', 'zh')).toEqual([{ kind: 'timer', text: '20–30 分钟', seconds: 1200 }]);
     expect(timers('bake for 14–16 min', 'en')).toEqual([{ kind: 'timer', text: '14–16 min', seconds: 840 }]);
-    expect(timers('chill for 12–24 hours', 'en')[0].seconds).toBe(43200);
+    expect(timers('rest for 2–4 hours', 'en')[0].seconds).toBe(7200);
+  });
+  it('3 hours or more stays plain text', () => {
+    expect(timers('冷藏 12–24 小时回潮', 'zh')).toEqual([]);
+    expect(timers('chill for 12–24 hours', 'en')).toEqual([]);
+    expect(timers('静置 3 小时', 'zh')).toEqual([]);
+    expect(timers('rest 2.5 hours', 'en')).toEqual([{ kind: 'timer', text: '2.5 hours', seconds: 9000 }]);
+    expect(splitDurations('冷藏 12–24 小时回潮', 'zh')).toEqual([{ kind: 'text', text: '冷藏 12–24 小时回潮' }]);
   });
   it('leaves seconds and non-durations alone', () => {
     expect(timers('15–20 秒左右', 'zh')).toEqual([]);

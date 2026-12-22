@@ -8,15 +8,19 @@ const EN = /(\d+(?:\.\d+)?)(?:\s*[–-]\s*\d+(?:\.\d+)?)?\s*(minutes?|mins?|hour
 
 const isHour = (unit: string) => unit === '小时' || /^h/i.test(unit);
 
+/** 3 小时或更长（比如冷藏 12–24 小时）不做计时器，保持普通文字。 */
+const MAX_TIMER_SECONDS = 3 * 60 * 60;
+
 /** 把步骤文字切成普通文字和时长两种片段；所有片段的 text 拼起来就是原文。 */
 export function splitDurations(text: string, lang: Lang): StepSegment[] {
   const re = new RegExp(lang === 'en' ? EN : ZH);
   const out: StepSegment[] = [];
   let last = 0;
   for (const m of text.matchAll(re)) {
+    const seconds = Math.round(Number(m[1]) * (isHour(m[2]) ? 3600 : 60));
+    if (seconds >= MAX_TIMER_SECONDS) continue;
     const start = m.index;
     if (start > last) out.push({ kind: 'text', text: text.slice(last, start) });
-    const seconds = Math.round(Number(m[1]) * (isHour(m[2]) ? 3600 : 60));
     out.push({ kind: 'timer', text: m[0], seconds });
     last = start + m[0].length;
   }

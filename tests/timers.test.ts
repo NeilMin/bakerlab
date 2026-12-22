@@ -7,7 +7,7 @@ function mount(): HTMLElement {
   root.innerHTML = `
     <button type="button" class="timer" data-timer="900" data-label="15 分钟" aria-label="开始 15 分钟倒计时">15 分钟</button>
     <button type="button" class="timer" data-timer="300" data-label="5 分钟" aria-label="开始 5 分钟倒计时">5 分钟</button>
-    <button type="button" class="timer" data-timer="43200" data-label="12–24 小时" aria-label="开始 12–24 小时倒计时">12–24 小时</button>
+    <button type="button" class="timer" data-timer="9000" data-label="2.5 小时" aria-label="开始 2.5 小时倒计时">2.5 小时</button>
     <span data-timer-live aria-live="polite"></span>`;
   document.body.replaceChildren(root);
   return root;
@@ -125,7 +125,7 @@ describe('step timers', () => {
     expect(fx.keepAwake.mock.calls).toEqual([[true], [false]]);
     expect(long.classList.contains('run')).toBe(true);
     vi.advanceTimersByTime(1000);
-    expect(long.textContent).toBe('11:59:59');
+    expect(long.textContent).toBe('2:29:59');
   });
 
   it('English label', () => {
