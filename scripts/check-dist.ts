@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { visibleChinese } from '../src/lib/cjk.ts';
 
@@ -71,6 +71,21 @@ for (const file of htmlFiles(join(DIST, 'en'))) {
   if (!html.includes('<html lang="en"')) problems.push(`英文页面 ${file} 没有 <html lang="en"`);
   const found = visibleChinese(html);
   if (found !== null) problems.push(`英文页面 ${file} 里有中文：${found}`);
+}
+
+// 4. 裁剪后的字体（scripts/subset-fonts.ts）要在，引用的文件都要存在，总大小不能超标
+const FONT_BUDGET = 1200 * 1024;
+const fontsCss = join(DIST, 'fonts', 'fonts.css');
+if (!existsSync(fontsCss)) {
+  problems.push('缺少 dist/fonts/fonts.css：生成网站后要运行 node scripts/subset-fonts.ts');
+} else {
+  let fontBytes = 0;
+  for (const [, url] of readFileSync(fontsCss, 'utf8').matchAll(/url\(([^)]+)\)/g)) {
+    const file = join(DIST, 'fonts', url.split('/').pop()!);
+    if (!existsSync(file)) problems.push(`fonts.css 引用的 ${url} 不存在`);
+    else fontBytes += statSync(file).size;
+  }
+  if (fontBytes > FONT_BUDGET) problems.push(`裁剪后的字体共 ${Math.round(fontBytes / 1024)} KB，超过 ${FONT_BUDGET / 1024} KB`);
 }
 
 if (problems.length > 0) {

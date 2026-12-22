@@ -7,11 +7,11 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/subset-fonts.ts",
     "preview": "astro preview",
     "test": "vitest run",
     "check": "astro check",
-    "ci": "vitest run && astro check && astro build && node scripts/check-dist.ts"
+    "ci": "vitest run && astro check && astro build && node scripts/subset-fonts.ts && node scripts/check-dist.ts"
   },
   "dependencies": {
     "@fontsource/caveat": "5.3.1",
@@ -24,6 +24,7 @@
     "@astrojs/check": "0.9.12",
     "@types/node": "26.6.6",
     "happy-dom": "21.0.4",
+    "subset-font": "2.10.0",
     "typescript": "6.0.3",
     "vitest": "5.1.0"
   }

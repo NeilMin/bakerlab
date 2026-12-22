@@ -1,8 +1,6 @@
 ---
-import '@fontsource/long-cang/400.css';
+// 中文字体（Long Cang、Noto Serif SC）在生成网站后按用到的字裁剪，见 scripts/subset-fonts.ts
 import '@fontsource/caveat/600.css';
-import '@fontsource/noto-serif-sc/400.css';
-import '@fontsource/noto-serif-sc/700.css';
 import '../styles/base.css';
 import '../styles/home.css';
 import '../styles/recipe.css';
@@ -10,6 +8,7 @@ import '../styles/motion.css';
 import { MESSAGES } from '../i18n/ui';
 import type { Lang } from '../i18n/ui';
 import { localePath } from '../i18n/path';
+import { withBase } from '../lib/base';
 
 interface Props {
   title: string;
@@ -25,6 +24,7 @@ const alt = (l: Lang) => new URL(localePath(l, path ?? ''), Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <link rel="stylesheet" href={withBase('fonts/fonts.css')} />
     {
       path !== null && (
         <>
