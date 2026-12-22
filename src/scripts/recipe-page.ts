@@ -47,6 +47,15 @@ export function initRecipePage(root: HTMLElement): void {
     el.hidden = !text;
   }
 
+  let firstRender = true;
+
+  // 数字有变化的格子轻轻跳一下（重新加 class 才能重播动画）
+  function bump(el: HTMLElement) {
+    el.classList.remove('bump');
+    void el.offsetWidth;
+    el.classList.add('bump');
+  }
+
   function render() {
     const haves: Record<string, number> = {};
     for (const input of haveInputs()) {
@@ -58,7 +67,10 @@ export function initRecipePage(root: HTMLElement): void {
       const tr = root.querySelector<HTMLElement>(`tr[data-row="${i}"]`);
       if (!tr) return;
       tr.classList.toggle('short', row.short);
-      tr.querySelector('[data-out]')!.textContent = row.outText;
+      const out = tr.querySelector<HTMLElement>('[data-out]')!;
+      const changed = out.textContent !== row.outText;
+      out.textContent = row.outText;
+      if (changed && !firstRender) bump(out);
       const sub = tr.querySelector('[data-out-sub]');
       if (sub) sub.textContent = row.outSub ?? '';
     });
@@ -68,6 +80,7 @@ export function initRecipePage(root: HTMLElement): void {
     }
     setOptional(equivalent, view.equivalentText);
     setOptional(warning, view.warningText);
+    firstRender = false;
   }
 
   root.addEventListener('input', (e) => {

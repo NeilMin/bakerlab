@@ -65,6 +65,20 @@ describe('recipe page controller', () => {
   });
 });
 
+describe('recipe page bump', () => {
+  it('bumps only the outputs that changed', () => {
+    const root = mount(chiffon);
+    expect(root.querySelectorAll('[data-out].bump').length).toBe(0);
+    type(root.querySelector<HTMLInputElement>('[data-target="size"]')!, '8');
+    const rows = [...root.querySelectorAll('tr[data-row]')];
+    // 柠檬汁那行（"几滴"）文字不变，不跳；面粉那行变了，要跳
+    const lemon = rows.find((r) => r.textContent!.includes('柠檬汁'))!;
+    const flour = rows.find((r) => r.textContent!.includes('低筋面粉'))!;
+    expect(flour.querySelector('[data-out]')!.classList.contains('bump')).toBe(true);
+    expect(lemon.querySelector('[data-out]')!.classList.contains('bump')).toBe(false);
+  });
+});
+
 describe('recipe page controller (en)', () => {
   it('English status, egg units and reset', () => {
     const root = mount(chiffon, 'en');

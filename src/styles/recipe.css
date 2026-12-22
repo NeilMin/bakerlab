@@ -360,6 +360,20 @@ td.out {
   color: var(--accent);
 }
 
+td.out [data-out] {
+  display: inline-block;
+}
+
+.bump {
+  animation: bump 0.45s ease;
+}
+
+@keyframes bump {
+  40% {
+    transform: translateY(-4px) scale(1.18);
+  }
+}
+
 tr.short td {
   background: #fde3e0;
 }
