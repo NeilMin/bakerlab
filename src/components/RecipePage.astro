@@ -122,9 +122,12 @@ const cat = CATEGORY_KEY[recipe.category];
 <script>
   import { initRecipePage } from '../scripts/recipe-page';
   import { initSteps, safeLocalStorage } from '../scripts/steps';
+  import { initTimers } from '../scripts/timers';
+  import { browserTimerEffects } from '../scripts/timer-effects';
   const root = document.querySelector<HTMLElement>('[data-recipe-root]');
   if (root) {
     initRecipePage(root);
     initSteps(root, safeLocalStorage());
+    initTimers(root, root.dataset.lang === 'en' ? 'en' : 'zh', browserTimerEffects());
   }
 </script>
