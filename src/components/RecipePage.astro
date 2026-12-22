@@ -4,6 +4,9 @@ import Base from '../layouts/Base.astro';
 import LangSwitch from './LangSwitch.astro';
 import ScaleTable from './ScaleTable.astro';
 import BakeInfo from './BakeInfo.astro';
+import Steps from './Steps.astro';
+import { CATEGORY_KEY } from '../lib/category';
+import { stepsFingerprint } from '../lib/step-ticks';
 import type { Recipe } from '../lib/recipe-schema';
 import { photoFor } from '../lib/photos';
 import { basisLabel } from '../lib/format';
@@ -33,64 +36,85 @@ const authorHasChinese = author ? hasChinese(author) : false;
 const Wrap = source?.url ? 'a' : Fragment;
 const wrapProps = source?.url ? { href: source.url, rel: 'noopener noreferrer' } : {};
 const enSourceText = [m.adaptedFrom, platform].filter(Boolean).join(' ');
+const cat = CATEGORY_KEY[recipe.category];
 ---
 
 <Base title={`${title} · BakerLab`} lang={lang} path={`recipes/${id}/`}>
-  <main class="recipe" data-recipe-root data-lang={lang}>
-    <div class="topbar">
-      <a class="back" href={localePath(lang, '')}>{m.back}</a>
-      <LangSwitch lang={lang} path={`recipes/${id}/`} />
-    </div>
-    {
-      photo ? (
-        <Image class="hero" src={photo} alt={title} width={1200} widths={[480, 800, 1200]} sizes="(min-width: 560px) 560px, 100vw" loading="eager" />
-      ) : (
-        <div class="hero-empty">{m.noPhoto}</div>
-      )
-    }
-    <div class="inner">
-      <h1 class="title">{title}</h1>
-      <p class="meta">
-        {m.category[recipe.category]} · {basisLabel(recipe.basis, lang)}
-        {
-          hasSource && (
-            <>
-              {' · '}
-              <Wrap {...wrapProps}>
-                {lang === 'en' ? (
-                  <>
-                    {enSourceText}
-                    {author && (
-                      <>
-                        {' '}
-                        {authorHasChinese ? <span lang="zh-CN">@{author}</span> : `@${author}`}
-                      </>
-                    )}
-                  </>
-                ) : (
-                  zhSourceText
-                )}
-              </Wrap>
-            </>
-          )
-        }
-      </p>
-      <ScaleTable recipe={recipe} lang={lang} />
-      <BakeInfo bake={recipe.bake} steam={recipe.steam} lang={lang} />
-      <details open>
-        <summary>{m.steps(steps.length)}</summary>
-        <ol>
-          {steps.map((s) => <li>{s}</li>)}
-        </ol>
-      </details>
-      {
-        notes && (
-          <details open>
-            <summary>{m.notes}</summary>
-            <p>{notes}</p>
-          </details>
-        )
-      }
+  <main
+    class="recipe"
+    data-recipe-root
+    data-lang={lang}
+    data-recipe-id={id}
+    data-steps-fp={stepsFingerprint(recipe.steps)}
+  >
+    <div class="sheet recipe-sheet">
+      <div class="topbar">
+        <a class="back" href={localePath(lang, '')}>{m.back}</a>
+        <LangSwitch lang={lang} path={`recipes/${id}/`} />
+      </div>
+      <div class="recipe-grid">
+        <div class="col-left">
+          <figure class="polaroid hero-frame" data-cat={cat}>
+            <span class="tape" aria-hidden="true"></span>
+            {
+              photo ? (
+                <Image
+                  class="hero develop"
+                  src={photo}
+                  alt={title}
+                  width={1200}
+                  widths={[480, 800, 1200]}
+                  sizes="(min-width: 860px) 320px, 100vw"
+                  loading="eager"
+                />
+              ) : (
+                <div class="hero-empty">{m.noPhoto}</div>
+              )
+            }
+            <span class="stamp">{m.stamp}<b>✓</b></span>
+          </figure>
+          <h1 class="title">{title}</h1>
+          <p class="meta">
+            <span class="tag" data-cat={cat}>{m.category[recipe.category]}</span>
+            <span class="tag">{basisLabel(recipe.basis, lang)}</span>
+          </p>
+          {
+            hasSource && (
+              <p class="source">
+                <Wrap {...wrapProps}>
+                  {lang === 'en' ? (
+                    <>
+                      {enSourceText}
+                      {author && (
+                        <>
+                          {' '}
+                          {authorHasChinese ? <span lang="zh-CN">@{author}</span> : `@${author}`}
+                        </>
+                      )}
+                    </>
+                  ) : (
+                    zhSourceText
+                  )}
+                </Wrap>
+              </p>
+            )
+          }
+          <BakeInfo bake={recipe.bake} steam={recipe.steam} lang={lang} />
+          {
+            notes && (
+              <aside class="sticky">
+                <span class="tape" aria-hidden="true"></span>
+                <h2>{m.notes}</h2>
+                <p>{notes}</p>
+              </aside>
+            )
+          }
+        </div>
+        <div class="col-right">
+          <ScaleTable recipe={recipe} lang={lang} />
+          <Steps steps={steps} lang={lang} />
+        </div>
+      </div>
     </div>
   </main>
 </Base>

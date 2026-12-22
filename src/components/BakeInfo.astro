@@ -19,8 +19,23 @@ const lines = bake
 
 {
   lines.length > 0 && (
-    <section class="bake">
-      <h2>{heading}</h2>
+    <section class="bake heat">
+      <h2>
+        {bake ? (
+          <svg class="heat-icon" width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="3" width="21" height="18" rx="2.5" />
+            <path d="M2.5 8h21" />
+            <rect x="6.5" y="11" width="13" height="7" rx="1.5" />
+            <path d="M6.5 5.5h.01M10 5.5h.01M17 5.5h3" />
+          </svg>
+        ) : (
+          <svg class="heat-icon" width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 16h20M5 16c0 3 3 4 8 4s8-1 8-4" />
+            <path d="M9 11c-2-2 2-3 0-6M13 11c-2-2 2-3 0-6M17 11c-2-2 2-3 0-6" />
+          </svg>
+        )}
+        {heading}
+      </h2>
       <ul>
         {lines.map((line) => <li>{line}</li>)}
       </ul>

@@ -31,13 +31,6 @@
   --brand-font: 'Caveat', cursive;
   --body: 'Noto Serif SC', 'Songti SC', serif;
 
-  /* 旧变量（改版过程中暂时保留） */
-  --card: var(--paper);
-  --accent-soft: #fdf1e6;
-  --ok: #4f8a5b;
-  --short-bg: #fde3e0;
-  --warn-bg: #fff4d6;
-  --warn-ink: #7a5a00;
 }
 
 html[lang='en'] {

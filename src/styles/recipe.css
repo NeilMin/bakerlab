@@ -1,52 +1,238 @@
-/* 食谱页 */
+/* 食谱页：电脑上两栏，手机上一列 */
 .recipe {
-  max-width: 560px;
+  max-width: 1040px;
   margin: 0 auto;
-  background: var(--card);
-  min-height: 100vh;
-  padding-bottom: 28px;
+  padding: 18px 12px 40px;
 }
 
+.recipe-sheet {
+  padding: 8px 32px 36px;
+}
+
+.topbar .back {
+  font-family: var(--hand);
+  font-size: 22px;
+  color: var(--accent-deep);
+}
+
+html[lang='en'] .topbar .back {
+  font-weight: 600;
+}
+
+.recipe-grid {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+/* 手机：左栏拆开，和右栏排成一列；便利贴放最后 */
+.col-left {
+  display: contents;
+}
+
+.col-right {
+  order: 2;
+}
+
+.sticky {
+  order: 3;
+}
+
+@media (min-width: 860px) {
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .col-left {
+    display: block;
+  }
+
+  .col-right,
+  .sticky {
+    order: 0;
+  }
+}
+
+/* 拍立得大照片和印章 */
+.hero-frame {
+  position: relative;
+  margin: 14px 6px 0;
+  padding: 10px 10px 14px;
+  background: #fff;
+  box-shadow: 0 10px 20px rgba(70, 45, 20, 0.2);
+  transform: rotate(-2deg);
+}
+
+.hero-frame .tape {
+  width: 30%;
+}
 
 .hero {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 320px;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
 .hero-empty {
-  height: 160px;
   display: grid;
   place-items: center;
-  background: var(--accent-soft);
+  aspect-ratio: 4 / 3;
+  background: var(--paper-under);
   color: var(--muted);
   font-size: 13px;
 }
 
-.inner {
-  padding: 14px 14px 0;
+.stamp {
+  position: absolute;
+  right: -12px;
+  bottom: -16px;
+  width: 78px;
+  height: 78px;
+  padding: 4px;
+  border: 3px double var(--berry);
+  border-radius: 50%;
+  background: rgba(255, 251, 243, 0.88);
+  color: var(--berry);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+  transform: rotate(14deg);
 }
 
+html[lang='en'] .stamp {
+  font-size: 11px;
+}
+
+.stamp b {
+  font-size: 16px;
+}
+
+/* 标题、标签、来源 */
 .title {
-  font-size: 19px;
-  font-weight: 700;
-  margin: 0;
+  margin: 28px 0 0;
+  font-family: var(--hand);
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 1.1;
+}
+
+html[lang='en'] .title {
+  font-weight: 600;
+  font-size: 44px;
 }
 
 .meta {
-  color: var(--muted);
-  font-size: 12px;
-  margin: 4px 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
 }
 
-.bar {
-  background: var(--accent-soft);
-  border-radius: 14px;
-  padding: 10px 12px;
-  margin-bottom: 10px;
+.tag {
+  display: inline-block;
+  padding: 2px 11px;
+  border-radius: 999px;
   font-size: 13px;
+  background: var(--tag-butter);
+  color: #7a5a00;
+}
+
+.tag[data-cat] {
+  background: color-mix(in srgb, var(--tape) 35%, white);
+  color: var(--ink);
+}
+
+.source {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.source a {
+  color: var(--accent-deep);
+}
+
+/* 加热卡片 */
+.heat {
+  margin-top: 18px;
+  padding: 10px 14px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fffdf8;
+}
+
+.heat h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--hand);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+html[lang='en'] .heat h2 {
+  font-weight: 600;
+}
+
+.heat ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+/* 小贴士便利贴 */
+.sticky {
+  position: relative;
+  margin: 30px 6px 0;
+  padding: 18px 16px 14px;
+  background: var(--sticky);
+  transform: rotate(1.5deg);
+  box-shadow: 0 8px 14px rgba(120, 90, 20, 0.18);
+  font-size: 14px;
+}
+
+.sticky .tape {
+  --tape: #ffffff;
+  width: 30%;
+}
+
+.sticky h2 {
+  margin: 0 0 4px;
+  font-family: var(--hand);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.1;
+  color: #8a5a00;
+}
+
+html[lang='en'] .sticky h2 {
+  font-weight: 600;
+}
+
+.sticky p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* 换算条 */
+.bar {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #fdf1e6;
 }
 
 .bar .line {
@@ -54,52 +240,77 @@
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
-  margin-bottom: 4px;
+}
+
+.bar input,
+table.cmp td input {
+  width: 62px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px dashed #d9a27c;
+  border-radius: 0;
+  background: transparent;
+  text-align: center;
+}
+
+.bar input:focus,
+table.cmp td input:focus {
+  outline: none;
+  border-bottom: 2px solid var(--accent);
 }
 
 [data-status] {
-  font-size: 12.5px;
-  color: var(--accent);
-  font-weight: 600;
-  margin: 4px 0;
+  margin: 6px 0 0;
+  min-height: 24px;
+  font-size: 14px;
+  font-weight: 700;
   line-height: 1.5;
-  min-height: 38px;
+  color: var(--accent-deep);
 }
 
 [data-status][data-kind='ok'] {
-  color: var(--ok);
+  color: #4f7a45;
 }
 
 [data-equivalent] {
-  font-size: 12.5px;
+  margin: 2px 0 0;
+  font-size: 13px;
   color: var(--muted);
-  margin: 0 0 4px;
 }
 
 button[data-reset] {
-  font-size: 12px;
+  padding: 4px 0 0;
+  border: 0;
+  background: none;
+  font-size: 13px;
   color: var(--muted);
   text-decoration: underline;
   cursor: pointer;
-  background: none;
-  border: none;
-  padding: 6px 0;
 }
 
+/* 材料表 */
 table.cmp {
   width: 100%;
+  margin-top: 14px;
   border-collapse: collapse;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  overflow-wrap: break-word;
 }
 
 table.cmp th {
-  text-align: right;
+  padding: 6px 4px;
+  border-bottom: 1.5px solid var(--line);
+  font-size: 12px;
+  font-weight: 400;
   color: var(--muted);
-  font-weight: 600;
-  padding: 6px 3px;
-  border-bottom: 1px solid var(--line);
-  font-size: 11.5px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* 数量那几列不在词中间断开 */
+table.cmp td:nth-child(2),
+table.cmp td.out {
+  white-space: nowrap;
 }
 
 table.cmp th:first-child,
@@ -112,31 +323,45 @@ table.cmp td:first-child::first-letter {
 }
 
 table.cmp td {
-  text-align: right;
-  padding: 6px 3px;
+  padding: 8px 4px;
   border-bottom: 1px dashed var(--line);
+  text-align: right;
   vertical-align: top;
 }
 
 table.cmp td.group {
-  text-align: left;
-  font-weight: 700;
-  font-size: 12px;
-  color: var(--muted);
-  padding-top: 12px;
-  border-bottom: 1px solid var(--line);
+  padding: 20px 4px 2px;
+  border-bottom: 0;
+  font-family: var(--hand);
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+html[lang='en'] table.cmp td.group {
+  font-weight: 600;
+}
+
+table.cmp td.group span {
+  padding: 0 4px;
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--butter) 55%, transparent) 58%);
 }
 
 .brand {
   display: block;
-  font-size: 11px;
-  color: var(--muted);
-  font-weight: 400;
   margin-top: 1px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+td.out {
+  font-weight: 700;
+  color: var(--accent);
 }
 
 tr.short td {
-  background: var(--short-bg);
+  background: #fde3e0;
 }
 
 tr.short td:first-child::after {
@@ -145,58 +370,181 @@ tr.short td:first-child::after {
   color: #b4442f;
 }
 
-td.out {
-  font-weight: 700;
-}
-
-table.cmp td input {
-  width: 56px;
-}
-
 [data-warning] {
-  background: var(--warn-bg);
-  color: var(--warn-ink);
-  border-radius: 10px;
-  padding: 8px 10px;
-  font-size: 12px;
-  margin: 12px 0 0;
+  margin: 14px 0 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--butter);
+  border-radius: 6px;
+  background: #fff4d6;
+  color: #7a5a00;
+  font-size: 13px;
   line-height: 1.5;
 }
 
-.bake,
-details {
-  margin-top: 12px;
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+/* 步骤 */
+.steps {
+  margin-top: 30px;
 }
 
-.bake h2,
-details summary {
-  font-size: 14px;
-  font-weight: 700;
+.steps-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.steps h2 {
   margin: 0;
+  font-family: var(--hand);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--accent);
 }
 
-details summary {
+html[lang='en'] .steps h2 {
+  font-weight: 600;
+}
+
+.ticks-clear {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: underline;
   cursor: pointer;
 }
 
-.bake ul {
+.steps ol {
+  list-style: none;
   margin: 6px 0 0;
-  padding-left: 18px;
+  padding: 0;
 }
 
-details ol {
-  margin: 8px 0 0;
-  padding-left: 20px;
+.steps li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 6px;
+  border-radius: 8px;
+  line-height: 1.8;
+  cursor: pointer;
 }
 
-details li {
-  margin-bottom: 6px;
+.steps li:hover {
+  background: rgba(242, 201, 76, 0.12);
 }
 
-details p {
-  margin: 8px 0 0;
-  white-space: pre-line;
+.tick {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  margin-top: 1px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--accent);
+  border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%;
+  background: transparent;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--accent);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+
+.tick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+li.done .tick {
+  border-color: var(--sage);
+  background: var(--sage);
+  color: transparent;
+}
+
+li.done .tick::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--body);
+  font-size: 16px;
+  color: #fff;
+}
+
+li.done .step-text {
+  color: #b3a492;
+  text-decoration: line-through;
+  text-decoration-color: rgba(176, 86, 61, 0.5);
+  text-decoration-thickness: 2px;
+}
+
+.timer {
+  margin: 0 2px;
+  padding: 1px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--timer-bg);
+  font-weight: 700;
+  font-size: 0.9em;
+  color: var(--timer-ink);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.timer::before {
+  content: '⏱ ';
+}
+
+.timer.run {
+  background: var(--timer-ink);
+  color: #fff;
+}
+
+.timer.done {
+  background: var(--berry);
+  color: #fff;
+}
+
+.timer.done::before {
+  content: '⏰ ';
+}
+
+.timer:focus-visible {
+  outline: 2px solid var(--timer-ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 859px) {
+  .recipe {
+    padding: 10px 8px 24px;
+  }
+
+  .recipe-sheet {
+    padding: 4px 16px 26px;
+  }
+
+  .title,
+  html[lang='en'] .title {
+    font-size: 38px;
+  }
+
+  table.cmp {
+    font-size: 13px;
+  }
+
+  table.cmp td {
+    padding: 7px 2px;
+  }
+
+  table.cmp td input {
+    width: 48px;
+  }
 }

@@ -1,0 +1,47 @@
+---
+import { MESSAGES } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
+import { splitDurations } from '../lib/durations';
+
+interface Props {
+  steps: string[];
+  lang: Lang;
+}
+const { steps, lang } = Astro.props;
+const m = MESSAGES[lang];
+---
+
+<section class="steps" data-steps>
+  <div class="steps-head">
+    <h2>{m.steps(steps.length)}</h2>
+    <button type="button" class="ticks-clear" data-ticks-clear hidden>{m.clearTicks}</button>
+  </div>
+  <ol>
+    {
+      steps.map((step, i) => (
+        <li data-step={i}>
+          <button type="button" class="tick" data-tick={i} aria-pressed="false" aria-label={m.ariaTick(i + 1)}>
+            {i + 1}
+          </button>
+          <span class="step-text">
+            {splitDurations(step, lang).map((seg) =>
+              seg.kind === 'text' ? (
+                seg.text
+              ) : (
+                <button
+                  type="button"
+                  class="timer"
+                  data-timer={seg.seconds}
+                  data-label={seg.text}
+                  aria-label={m.ariaTimer(seg.text)}
+                >
+                  {seg.text}
+                </button>
+              ),
+            )}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+</section>

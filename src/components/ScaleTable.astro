@@ -99,7 +99,7 @@ let rowIndex = 0;
         <>
           {groupName(group, lang) && (
             <tr>
-              <td class="group" colspan="4">{groupName(group, lang)}</td>
+              <td class="group" colspan="4"><span>{groupName(group, lang)}</span></td>
             </tr>
           )}
           {group.items.map((item) => {
