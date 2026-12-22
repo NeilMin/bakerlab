@@ -13,7 +13,8 @@ export interface TimerEffects {
 
 /** 步骤里的时长按钮：点一下开始倒计时，再点取消；到点显示"时间到"并响一声。 */
 export function initTimers(root: HTMLElement, lang: Lang, effects: TimerEffects, now: () => number = () => Date.now()): void {
-  const doneText = MESSAGES[lang].timerDone;
+  const m = MESSAGES[lang];
+  const live = root.querySelector<HTMLElement>('[data-timer-live]');
   // 按"到点时刻"计时：切到后台再回来，剩余时间也是准的
   const deadlines = new Map<HTMLElement, number>();
   let interval: ReturnType<typeof setInterval> | null = null;
@@ -22,6 +23,7 @@ export function initTimers(root: HTMLElement, lang: Lang, effects: TimerEffects,
     t.classList.remove('run', 'done');
     t.setAttribute('aria-pressed', 'false');
     t.textContent = t.dataset.label ?? '';
+    t.setAttribute('aria-label', m.ariaTimer(t.dataset.label ?? ''));
   }
 
   function stop() {
@@ -33,15 +35,19 @@ export function initTimers(root: HTMLElement, lang: Lang, effects: TimerEffects,
   function refresh() {
     for (const [t, deadline] of deadlines) {
       const left = secondsLeft(deadline, now());
+      const label = t.dataset.label ?? '';
       if (left > 0) {
         t.textContent = formatRemaining(left);
+        t.setAttribute('aria-label', m.ariaTimerRunning(label, t.textContent));
         continue;
       }
       deadlines.delete(t);
       t.classList.remove('run');
       t.classList.add('done');
       t.setAttribute('aria-pressed', 'false');
-      t.textContent = doneText;
+      t.textContent = m.timerDone;
+      t.setAttribute('aria-label', m.ariaTimerDone(label));
+      if (live) live.textContent = m.ariaTimerDone(label);
       effects.ding();
       if (deadlines.size === 0) stop();
     }

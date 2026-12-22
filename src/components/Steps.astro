@@ -16,6 +16,7 @@ const m = MESSAGES[lang];
     <h2>{m.steps(steps.length)}</h2>
     <button type="button" class="ticks-clear" data-ticks-clear hidden>{m.clearTicks}</button>
   </div>
+  <span class="visually-hidden" aria-live="polite" data-timer-live></span>
   <ol>
     {
       steps.map((step, i) => (

@@ -23,6 +23,8 @@ export interface Messages {
   timerDone: string;
   ariaTick: (n: number) => string;
   ariaTimer: (label: string) => string;
+  ariaTimerRunning: (label: string, left: string) => string;
+  ariaTimerDone: (label: string) => string;
   bakeHeading: string;
   steamHeading: string;
   notFound: string;
@@ -86,6 +88,8 @@ const zh: Messages = {
   timerDone: '时间到',
   ariaTick: (n) => `第 ${n} 步做完了`,
   ariaTimer: (label) => `开始 ${label}倒计时`,
+  ariaTimerRunning: (label, left) => `${label}倒计时，还剩 ${left}`,
+  ariaTimerDone: (label) => `${label}倒计时：时间到`,
   bakeHeading: '烘烤',
   steamHeading: '蒸制',
   notFound: '找不到这个页面',
@@ -154,7 +158,9 @@ const en: Messages = {
   clearTicks: 'Clear checks',
   timerDone: "Time's up",
   ariaTick: (n) => `Step ${n} done`,
-  ariaTimer: (label) => `Start a ${label} timer`,
+  ariaTimer: (label) => `Start a timer for ${label}`,
+  ariaTimerRunning: (label, left) => `${label} timer, ${left} left`,
+  ariaTimerDone: (label) => `${label} timer: time's up`,
   bakeHeading: 'Baking',
   steamHeading: 'Steaming',
   notFound: 'Page not found',

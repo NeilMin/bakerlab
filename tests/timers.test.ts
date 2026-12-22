@@ -5,8 +5,9 @@ import { initTimers, type TimerEffects } from '../src/scripts/timers';
 function mount(): HTMLElement {
   const root = document.createElement('main');
   root.innerHTML = `
-    <button type="button" class="timer" data-timer="900" data-label="15 分钟">15 分钟</button>
-    <button type="button" class="timer" data-timer="300" data-label="5 分钟">5 分钟</button>`;
+    <button type="button" class="timer" data-timer="900" data-label="15 分钟" aria-label="开始 15 分钟倒计时">15 分钟</button>
+    <button type="button" class="timer" data-timer="300" data-label="5 分钟" aria-label="开始 5 分钟倒计时">5 分钟</button>
+    <span data-timer-live aria-live="polite"></span>`;
   document.body.replaceChildren(root);
   return root;
 }
@@ -95,6 +96,20 @@ describe('step timers', () => {
     document.dispatchEvent(new Event('visibilitychange'));
     expect(t5.textContent).toBe('时间到');
     expect(fx.ding).toHaveBeenCalledTimes(1);
+  });
+
+  it('aria labels follow the state and the finish is announced', () => {
+    initTimers(root, 'zh', fx);
+    const live = root.querySelector('[data-timer-live]')!;
+    t15.click();
+    expect(t15.getAttribute('aria-label')).toBe('15 分钟倒计时，还剩 15:00');
+    vi.advanceTimersByTime(1000);
+    expect(t15.getAttribute('aria-label')).toBe('15 分钟倒计时，还剩 14:59');
+    vi.advanceTimersByTime(899_000);
+    expect(t15.getAttribute('aria-label')).toBe('15 分钟倒计时：时间到');
+    expect(live.textContent).toBe('15 分钟倒计时：时间到');
+    t15.click();
+    expect(t15.getAttribute('aria-label')).toBe('开始 15 分钟倒计时');
   });
 
   it('English label', () => {

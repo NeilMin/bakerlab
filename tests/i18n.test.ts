@@ -13,7 +13,11 @@ describe('MESSAGES', () => {
     expect(MESSAGES.zh.clearTicks).toBe('清空打勾'); expect(MESSAGES.en.clearTicks).toBe('Clear checks');
     expect(MESSAGES.zh.timerDone).toBe('时间到'); expect(MESSAGES.en.timerDone).toBe("Time's up");
     expect(MESSAGES.zh.ariaTick(3)).toBe('第 3 步做完了'); expect(MESSAGES.en.ariaTick(3)).toBe('Step 3 done');
-    expect(MESSAGES.zh.ariaTimer('15 分钟')).toBe('开始 15 分钟倒计时'); expect(MESSAGES.en.ariaTimer('15 min')).toBe('Start a 15 min timer');
+    expect(MESSAGES.zh.ariaTimer('15 分钟')).toBe('开始 15 分钟倒计时'); expect(MESSAGES.en.ariaTimer('15 minutes')).toBe('Start a timer for 15 minutes');
+    expect(MESSAGES.zh.ariaTimerRunning('15 分钟', '14:59')).toBe('15 分钟倒计时，还剩 14:59');
+    expect(MESSAGES.en.ariaTimerRunning('15 minutes', '14:59')).toBe('15 minutes timer, 14:59 left');
+    expect(MESSAGES.zh.ariaTimerDone('15 分钟')).toBe('15 分钟倒计时：时间到');
+    expect(MESSAGES.en.ariaTimerDone('15 minutes')).toBe("15 minutes timer: time's up");
   });
   it('egg units pluralize', () => {
     expect(MESSAGES.en.eggUnit('whole', '1')).toBe('1 egg');
