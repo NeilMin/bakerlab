@@ -8,12 +8,16 @@ export function browserTimerEffects(): TimerEffects {
   let ctx: AudioContext | null = null;
   let lock: WakeLockSentinel | null = null;
   let wantAwake = false;
+  let requesting = false;
 
   async function requestLock() {
+    if (requesting) return;
+    requesting = true;
     try {
       if (!('wakeLock' in navigator) || document.visibilityState !== 'visible' || lock) return;
       const sentinel = await navigator.wakeLock.request('screen');
-      if (!wantAwake) {
+      // 等待期间计时器可能已经取消，或者已经有一个常亮了：多余的马上释放
+      if (!wantAwake || lock) {
         await sentinel.release();
         return;
       }
@@ -23,6 +27,8 @@ export function browserTimerEffects(): TimerEffects {
       });
     } catch {
       lock = null;
+    } finally {
+      requesting = false;
     }
   }
 
@@ -49,6 +55,8 @@ export function browserTimerEffects(): TimerEffects {
     ding() {
       try {
         if (ctx) {
+          // iPhone 切到后台再回来，声音会被暂停，响之前先恢复
+          void ctx.resume().catch(() => {});
           const t0 = ctx.currentTime;
           for (const start of [0, 0.25]) {
             const osc = ctx.createOscillator();
