@@ -11,13 +11,13 @@ groups:
       - { name: 玉米淀粉, grams: 30, note: 让口感不那么粘牙、更爽滑, note_en: "Less sticky, smoother bite" }
       - { name: 牛奶, grams: 100 }
       - { name: 细砂糖, grams: 30 }
-      - { name: 黄油, grams: 20, note: 切块，面团晾凉后揉入, note_en: Cut into pieces; knead in once the dough cools }
+      - { name: 黄油, grams: 20, note: 切块，面团不烫手就赶紧揉入, note_en: Cut into pieces; knead in as soon as the dough is cool enough to handle }
   - name: 乳酪内馅（两种口味共用）
     name_en: Cream cheese filling (shared by both flavors)
     items:
       - { name: 奶油奶酪, grams: 150, brand: Philadelphia, note: 提前室温软化, note_en: Softened at room temperature }
       - { name: 细砂糖, grams: 20, note: 果酱偏甜可以少放, note_en: Use less if your jam is sweet }
-      - { name: 果酱, text: 适量, text_en: as needed, note: 口味随意, note_en: Any flavor you like }
+      - { name: 芭乐酱, text: 适量, text_en: as needed, brand: Trader Joe's Guava Spread, note: 换成别的果酱也可以, note_en: Any other jam works too }
       - { name: 抹茶粉, text: 可选, text_en: optional }
       - { name: 可可粉, text: 可选, text_en: optional }
       - { name: 饼干碎, text: 可选, text_en: optional, note: 奥利奥碎也可以, note_en: Crushed Oreos work too }
@@ -40,7 +40,7 @@ steps:
   - 准备配料：草莓、菠萝切小丁并用厨房纸吸干水分，杏干切小丁，和葡萄干一起备好；外层用的饼干碎（或奥利奥碎）平铺在浅盘里。
   - 调麻薯糊：耐热大碗里放入糯米粉、玉米淀粉、牛奶和 30g 细砂糖，搅拌到完全没有干粉，呈流动的粘稠糊状。
   - 微波加热：放进微波炉，用 Cook 模式或高火加热 2 分钟，到整体熟透、呈半透明状。微波炉功率各不相同，如果底部还有生的白糊，就再加热 15–20 秒。
-  - 揉入黄油：面团取出晾到不烫手。戴上一次性手套，把切块的黄油放进面团，不断揉搓、折叠、拉扯，直到黄油全部吸收，面团表面光滑、有明显的弹性和延展性。
+  - 揉入黄油：面团取出晾到不烫手，就要赶紧放黄油，别等太久：这是保证麻薯皮不变硬的关键。戴上一次性手套，把切块的黄油放进面团，不断揉搓、折叠、拉扯，直到黄油全部吸收，面团表面光滑、有明显的弹性和延展性。
   - 包馅：全程戴手套。揪一块约 20g 的面团（多一点少一点都没关系），在手上按成圆片，中间稍厚、边缘稍薄，更容易收口。挤入乳酪馅，再塞入草莓、菠萝、葡萄干或杏干，收口捏紧，轻轻揉圆。
   - 裹外层：包好的大福马上放进饼干碎或奥利奥碎里滚一圈，表面均匀裹满碎屑，就完成了。
 steps_en:
@@ -49,7 +49,7 @@ steps_en:
   - "Prep the add-ins: dice the strawberries and pineapple and pat them dry with paper towels, dice the dried apricots, and set them out with the raisins. Spread the cookie crumbs (Oreos work too) for the coating on a shallow plate."
   - "Mix the mochi batter: in a large microwave-safe bowl, stir together the glutinous rice flour, cornstarch, milk and 30g of granulated sugar until no dry flour is left and the batter is thick but still flowing."
   - "Microwave: cook on high (or the Cook setting) for 2 minutes, until it's cooked through and translucent. Microwaves vary, so if there's still raw white batter at the bottom, heat for another 15–20 seconds."
-  - "Knead in the butter: let the dough cool until it's no longer hot to the touch. Put on disposable gloves, add the butter pieces, and keep kneading, folding and stretching until all the butter is absorbed and the dough is smooth, stretchy and elastic."
+  - "Knead in the butter: as soon as the dough is cool enough to handle, add the butter right away and don't let it sit; this is the key to keeping the mochi skin from hardening. Put on disposable gloves, add the butter pieces, and keep kneading, folding and stretching until all the butter is absorbed and the dough is smooth, stretchy and elastic."
   - "Fill: keep your gloves on. Pinch off about 20g of dough (a little more or less is fine) and press it into a round in your hand, slightly thicker in the middle and thinner at the edges so it closes easily. Pipe in the filling, tuck in strawberries, pineapple, raisins or dried apricots, then pinch the edges closed and gently roll it round."
   - "Coat: right away, roll each mochi in the cookie crumbs until it's evenly covered. Done!"
 notes: |
