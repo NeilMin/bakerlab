@@ -124,6 +124,8 @@ html[lang='en'] .stamp {
   font-weight: 400;
   font-size: 46px;
   line-height: 1.1;
+  /* 标题折行时两行尽量一样长，不会剩一个字单独一行 */
+  text-wrap: balance;
 }
 
 html[lang='en'] .title {

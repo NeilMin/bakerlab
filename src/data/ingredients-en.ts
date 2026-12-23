@@ -37,6 +37,13 @@ export const INGREDIENTS_EN: Record<string, string> = {
   椒盐粉: 'Sichuan pepper salt',
   橄榄油: 'olive oil',
   小葱: 'scallions',
+  糯米粉: 'glutinous rice flour',
+  果酱: 'jam',
+  饼干碎: 'cookie crumbs',
+  草莓: 'strawberries',
+  菠萝: 'pineapple',
+  葡萄干: 'raisins',
+  杏干: 'dried apricots',
 };
 
 /** 英文标准名 → 英文别名（用于搜索）。匹配时去掉空格并转小写。 */
@@ -51,4 +58,8 @@ export const SYNONYMS_EN: Record<string, readonly string[]> = {
   'baking soda': ['bicarbonate of soda'],
   'Sichuan pepper salt': ['pepper salt', 'Sichuan peppercorn salt', 'jiaoyan'],
   scallions: ['green onions', 'spring onions'],
+  'glutinous rice flour': ['sweet rice flour', 'mochiko', 'sticky rice flour'],
+  jam: ['preserves', 'fruit spread'],
+  'cookie crumbs': ['oreo', 'oreos', 'crushed oreos', 'biscuit crumbs'],
+  'dried apricots': ['apricots'],
 };

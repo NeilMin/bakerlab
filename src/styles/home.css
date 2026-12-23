@@ -236,6 +236,7 @@ html[lang='en'] .results h2 {
   font-size: 24px;
   line-height: 1.2;
   text-align: center;
+  text-wrap: balance;
 }
 
 html[lang='en'] .card-title {
