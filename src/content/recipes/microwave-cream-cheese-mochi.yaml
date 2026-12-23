@@ -11,7 +11,7 @@ groups:
       - { name: 玉米淀粉, grams: 30, note: 让口感不那么粘牙、更爽滑, note_en: "Less sticky, smoother bite" }
       - { name: 牛奶, grams: 100 }
       - { name: 细砂糖, grams: 30 }
-      - { name: 黄油, grams: 20, note: 切块，面团不烫手就赶紧揉入, note_en: Cut into pieces; knead in as soon as the dough is cool enough to handle }
+      - { name: 黄油, grams: 20, note: 切块，面团一拿出来就趁热放进去, note_en: Cut into pieces; add while the dough is still hot }
   - name: 乳酪内馅（两种口味共用）
     name_en: Cream cheese filling (shared by both flavors)
     items:
@@ -40,7 +40,7 @@ steps:
   - 准备配料：草莓、菠萝切小丁并用厨房纸吸干水分，杏干切小丁，和葡萄干一起备好；外层用的饼干碎（或奥利奥碎）平铺在浅盘里。
   - 调麻薯糊：耐热大碗里放入糯米粉、玉米淀粉、牛奶和 30g 细砂糖，搅拌到完全没有干粉，呈流动的粘稠糊状。
   - 微波加热：放进微波炉，用 Cook 模式或高火加热 2 分钟，到整体熟透、呈半透明状。微波炉功率各不相同，如果底部还有生的白糊，就再加热 15–20 秒。
-  - 揉入黄油：面团取出晾到不烫手，就要赶紧放黄油，别等太久：这是保证麻薯皮不变硬的关键。戴上一次性手套，把切块的黄油放进面团，不断揉搓、折叠、拉扯，直到黄油全部吸收，面团表面光滑、有明显的弹性和延展性。
+  - 放黄油、揉面：面团一拿出来，趁热把切块的黄油放进去。等面团凉到不烫手，戴上一次性手套开始用力揉：不断揉搓、折叠、拉扯，直到黄油全部吸收，面团表面光滑、有明显的弹性和延展性。糯米皮放几天也不干，靠的就是这些黄油。
   - 包馅：全程戴手套。揪一块约 20g 的面团（多一点少一点都没关系），在手上按成圆片，中间稍厚、边缘稍薄，更容易收口。挤入乳酪馅，再塞入草莓、菠萝、葡萄干或杏干，收口捏紧，轻轻揉圆。
   - 裹外层：包好的大福马上放进饼干碎或奥利奥碎里滚一圈，表面均匀裹满碎屑，就完成了。
 steps_en:
@@ -49,18 +49,20 @@ steps_en:
   - "Prep the add-ins: dice the strawberries and pineapple and pat them dry with paper towels, dice the dried apricots, and set them out with the raisins. Spread the cookie crumbs (Oreos work too) for the coating on a shallow plate."
   - "Mix the mochi batter: in a large microwave-safe bowl, stir together the glutinous rice flour, cornstarch, milk and 30g of granulated sugar until no dry flour is left and the batter is thick but still flowing."
   - "Microwave: cook on high (or the Cook setting) for 2 minutes, until it's cooked through and translucent. Microwaves vary, so if there's still raw white batter at the bottom, heat for another 15–20 seconds."
-  - "Knead in the butter: as soon as the dough is cool enough to handle, add the butter right away and don't let it sit; this is the key to keeping the mochi skin from hardening. Put on disposable gloves, add the butter pieces, and keep kneading, folding and stretching until all the butter is absorbed and the dough is smooth, stretchy and elastic."
+  - "Add the butter and knead: as soon as the dough comes out, add the butter pieces while it's still hot. Once it's cool enough to handle, put on disposable gloves and knead hard, folding and stretching over and over until all the butter is absorbed and the dough is smooth, stretchy and elastic. The butter is what keeps the mochi skin from drying out for days."
   - "Fill: keep your gloves on. Pinch off about 20g of dough (a little more or less is fine) and press it into a round in your hand, slightly thicker in the middle and thinner at the edges so it closes easily. Pipe in the filling, tuck in strawberries, pineapple, raisins or dried apricots, then pinch the edges closed and gently roll it round."
   - "Coat: right away, roll each mochi in the cookie crumbs until it's evenly covered. Done!"
 notes: |
   需要的工具：微波炉、电子秤、耐热大碗、刮刀或手动打蛋器、一次性防粘手套（全程必备）、裱花袋 2 个（可选，挤馅用）、浅盘 2 个（放饼干碎）、密封保鲜盒。
   全程戴手套：麻薯皮非常粘，从揉黄油到分剂、按皮、包馅，只要手碰到面团就要戴一次性手套。
+  千万别怕黄油多：糯米皮放几天也不干、不变硬，靠的就是适量的黄油。
   外层用饼干碎或奥利奥碎代替熟糯米粉防粘，不用另外炒手粉，还多了一层酥脆口感。
   甜度：内馅基准是 150g 奶油奶酪配 20g 糖。果酱、果干或奥利奥碎偏甜就少放点糖；配微苦的抹茶粉或可可粉，可以按口味调整。
   保存：加了鲜果的容易出水，最好当天或第二天吃完；吃不完装进密封盒冷藏，免得风干变硬。
 notes_en: |
   Tools: microwave, kitchen scale, large microwave-safe bowl, spatula or whisk, disposable gloves (a must the whole time), 2 piping bags (optional, for the filling), 2 shallow plates (for the cookie crumbs), airtight container.
   Wear gloves the whole time: the mochi dough is extremely sticky. From kneading in the butter to portioning, shaping and filling, wear disposable gloves whenever your hands touch the dough.
+  Don't be afraid of butter: it's what keeps the mochi skin soft and from drying out for days.
   Rolling the mochi in cookie crumbs (Oreos work too) instead of cooked glutinous rice flour saves you toasting dusting flour and adds a crunchy layer.
   Sweetness: the base is 150g of cream cheese to 20g of sugar. Use less sugar with sweet jam, dried fruit or Oreos; with slightly bitter matcha powder or cocoa powder, adjust to taste.
   Storage: versions with fresh fruit get watery, so eat them the same day or the next. Keep leftovers in an airtight container in the fridge so they don't dry out and harden.
