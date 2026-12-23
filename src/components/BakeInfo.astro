@@ -1,37 +1,48 @@
 ---
-import type { BakeStage, SteamStage } from '../lib/recipe-schema';
-import { formatBakeStage, formatSteamStage } from '../lib/format';
+import type { BakeStage, TimedStage } from '../lib/recipe-schema';
+import { formatBakeStage, formatTimedStage } from '../lib/format';
 import { MESSAGES } from '../i18n/ui';
 import type { Lang } from '../i18n/ui';
 
 interface Props {
   bake?: BakeStage[];
-  steam?: SteamStage[];
+  steam?: TimedStage[];
+  microwave?: TimedStage[];
   lang: Lang;
 }
-const { bake, steam, lang } = Astro.props;
-// 不用火的食谱（bake 和 steam 都没写）不显示这一栏
-const heading = bake ? MESSAGES[lang].bakeHeading : MESSAGES[lang].steamHeading;
+const { bake, steam, microwave, lang } = Astro.props;
+const m = MESSAGES[lang];
+// 不用火的食谱（三种都没写）不显示这一栏
+const kind = bake ? 'bake' : steam ? 'steam' : microwave ? 'microwave' : null;
+const heading = kind === 'bake' ? m.bakeHeading : kind === 'steam' ? m.steamHeading : m.microwaveHeading;
 const lines = bake
   ? bake.map((s) => formatBakeStage(s, lang))
-  : (steam ?? []).map((s) => formatSteamStage(s, lang));
+  : (steam ?? microwave ?? []).map((s) => formatTimedStage(s, lang));
 ---
 
 {
   lines.length > 0 && (
     <section class="bake heat">
       <h2>
-        {bake ? (
+        {kind === 'bake' && (
           <svg class="heat-icon" width="26" height="24" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2.5" y="3" width="21" height="18" rx="2.5" />
             <path d="M2.5 8h21" />
             <rect x="6.5" y="11" width="13" height="7" rx="1.5" />
             <path d="M6.5 5.5h.01M10 5.5h.01M17 5.5h3" />
           </svg>
-        ) : (
+        )}
+        {kind === 'steam' && (
           <svg class="heat-icon" width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <path d="M3 16h20M5 16c0 3 3 4 8 4s8-1 8-4" />
             <path d="M9 11c-2-2 2-3 0-6M13 11c-2-2 2-3 0-6M17 11c-2-2 2-3 0-6" />
+          </svg>
+        )}
+        {kind === 'microwave' && (
+          <svg class="heat-icon" width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="24" height="16" rx="2.5" />
+            <rect x="5.5" y="6.5" width="12" height="9" rx="1.5" />
+            <path d="M21.5 7v.01M21.5 10.5v.01M20.5 14.5h2" />
           </svg>
         )}
         {heading}

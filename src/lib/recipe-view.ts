@@ -1,7 +1,7 @@
 import type { Basis, Recipe } from './recipe-schema';
 import { MESSAGES, type Lang } from '../i18n/ui';
 import { itemName, itemText } from '../i18n/recipe-text';
-import { basisLabel, factorText, formatBake, formatCount, formatGrams, formatSteam } from './format';
+import { basisLabel, factorText, formatBake, formatCount, formatGrams, formatTimed } from './format';
 import {
   EGG_POOL_KEY,
   eggCount,
@@ -132,7 +132,9 @@ export function buildView(recipe: Recipe, inputs: ScaleInputs, lang: Lang = 'zh'
   if (changed && recipe.bake) {
     warningText = f < 1 ? m.warnLess(formatBake(recipe.bake, lang)) : m.warnMore(formatBake(recipe.bake, lang));
   } else if (changed && recipe.steam) {
-    warningText = m.warnSteam(formatSteam(recipe.steam, lang));
+    warningText = m.warnSteam(formatTimed(recipe.steam, lang));
+  } else if (changed && recipe.microwave) {
+    warningText = m.warnMicrowave(formatTimed(recipe.microwave, lang));
   }
 
   return {

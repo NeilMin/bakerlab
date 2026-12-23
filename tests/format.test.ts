@@ -68,13 +68,13 @@ describe('format steam', () => {
     { time: '15 分钟', time_en: '15 min', note: '上汽后大火蒸', note_en: 'over high heat once steaming' },
     { time: '5 分钟', time_en: '5 min', note: '关火焖', note_en: 'heat off, lid on' },
   ];
-  it('formatSteamStage', () => {
-    expect(f.formatSteamStage(stages[0])).toBe('15 分钟（上汽后大火蒸）');
-    expect(f.formatSteamStage({ time: '15 分钟', time_en: '15 min' })).toBe('15 分钟');
-    expect(f.formatSteamStage(stages[0], 'en')).toBe('15 min — over high heat once steaming');
+  it('formatTimedStage', () => {
+    expect(f.formatTimedStage(stages[0])).toBe('15 分钟（上汽后大火蒸）');
+    expect(f.formatTimedStage({ time: '15 分钟', time_en: '15 min' })).toBe('15 分钟');
+    expect(f.formatTimedStage(stages[0], 'en')).toBe('15 min — over high heat once steaming');
   });
-  it('formatSteam joins stages', () => {
-    expect(f.formatSteam(stages)).toBe('15 分钟（上汽后大火蒸）；5 分钟（关火焖）');
-    expect(f.formatSteam(stages, 'en')).toBe('15 min — over high heat once steaming; 5 min — heat off, lid on');
+  it('formatTimed joins stages', () => {
+    expect(f.formatTimed(stages)).toBe('15 分钟（上汽后大火蒸）；5 分钟（关火焖）');
+    expect(f.formatTimed(stages, 'en')).toBe('15 min — over high heat once steaming; 5 min — heat off, lid on');
   });
 });

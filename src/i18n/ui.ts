@@ -27,6 +27,7 @@ export interface Messages {
   ariaTimerDone: (label: string) => string;
   bakeHeading: string;
   steamHeading: string;
+  microwaveHeading: string;
   notFound: string;
   barPan: (label: string) => string;
   barLoaf: (capacity: number, label: string) => string;
@@ -56,6 +57,7 @@ export interface Messages {
   warnLess: (bake: string) => string;
   warnMore: (bake: string) => string;
   warnSteam: (steam: string) => string;
+  warnMicrowave: (stages: string) => string;
   eqCount: (n: number | string, unit: string) => string;
   eqPan: (label: string) => string;
   eqRect: (label: string) => string;
@@ -92,6 +94,7 @@ const zh: Messages = {
   ariaTimerDone: (label) => `${label}倒计时：时间到`,
   bakeHeading: '烘烤',
   steamHeading: '蒸制',
+  microwaveHeading: '微波',
   notFound: '找不到这个页面',
   barPan: (label) => `想用的模具 ${label} →`,
   barLoaf: (capacity) => `吐司盒 ${capacity}g →`,
@@ -121,6 +124,7 @@ const zh: Messages = {
   warnLess: (bake) => `⚠️ 烤温和时间不按比例换算，量变少通常要缩短时间，建议提前开始观察。配方：${bake}`,
   warnMore: (bake) => `⚠️ 烤温和时间不按比例换算，量变多通常要延长时间，建议多观察。配方：${bake}`,
   warnSteam: (steam) => `⚠️ 蒸的时间不按比例换算，主要看每个的大小和厚度；一锅放不下就分批蒸。配方：${steam}`,
+  warnMicrowave: (stages) => `⚠️ 微波时间不按比例换算：量多了要加时间，量少了要减时间，建议分次加热、边热边看。配方：${stages}`,
   eqCount: (n, unit) => `约 ${n} ${unit}`,
   eqPan: (label) => `相当于约 ${label}的量`,
   eqRect: (label) => `相当于约 ${label}的量（长宽按同比例算）`,
@@ -163,6 +167,7 @@ const en: Messages = {
   ariaTimerDone: (label) => `${label} timer: time's up`,
   bakeHeading: 'Baking',
   steamHeading: 'Steaming',
+  microwaveHeading: 'Microwave',
   notFound: 'Page not found',
   barPan: (label) => `Recipe: ${label} → your pan`,
   barLoaf: (_capacity, label) => `Recipe: ${label} → your pan`,
@@ -195,6 +200,8 @@ const en: Messages = {
     `⚠️ Baking temperature and time don't scale. A bigger batch usually needs longer, so keep a close eye on it. Recipe: ${bake}`,
   warnSteam: (steam) =>
     `⚠️ Steaming time doesn't scale; it depends on the size and thickness of each piece. If they don't all fit, steam in batches. Recipe: ${steam}`,
+  warnMicrowave: (stages) =>
+    `⚠️ Microwave time doesn't scale. A bigger batch needs longer and a smaller one less, so heat in short bursts and check as you go. Recipe: ${stages}`,
   eqCount: (n, unit) => `About ${n} ${unit}`,
   eqPan: (label) => `About the amount for one ${label}`,
   eqRect: (label) => `About the amount for one ${label} (same proportions)`,

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { buildView } from '../src/lib/recipe-view';
 import { EGG_POOL_KEY } from '../src/lib/scale';
-import { chiffon, cookies, mixedEggs, rectCake, loafBread, noHeat, steamedBuns } from './fixtures/recipes';
+import { chiffon, cookies, mixedEggs, rectCake, loafBread, microwaveMochi, noHeat, steamedBuns } from './fixtures/recipes';
 
 const none = { target: null, haves: {} };
 
@@ -99,6 +99,15 @@ describe('buildView cooking method warnings', () => {
     );
     expect(buildView(steamedBuns, double, 'en').warningText).toBe(
       "⚠️ Steaming time doesn't scale; it depends on the size and thickness of each piece. If they don't all fit, steam in batches. Recipe: 15 min — over high heat once steaming; 5 min — heat off, lid on",
+    );
+  });
+  it('microwave recipe warns that microwave time does not scale', () => {
+    const double = { target: { type: 'count', count: 24 }, haves: {} } as const;
+    expect(buildView(microwaveMochi, double).warningText).toBe(
+      '⚠️ 微波时间不按比例换算：量多了要加时间，量少了要减时间，建议分次加热、边热边看。配方：2 分钟（高火）',
+    );
+    expect(buildView(microwaveMochi, double, 'en').warningText).toBe(
+      "⚠️ Microwave time doesn't scale. A bigger batch needs longer and a smaller one less, so heat in short bursts and check as you go. Recipe: 2 min — on high",
     );
   });
   it('no-heat recipe shows no warning when scaled', () => {

@@ -126,3 +126,15 @@ export const noHeat = {
   steps: ['打发后冷藏。'],
   steps_en: ['Whip and chill.'],
 } satisfies Recipe;
+
+export const microwaveMochi = {
+  ...base,
+  title: '微波麻薯测试',
+  title_en: 'Microwave Mochi Test',
+  category: '其他',
+  basis: { type: 'count', count: 12, unit: '个', unit_en: 'mochi' },
+  groups: [{ items: [{ name: '玉米淀粉', grams: 30 }, { name: '牛奶', grams: 100 }] }],
+  microwave: [{ time: '2 分钟', time_en: '2 min', note: '高火', note_en: 'on high' }],
+  steps: ['拌匀后微波加热。'],
+  steps_en: ['Mix and microwave.'],
+} satisfies Recipe;

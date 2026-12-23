@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { recipeSchema } from '../src/lib/recipe-schema';
-import { chiffon, cookies, noHeat, rectCake, steamedBuns } from './fixtures/recipes';
+import { chiffon, cookies, microwaveMochi, noHeat, rectCake, steamedBuns } from './fixtures/recipes';
 
 const ok = (r: unknown) => recipeSchema.safeParse(r).success;
 const withItem = (item: object) => ({ ...cookies, groups: [{ items: [item] }] });
@@ -80,6 +80,18 @@ describe('cooking method', () => {
   it('steam stages need time_en, and note_en when note is present', () => {
     expect(ok({ ...steamedBuns, steam: [{ time: '15 分钟' }] })).toBe(false);
     expect(ok({ ...steamedBuns, steam: [{ time: '15 分钟', time_en: '15 min', note: '大火' }] })).toBe(false);
+  });
+  it('accepts a microwave recipe without temperatures', () => {
+    expect(ok(microwaveMochi)).toBe(true);
+  });
+  it('allows only one cooking method', () => {
+    expect(ok({ ...microwaveMochi, steam: steamedBuns.steam })).toBe(false);
+    expect(ok({ ...microwaveMochi, bake: cookies.bake })).toBe(false);
+  });
+  it('microwave stages take no temperature and need English', () => {
+    expect(ok({ ...microwaveMochi, microwave: [{ tempC: 100, time: '2 分钟', time_en: '2 min' }] })).toBe(false);
+    expect(ok({ ...microwaveMochi, microwave: [{ time: '2 分钟' }] })).toBe(false);
+    expect(ok({ ...microwaveMochi, microwave: [] })).toBe(false);
   });
   it('rejects empty stage lists', () => {
     expect(ok({ ...steamedBuns, steam: [] })).toBe(false);
