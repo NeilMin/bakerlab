@@ -11,4 +11,5 @@ export const SYNONYMS: Record<string, readonly string[]> = {
   饼干碎: ['奥利奥碎', '奥利奥', '饼干屑'],
   菠萝: ['凤梨'],
   杏干: ['杏脯'],
+  白法棍: ['法棍'],
 };

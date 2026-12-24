@@ -44,6 +44,7 @@ export const INGREDIENTS_EN: Record<string, string> = {
   菠萝: 'pineapple',
   葡萄干: 'raisins',
   杏干: 'dried apricots',
+  白法棍: 'white baguette',
 };
 
 /** 英文标准名 → 英文别名（用于搜索）。匹配时去掉空格并转小写。 */
@@ -62,4 +63,5 @@ export const SYNONYMS_EN: Record<string, readonly string[]> = {
   jam: ['preserves', 'fruit spread'],
   'cookie crumbs': ['oreo', 'oreos', 'crushed oreos', 'biscuit crumbs'],
   'dried apricots': ['apricots'],
+  'white baguette': ['baguette', 'french bread'],
 };

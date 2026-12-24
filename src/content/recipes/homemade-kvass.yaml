@@ -1,0 +1,83 @@
+title: 自酿格瓦斯
+title_en: Homemade Kvass
+category: 其他
+added: 2026-12-24
+basis: { type: count, count: 3, unit: L, unit_en: L }
+groups:
+  - name: 焖泡
+    name_en: Steeping
+    items:
+      - { name: 白法棍, grams: 440, brand: Costco, note: 精白小麦法棍，1 整根 345 g + 另一根剩的 95 g, note_en: "Refined white wheat baguette: 1 whole loaf (345 g) plus 95 g left over from another" }
+      - { name: 水, grams: 3000, note: 滚水，焖泡用（约 3 L）, note_en: "Boiling, for steeping (about 3 L)" }
+  - name: 洗糟与一次发酵
+    name_en: Rinsing & primary fermentation
+    items:
+      - { name: 水, grams: 1000, note: 清水，洗糟用，约 1 L；用量看情况，把滤出的原液补回 3 kg 就停, note_en: "For rinsing the bread, about 1 L; adjust as needed and stop once the strained liquid is back up to 3 kg" }
+      - { name: 细砂糖, grams: 168, note: 一发底糖，按 3 L 原液 × 56 g/L；复盘偏甜，下次可减至 100–120 g, note_en: "Primary sugar, 56 g/L × 3 L of liquid; tasted a bit sweet, so try 100–120 g next time" }
+      - { name: 酵母, grams: 1.8, brand: Fleischmann's RapidRise Instant Yeast, note: 约 1/2 小勺；商业面包干酵母，直接撒入未提前活化, note_en: "About 1/2 teaspoon; instant bread yeast, sprinkled in directly without blooming" }
+      - { name: 葡萄干, text: 15–20 颗, text_en: 15–20 raisins, brand: Sun-Maid, note: 普通深色无油膜葡萄干，一发后连沉渣弃用, note_en: "Plain dark raisins with no added oil; discarded with the sediment after primary fermentation" }
+  - name: 二次发酵（装瓶）
+    name_en: Secondary fermentation (bottling)
+    items:
+      - { name: 细砂糖, grams: 20, note: 每瓶 10 g（共 2 瓶）, note_en: "10 g per bottle (2 bottles)" }
+      - { name: 葡萄干, text: 每瓶 6–7 颗（共 12–14 颗）, text_en: "6–7 per bottle (12–14 total)", brand: Sun-Maid, note: 冷水冲洗后入瓶，严控颗数防开瓶喷溅, note_en: "Rinsed in cold water before bottling; limit the count to prevent gushing" }
+bake:
+  - { tempC: 190, time: 20–25 分钟, time_en: 20–25 min, note: 烤法棍片，中途翻面并转盘；深色烤盘后半程边缘容易焦，要盯着, note_en: "for toasting the baguette slices; flip and rotate halfway, and watch the edges near the end if using a dark pan" }
+steps:
+  - 烤法棍：440 g 白法棍切成约 1 cm 厚的片，铺在深色不粘烤盘上，约 190°C 烤 20–25 分钟，中途翻面并转盘，烤到通体干硬、呈深焦糖色。这次部分边缘烤到焦黑，虽然刮掉了纯黑的炭层，前期还是带出一股微苦。
+  - 沸水焖泡（约 16.5 小时）：烤好的法棍放进大口径汤锅，倒入 3 kg 滚水，加盖，在室温下自然放凉、焖泡过夜。
+  - 捞渣洗糟：用漏勺捞出大块面包，再用不锈钢细漏网过滤。面包吸住的水挤不干净，这时滤出的原液不到 3 kg；再用约 1 kg 清水冲洗面包渣，把棕琥珀色原液的总量补回 3 kg（补进去的约 1 kg，就相当于留在面包里的水）。后面用这 3 kg 原液加糖、加酵母发酵。
+  - 启动一发（室温约 24°C）：原液放到室温（23.5–24.5°C）后，加入 168 g 细砂糖和 15–20 颗葡萄干，直接撒入 1.8 g 酵母。在大口径汤锅里盖上带排气孔的锅盖，排气孔上虚搭厨房纸防果蝇。
+  - 一次发酵观察（共约 20.5 小时）：一发 7 小时尝味仍挺甜、带点焦苦味；8 小时可见细小泡沫持续上冒、有零星白沫和淡淡面包发酵香（同时把 2 个 2 L 碳酸饮料 PET 塑料瓶用温水和极少量洗洁精摇洗晾干）；12.5 小时液面仍很平静、无厚白沫层，几颗葡萄干浮起并聚到一边；20.5 小时依旧呈“静音发酵”（无长毛或异味），但甜度明显下降，说明糖分已有效消耗，可以装瓶。
+  - 过滤与补糖装瓶：用不锈钢细漏网和漏斗将酒液平分灌入 2 个 2 L PET 塑料瓶（每瓶实装约 1.3–1.5 L，上部留约 500–700 ml 空间），主动留弃锅底奶黄发白的酵母淀粉沉渣和旧葡萄干（旧葡萄干风味基本已被榨干）。每瓶补加 10 g 细砂糖和 6–7 颗洗净的新葡萄干，自然状态拧紧瓶盖（不捏扁），轻轻倒转晃化白糖，室温避光二发。
+  - 二次发酵起压（约 15 小时，约 24°C）：3.5 小时瓶身开始轻微鼓胀但按下去仍偏软；9 小时明显变硬；12 小时进一步绷紧；约 15 小时充气饱满、硬挺紧实，时机成熟。
+  - 冷藏冷沉与开瓶品鉴：不放气、保持密封直接把两瓶竖直放入 4°C 冰箱冷沉和低温溶气。满 14 小时已过 12 小时最低门槛但继续静置；约 17 小时开瓶（可将其中一瓶转装入卡扣玻璃瓶冷藏暂存），倒入宽口高脚玻璃杯品鉴。成品金黄偏琥珀、气泡充足、安全可饮，但整体偏浑浊厚重、偏甜缺酸，还带一丝发酵闷味。
+steps_en:
+  - "Toast the bread: cut the 440 g of white baguette into slices about 3/8 inch (1 cm) thick, spread them on a dark nonstick baking sheet, and toast at about 375°F (190°C) for 20–25 minutes, flipping the slices and rotating the pan halfway, until dry and hard all the way through and deep caramel brown. Some edges burned this time; even with the black char scraped off, they added a mild bitterness early on."
+  - "Steep (about 16.5 hours): put the toasted baguette in a wide pot, pour in 3 kg of boiling water, cover, and let it cool naturally and steep overnight at room temperature."
+  - "Strain and rinse: lift out the large pieces of bread with a slotted spoon and strain the liquid through a stainless steel fine-mesh strainer. The bread holds on to water that can't be fully squeezed out, so you will have less than 3 kg of liquid at this point. Rinse the bread with about 1 kg of water to bring the amber-brown liquid back up to 3 kg (the roughly 1 kg you add matches what stays in the bread). This 3 kg of liquid is what gets the sugar and yeast."
+  - "Start primary fermentation (about 75°F / 24°C): once the liquid is at room temperature (74–76°F / 23.5–24.5°C), add 168 g of granulated sugar and 15–20 raisins, then sprinkle in 1.8 g of yeast directly. Cover the wide pot with a vented lid and loosely drape a paper towel over the vent to keep fruit flies out."
+  - "Monitor primary fermentation (about 20.5 hours total): at 7 hours it still tasted quite sweet with a slight roasted bitterness. At 8 hours tiny bubbles were steadily rising with scattered foam and a mild bread-fermentation aroma (wash and air-dry two 2 L carbonated soda PET bottles with warm water and a tiny drop of dish soap). At 12.5 hours the surface was still very calm with no thick foam layer, and a few raisins had floated and clustered to one side. At 20.5 hours it was still fermenting quietly with no mold or off smells, and the sweetness had dropped noticeably — ready to bottle."
+  - "Strain, prime, and bottle: pour the liquid through a fine-mesh strainer and funnel evenly into the two 2 L PET bottles (about 1.3–1.5 L each, leaving about 500–700 ml of headspace). Leave behind the pale, thick yeast-and-starch sediment and spent raisins at the bottom of the pot (the spent raisins had almost no flavor left). Add 10 g of granulated sugar and 6–7 rinsed fresh raisins to each bottle. Cap tightly without squeezing the bottle, gently invert to dissolve the sugar, and let it ferment in the dark at room temperature."
+  - "Carbonate in secondary fermentation (about 15 hours at about 75°F / 24°C): at 3.5 hours the bottles had puffed up slightly but still felt soft. At 9 hours they were noticeably firmer; at 12 hours tighter still; by about 15 hours they felt fully firm and pressurized."
+  - "Cold crash and serve: without releasing any gas, transfer the sealed bottles upright into a 39°F (4°C) fridge to cold-crash and absorb the carbonation. It passed the 12-hour minimum around 14 hours; at about 17 hours, open a bottle (you can decant it into a swing-top glass bottle for chilled storage) and pour into a wide-mouthed glass. The drink came out golden-amber, well-carbonated, and safe to drink, though cloudy and heavy-bodied, a bit sweet without enough acidity, and with a faint yeasty-fermented note."
+notes: |
+  时间安排：全程约 70.5 小时——焖泡 16.5 小时、一发 20.5 小时、二发 15 小时、冷藏约 17 小时，其余是过滤和装瓶。
+  器具清单：厨房秤、1/2 小勺量勺、深色不粘烤盘、带排气孔锅盖的大口径汤锅、厨房纸、漏勺、干净长柄勺（试味只舀上层液面）、不锈钢细漏网、塑料漏斗、2 L 碳酸饮料 PET 塑料瓶 × 2、卡扣玻璃瓶（仅用于冰透后的冷藏暂存）、宽口高脚玻璃杯（大液面利于散味）。
+  本次成品总评与复盘：发酵成功、气泡充足、安全可饮；金黄偏琥珀但较浑浊，不如商业版清口。原因主要有五点：
+  - 一发无厚白沫、速度偏慢：大口径汤锅留不住沫，白法棍水蛋白质低；RapidRise 速发酵母最适唤醒温度为 38–43°C，室温直撒拉长了滞后期；若洗糟用了未煮沸自来水，当地氯胺也可能略微抑制酵母初期活性。
+  - 酒体浑浊偏厚：精白小麦法棍淀粉含量高，滚水焖泡 16.5 小时再加洗糟，大量淀粉糊化悬浮，加上冷藏仅约 17 小时且中途由塑料瓶转倒玻璃瓶搅起了微细沉淀。
+  - 偏甜且不酸：商业面包干酵母几乎不产酸，168 g 底糖加 20 g 二发补糖，总糖 188 g，没有黑麦酸面包或柠檬酸撑起酸度骨架。
+  - 一丝“臭臭的发酵味”：白法棍原液氮素营养偏低，面包酵母在密闭高压二发下易产生微量含硫气体，叠加年轻酵母的生酵腥味，开瓶初闻较明显（非变质）。
+  - 前期焦苦味已柔化：深色不粘烤盘吸热快，边缘容易烤焦；这股苦味经充气和 4°C 冰镇后明显减弱，不再是主要问题。
+  剩余成品即时“变清口”喝法：
+  - 推荐调法：7 份冰格瓦斯 + 3 份冰无味苏打水/气泡水 + 1/4–1/2 小勺鲜柠檬汁 + 冰块。
+  - 醒酒与冷沉：倒入宽口杯静置 1–2 分钟散掉微量硫味；未开封的第二瓶不要急着转倒，竖放再冷沉 2–3 天，喝时贴壁缓倒留底会清亮很多。
+  - 单杯补甜：在杯底先放 1:1 简易糖浆、温水化开的蜂蜜或液体代糖，再沿杯壁缓倒冰格瓦斯；切勿直接撒干糖（易暴沸跑气）或往大瓶里加糖。
+  下一批改良方向（二选一）：
+  - 路线 A（自烤面包改良版）：把白法棍换成等量重黑麦面包（Dark Rye / Pumpernickel），用深色烤盘就降到约 182°C 或提早 3–5 分钟检查，烤至深褐不烤焦，装纱布包焖泡且不要挤压搅烂；水量参考这次（440 g 干面包约吸住 1 kg 水：3 kg 焖泡，再用约 1 kg 洗糟补回 3 kg），洗糟用凉白开或去氯胺的过滤水；3 L 原液底糖降至 100–120 g（33–40 g/L），二发先试味再决定每瓶补 0–5 g；焖泡时加 2–3 片去籽鲜柠檬（或装瓶前加一小撮食品级柠檬酸/乳酸）；可选热泡 50–80 g 对半剪开的葡萄干（每多放 50 g 葡萄干，对应少放 25–30 g 糖，但二发瓶内仍只放 5–7 颗）；换用一小撮啤酒酵母或香槟酵母，或用 50 ml 40°C 温糖水提前活化干酵母 5–10 分钟起厚沫后再下锅。
+  - 路线 B（浓缩黑麦芽汁捷径版）：直接用俄式格瓦斯浓缩黑麦芽汁（Kvass Wort Concentrate）按包装说明用去氯过滤水稀释至 3 L，没有吸水损耗也不用滤渣，零面包淀粉更透亮清爽；总糖量同样控制在 100–120 g / 3 L，搭配少量鲜柠檬汁或柠檬酸/乳酸定酸；可选热泡葡萄干、无核西梅干或苹果干增香，配合少量啤酒酵母或提前温糖水活化的干酵母。
+  安全与保存红线：
+  - 严禁日用玻璃瓶室温二发：憋压必须用耐高压碳酸饮料 PET 塑料瓶（或专用耐压精酿玻璃瓶）；IKEA 卡扣玻璃瓶只可用于冰透成品冷藏暂存，防炸瓶。
+  - 控压防喷溅：二发每瓶葡萄干不超过 5–7 颗；捏到八九成接近未开封汽水硬度就密封入冰箱（进冰箱前不要放气）；冷藏至少 12 小时，开瓶前不摇晃，在水槽边分次缓慢拧松泄压。
+  - 最佳赏味期：4°C 冷藏第 2–3 天（24–72 小时）风味融合最好；建议 3–5 天内饮完，免得低温慢发酵让后期偏酸偏干。
+notes_en: |
+  Timeline: about 70.5 hours in all — 16.5 hours steeping, 20.5 hours primary fermentation, 15 hours secondary fermentation, and about 17 hours chilling, with the rest spent straining and bottling.
+  Equipment: kitchen scale, 1/2-teaspoon measuring spoon, dark nonstick baking sheet, wide pot with a vented lid, paper towels, slotted spoon, clean long-handled spoon (skim from the top only when tasting), stainless steel fine-mesh strainer, plastic funnel, two 2 L carbonated soda PET bottles, swing-top glass bottle (for chilled storage only), wide-mouthed stemmed glass (helps volatile aromas blow off).
+  Batch review and takeaways: fermentation succeeded, carbonation was lively, and it was completely safe to drink — golden-amber in color, though cloudy and less crisp than store-bought kvass. Five main reasons:
+  - Slow start and no thick foam: the wide pot and low-protein white baguette liquid couldn't hold foam; RapidRise yeast wakes up best at 100–109°F (38–43°C), so sprinkling it in cold lengthened the lag phase; if unboiled tap water was used to rinse the bread, chloramine may also have slowed the start.
+  - Cloudy, heavy body: refined white wheat baguette is high in starch, and 16.5 hours of steeping in boiled water plus the rinse left a lot of it gelatinized and suspended; only ~17 hours of cold crashing plus decanting into a glass bottle stirred up fine sediment.
+  - Sweet without acidity: commercial bread yeast produces almost no acid. With 168 g of primary sugar plus 20 g for bottling (188 g total), there was no dark rye tang or citric/lactic acid to balance the sweetness.
+  - Faint sulfury, fermented odor: white baguette liquid has far less yeast nitrogen than dark rye malt. Under slight nutrient stress in sealed pressurized bottles, bread yeast can produce trace sulfur notes, compounded by young yeast haze (not spoilage).
+  - Roasted bitterness softened: a dark nonstick pan absorbs heat fast, so the edges scorch easily; that bitterness faded noticeably once carbonated and chilled to 39°F (4°C).
+  Quick ways to make the leftover batch crisper:
+  - Recommended mix: 7 parts chilled kvass + 3 parts chilled plain sparkling water/club soda + 1/4–1/2 teaspoon fresh lemon juice + ice.
+  - Airing and extra settling: let it sit in a wide glass for 1–2 minutes before drinking so trace sulfur blows off. Leave the unopened second bottle upright in the fridge for another 2–3 days without decanting; pour gently down the side of the glass and leave the sediment behind.
+  - Sweetening a single glass: add 1:1 simple syrup, honey dissolved in warm water, or liquid sweetener to the bottom of the glass first, then pour chilled kvass slowly down the side. Never sprinkle dry granulated sugar directly (it foams over and kills the fizz) or sweeten the whole bottle.
+  Ideas for the next batch (pick one route):
+  - Route A (upgraded bread-based kvass): swap the white baguette for the same weight of dark rye or pumpernickel bread. With a dark pan, lower the oven to about 360°F (182°C) or start checking 3–5 minutes early, and toast deep brown without scorching. Steep in a cheesecloth bag without squeezing or mashing. For water, go by this batch (440 g of dry bread holds on to about 1 kg: steep in 3 kg, then rinse with about 1 kg to get back to 3 kg), and rinse with cooled boiled water or chloramine-free filtered water. Cut primary sugar to 100–120 g per 3 L (33–40 g/L), taste before bottling, and prime with only 0–5 g per bottle. Add 2–3 seeded fresh lemon slices during steeping (or a pinch of food-grade citric or lactic acid before bottling). Optionally steep 50–80 g of halved raisins hot (cut sugar by 25–30 g per 50 g of raisins, while still keeping only 5–7 raisins per bottle for carbonation). Switch to a pinch of brewer's or champagne yeast, or bloom dry yeast in 50 ml of 104°F (40°C) warm sugar water for 5–10 minutes until foamy before pitching.
+  - Route B (kvass wort concentrate shortcut): dilute Russian kvass wort concentrate to 3 L with dechlorinated filtered water per package directions; nothing is lost to soaking, there is no bread to strain, and with zero bread starch the finish is crystal clear. Keep total sugar around 100–120 g per 3 L, balance with fresh lemon juice or citric/lactic acid, optionally steep raisins, prunes, or dried apples for fruit aroma, and ferment with a small amount of brewer's yeast or pre-bloomed dry yeast.
+  Safety and storage rules:
+  - Never bottle-condition in ordinary glass bottles at room temperature: use pressure-rated carbonated soda PET bottles (or brewing-grade pressure-rated glass bottles). IKEA swing-top glass bottles are only for chilled storage of already cold kvass — never seal them warm or they can burst.
+  - Pressure control: no more than 5–7 raisins per bottle during secondary fermentation. Move bottles straight to the fridge once they feel about 80–90% as firm as an unopened soda bottle (do not vent before chilling). Chill at least 12 hours, never shake before opening, and release pressure slowly in stages over the sink.
+  - Best window: peak flavor at 24–72 hours (days 2–3) at 39°F (4°C). Best finished within 3–5 days before slow cold fermentation turns it overly sour or dry.
